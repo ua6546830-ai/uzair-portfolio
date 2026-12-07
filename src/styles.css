@@ -14,7 +14,7 @@
   --bg2: #E5DED0;         /* second sheet */
   --ink: #141C2B;
   --ink2: #4A5364;
-  --muted: #6B7280;
+  --muted: #5A606C;   /* 5.3:1 on paper */
   --blue: #2346C9;        /* the one ink blue: type, rules and drawn lines only, never a fill */
   --rule: rgba(20, 28, 43, .16);
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -574,3 +574,12 @@ html:not(.motion) .t-run + .t-run { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 @media (max-width: 900px) { .nav-r { order: 2; margin: 0 8px 0 auto; } .menu-btn { order: 3; } }
+
+/* audit fixes */
+.buddy.aside .buddy-btn { transform: translateY(130%); }
+@media (max-width: 899px) {
+  .buddy-img { height: 84px; }
+  .sec { padding: 64px 0; }
+  .sec-head { margin-bottom: 36px; }
+  .m-cap { font-size: 14px; left: 8px; bottom: 6px; }
+}

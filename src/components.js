@@ -91,10 +91,15 @@
       dock.addEventListener("pointerleave", () => { mx = Infinity; kick(); });
     }
     const hero = $(".hero"), close = $("#contact");
+    let lastY = scrollY;
+    // reading down hides it, scrolling up brings it back: it never sits on the text being read
     const show = () => {
-      const past = scrollY > (hero ? hero.offsetHeight * .7 : 400);
+      const y = scrollY, up = y < lastY - 2, down = y > lastY + 2; lastY = y;
+      const past = y > (hero ? hero.offsetHeight * .7 : 400);
       const atEnd = close && close.getBoundingClientRect().top < innerHeight * .75;
-      dock.classList.toggle("show", past && !atEnd);
+      if (!past || atEnd) dock.classList.remove("show");
+      else if (up) dock.classList.add("show");
+      else if (down) dock.classList.remove("show");
     };
     addEventListener("scroll", show, { passive: true }); show();
   }
@@ -137,7 +142,12 @@
         if (cur && panel.hidden) setPose(POSES[cur][0], POSES[cur][1]);
         // on wide screens the big travelling mascot owns the top of the page; the companion takes over after it
         const travOn = !!trav && getComputedStyle(trav).display !== "none" && trav.style.visibility === "visible";
-        buddy.classList.toggle("show", !panel.hidden || (scrollY > (hero ? hero.offsetHeight * .6 : 300) && !travOn));
+        const want = !panel.hidden || (scrollY > (hero ? hero.offsetHeight * .6 : 300) && !travOn);
+        // on phones the mascot steps aside while reading down, and returns on scroll up or at the contact section
+        const y = scrollY, down = y > (buddy._y || 0) + 2, up = y < (buddy._y || 0) - 2; buddy._y = y;
+        const atEnd = (document.getElementById("contact") || { getBoundingClientRect: () => ({ top: 1e9 }) }).getBoundingClientRect().top < innerHeight * .8;
+        if (innerWidth < 900 && panel.hidden && want && !atEnd) { if (down) buddy.classList.add("aside"); else if (up) buddy.classList.remove("aside"); } else buddy.classList.remove("aside");
+        buddy.classList.toggle("show", want);
       };
       addEventListener("scroll", onScroll, { passive: true }); addEventListener("load", onScroll); onScroll();
     } else { buddy.classList.add("show"); setPose("wave", "Ask Uzair"); }
@@ -170,9 +180,9 @@
   const mas = $("[data-masonry]");
   if (mas) {
     const items = $$(".m-item", mas);
-    const cols = () => { const w = mas.clientWidth; return w >= 1100 ? 4 : w >= 760 ? 3 : w >= 420 ? 2 : 1; };
+    const cols = () => { const w = mas.clientWidth; return w >= 1100 ? 4 : w >= 760 ? 3 : 2; };
     const lay = () => {
-      const n = cols(), gap = 16, cw = (mas.clientWidth - gap * (n - 1)) / n, hs = Array(n).fill(0);
+      const n = cols(), gap = mas.clientWidth < 500 ? 10 : 16, cw = (mas.clientWidth - gap * (n - 1)) / n, hs = Array(n).fill(0);
       items.forEach((it) => {
         const c = hs.indexOf(Math.min(...hs)), h = (+it.dataset.h || 300) * cw / 400;
         Object.assign(it.style, { width: cw + "px", height: h + "px", transform: `translate(${c * (cw + gap)}px, ${hs[c]}px)` });

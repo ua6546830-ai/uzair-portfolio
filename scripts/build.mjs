@@ -8,7 +8,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "dist");
 const C = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
 const { site, person } = C;
-const URL_ = site.url.replace(/\/$/, "");
+// The public address: SITE_URL if set, else Vercel's production domain (set automatically at build time), else site.url.
+// This keeps share previews (WhatsApp, LinkedIn, X) and the canonical link pointing at the real site.
+const URL_ = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : site.url)).replace(/\/$/, "");
 const HAS_PDF = existsSync(join(ROOT, "public", "uzair-ahmad-resume.pdf"));
 
 // text helpers: h() escapes; rich() also allows <em> for the italic accent phrase
@@ -91,7 +93,7 @@ const argument = `
 const featured = C.featured.map((p, i) => `
   <article class="feat${i % 2 ? " flip" : ""}" id="${h(p.id)}" data-reveal>
     <a class="shot" href="${h(p.url)}" target="_blank" rel="noopener" aria-label="Open ${h(p.name)}">
-      <img src="/img/${h(p.img)}.webp" alt="${h(p.name)} home screen" width="1440" height="900" loading="lazy" decoding="async">
+      <img src="/img/${h(p.img)}.webp" srcset="/img/${h(p.img)}-sm.webp 800w, /img/${h(p.img)}.webp 1440w" sizes="(max-width: 900px) 100vw, 56vw" alt="${h(p.name)} home screen" width="1440" height="900" loading="lazy" decoding="async">
     </a>
     <div class="feat-copy">
       <p class="label"><span class="num">0${i + 1}</span> ${h(p.kind)}</p>
@@ -139,7 +141,7 @@ const work = `
         <span class="p-n">${String(i + 6).padStart(2, "0")}</span>
         <span class="p-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
         <span class="p-d">${h(m.line)}</span>
-        <span class="p-img" aria-hidden="true"><img src="/img/${h(m.img)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
+        <span class="p-img" aria-hidden="true"><img src="/img/${h(m.img)}-sm.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
         <span class="p-go" aria-hidden="true">↗</span>
       </a></li>`).join("")}
     </ol>
@@ -282,7 +284,14 @@ const page = `<!doctype html>
 <meta property="og:url" content="${URL_}/">
 <meta property="og:image" content="${URL_}/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="${h(person.name)}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="${h(person.name)}: Pharm.D, pharma brand strategist and health-tech builder, Karachi">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${h(site.title)}">
+<meta name="twitter:description" content="${h(site.description)}">
+<meta name="twitter:image" content="${URL_}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -336,6 +345,8 @@ const resumeHtml = `<!doctype html>
 <title>${h(person.name)} · Résumé · Pharm.D, Pharma Brand Strategist, Health-Tech Builder</title>
 <meta name="description" content="Résumé of ${h(person.name)}: final-year Pharm.D (FUUAST, CGPA 3.7), IBA Karachi brand management diploma, pharma brand planning, healthcare digital marketing and clinical software.">
 <link rel="canonical" href="${URL_}/resume/">
+<meta property="og:type" content="profile"><meta property="og:title" content="${h(person.name)} · Résumé"><meta property="og:description" content="Pharm.D (FUUAST, CGPA 3.7), IBA brand management diploma, pharma brand planning and clinical software.">
+<meta property="og:url" content="${URL_}/resume/"><meta property="og:image" content="${URL_}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="${h(person.name)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>

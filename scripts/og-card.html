@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The 1200×630 share card (public/og.jpg). Open over the site's own server and screenshot at 1200×630:
+     the key content sits in the centre square, so WhatsApp's small square thumbnail still shows the face and name. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: N; src: url(/fonts/newsreader-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: N; src: url(/fonts/newsreader-latin-400-italic.woff2); font-style: italic; font-weight: 400; }
+@font-face { font-family: M; src: url(/fonts/courier-prime-latin-700-normal.woff2); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #EFE9DD; color: #141C2B; font-family: N, Georgia, serif; position: relative; }
+.grid { position: absolute; inset: 0 64px; background: linear-gradient(90deg, rgba(20,28,43,.07) 1px, transparent 1px) 0 0 / calc(100% / 12) 100%; border-right: 1px solid rgba(20,28,43,.07); }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: #141C2B; }
+.copy { position: absolute; left: 64px; top: 58px; width: 600px; }
+.status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border: 1.5px solid rgba(20,28,43,.2); border-radius: 999px; background: rgba(255,255,255,.55); font: 700 14px/1 M, monospace; letter-spacing: .2em; text-transform: uppercase; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 5px rgba(34,197,94,.18); }
+h1 { margin-top: 26px; font-size: 92px; line-height: .95; letter-spacing: -.035em; font-weight: 500; }
+.role { margin-top: 20px; font-size: 36px; line-height: 1.12; letter-spacing: -.015em; }
+.role em { font-style: italic; color: #2346C9; }
+.facts { position: absolute; left: 64px; bottom: 0; height: 104px; display: flex; align-items: center; gap: 40px; color: #EFE9DD; font: 700 15px/1.35 M, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.facts b { display: block; font: 500 34px/1 N, serif; letter-spacing: -.01em; text-transform: none; color: #fff; margin-bottom: 4px; }
+.url { position: absolute; right: 64px; bottom: 44px; color: #7ea2ff; font: 700 16px/1 M, monospace; letter-spacing: .14em; }
+.mascot { position: absolute; left: 636px; bottom: 100px; height: 520px; filter: drop-shadow(0 26px 22px rgba(20,28,43,.3)); }
+.cross { position: absolute; right: 64px; top: 58px; z-index: 2; width: 56px; height: 56px; border-radius: 50%; background: #141C2B; display: grid; place-items: center; }
+.side { position: absolute; right: 64px; top: 190px; text-align: right; font: 700 15px/2.3 M, monospace; letter-spacing: .18em; text-transform: uppercase; color: #4A5364; }
+.side p::after { content: ' ✦'; color: #2346C9; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="band"></div>
+<div class="copy">
+  <span class="status"><i></i>Open to roles · 2026</span>
+  <h1>Uzair<br>Ahmad</h1>
+  <p class="role">Pharmacist who plans brands<br>and <em>ships the software</em>.</p>
+</div>
+<div class="facts"><div><b>Pharm.D</b>FUUAST · 3.7</div><div><b>10</b>Products</div><div><b>127+</b>Trained free</div></div>
+<div class="cross"><svg viewBox="0 0 64 64" width="24" height="24"><path d="M24 8h16v16h16v16H40v16H24V40H8V24h16z" fill="#EFE9DD"/></svg></div>
+<img class="mascot" src="/img/mascot-master.webp" alt="">
+<p class="url" id="url">uzair-portfolio.vercel.app</p>
+<div class="side"><p>Pharma brands</p><p>Healthcare marketing</p><p>Clinical software</p></div>
+</body>
+</html>
