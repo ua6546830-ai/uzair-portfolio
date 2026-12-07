@@ -149,7 +149,9 @@
         if (innerWidth < 900 && panel.hidden && want && !atEnd) { if (down) buddy.classList.add("aside"); else if (up) buddy.classList.remove("aside"); } else buddy.classList.remove("aside");
         buddy.classList.toggle("show", want);
       };
-      addEventListener("scroll", onScroll, { passive: true }); addEventListener("load", onScroll); onScroll();
+      // run after main.js has moved the big mascot for this frame, so the hand-over never misses a jump
+      let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => requestAnimationFrame(() => { q = 0; onScroll(); })); };
+      addEventListener("scroll", later, { passive: true }); addEventListener("load", later); later();
     } else { buddy.classList.add("show"); setPose("wave", "Ask Uzair"); }
 
     // the chat panel: answers come from the site's own content, typed after a short pause
