@@ -14,23 +14,57 @@
     "city": "Karachi, Pakistan",
     "email": "ua6546830@gmail.com",
     "links": [
-      { "label": "LinkedIn", "handle": "in/uzairahmad02", "url": "https://www.linkedin.com/in/uzairahmad02" },
-      { "label": "GitHub", "handle": "ua6546830-ai", "url": "https://github.com/ua6546830-ai" },
-      { "label": "Instagram", "handle": "@dr.uzair.m.ahmad", "url": "https://www.instagram.com/dr.uzair.m.ahmad" },
-      { "label": "Email", "handle": "ua6546830@gmail.com", "url": "mailto:ua6546830@gmail.com" }
+      {
+        "label": "LinkedIn",
+        "handle": "in/uzairahmad02",
+        "url": "https://www.linkedin.com/in/uzairahmad02"
+      },
+      {
+        "label": "GitHub",
+        "handle": "ua6546830-ai",
+        "url": "https://github.com/ua6546830-ai"
+      },
+      {
+        "label": "Instagram",
+        "handle": "@dr.uzair.m.ahmad",
+        "url": "https://www.instagram.com/dr.uzair.m.ahmad"
+      },
+      {
+        "label": "Email",
+        "handle": "ua6546830@gmail.com",
+        "url": "mailto:ua6546830@gmail.com"
+      }
     ]
   },
   "hero": {
     "kicker": "Pharm.D, final year · IBA brand management · Karachi",
     "headline": "A pharmacist who plans brands and <em>ships the software</em> behind them.",
     "lede": "I turn pharmaceutical science into campaigns, executive decks and working software. Five of my ten products are clinical tools, each built for a clinic, campaign or competition brief in Pakistan.",
-    "primary": { "label": "See the work", "href": "#work" },
-    "secondary": { "label": "Email me", "href": "mailto:ua6546830@gmail.com" },
+    "primary": {
+      "label": "See the work",
+      "href": "#work"
+    },
+    "secondary": {
+      "label": "Email me",
+      "href": "mailto:ua6546830@gmail.com"
+    },
     "specs": [
-      ["Pharm.D CGPA", "3.7"],
-      ["Products shipped", "10"],
-      ["Students trained free", "127+"],
-      ["Engagement lift, Zen", "+86.77%"]
+      [
+        "Pharm.D CGPA",
+        "3.7"
+      ],
+      [
+        "Products shipped",
+        "10"
+      ],
+      [
+        "Students trained free",
+        "127+"
+      ],
+      [
+        "Engagement lift, Zen",
+        "+86.77%"
+      ]
     ]
   },
   "argument": {
@@ -38,11 +72,31 @@
     "heading": "Clinical training keeps the <em>science accurate</em>. Marketing makes it move.",
     "lede": "Most brand plans in pharma are written by people who never counselled a patient. Most health apps are built by people who never wrote a launch plan. I do both, so the claim on the detailer and the rule in the app come from the same reading of the evidence.",
     "rows": [
-      ["Pharma & brand", "Positioning, go-to-market plans, launch messaging, competitive intelligence, detailers and promotional material.", "PharmEvo"],
-      ["Digital & content", "Social campaigns, Instagram and LinkedIn content, carousel and slide systems, copywriting, mobile video.", "Since 2019"],
-      ["AI & automation", "Prompt design, AI-assisted content production, form-to-report workflows, LLM features inside clinical tools.", "Claude · Gemini"],
-      ["Product & code", "Web apps from brief to deploy: interfaces, rule engines, bilingual Urdu and English flows, synthetic test data.", "10 shipped"],
-      ["Clinical foundations", "Clinical pharmacology, medical writing, GMP, quality control, ER and oncology medication review.", "Ward-trained"]
+      [
+        "Pharma & brand",
+        "Positioning, go-to-market plans, launch messaging, competitive intelligence, detailers and promotional material.",
+        "PharmEvo"
+      ],
+      [
+        "Digital & content",
+        "Social campaigns, Instagram and LinkedIn content, carousel and slide systems, copywriting, mobile video.",
+        "Since 2019"
+      ],
+      [
+        "AI & automation",
+        "Prompt design, AI-assisted content production, form-to-report workflows, LLM features inside clinical tools.",
+        "Claude · Gemini"
+      ],
+      [
+        "Product & code",
+        "Web apps from brief to deploy: interfaces, rule engines, bilingual Urdu and English flows, synthetic test data.",
+        "10 shipped"
+      ],
+      [
+        "Clinical foundations",
+        "Clinical pharmacology, medical writing, GMP, quality control, ER and oncology medication review.",
+        "Ward-trained"
+      ]
     ]
   },
   "featured": [
@@ -52,7 +106,20 @@
       "kind": "Antibiotic stewardship",
       "line": "Every antibiotic course, remembered.",
       "body": "A clinical decision-support workspace for Karachi clinics, pharmacies, labs and hospital stewardship teams. Zone 1 keeps patient records private; Zone 2 powers anonymised surveillance. The clinician always decides.",
-      "facts": [["Portals", "Doctor, pharmacy, lab, command"], ["Bedside check", "4 steps, Urdu slip"], ["Built for", "HealthaCon 2026"]],
+      "facts": [
+        [
+          "Portals",
+          "Doctor, pharmacy, lab, command"
+        ],
+        [
+          "Bedside check",
+          "4 steps, Urdu slip"
+        ],
+        [
+          "Built for",
+          "HealthaCon 2026"
+        ]
+      ],
       "url": "https://amrshieldpk.netlify.app/",
       "img": "amrshield"
     },
@@ -62,7 +129,20 @@
       "kind": "Diabetes and hypertension",
       "line": "One shared record. Connected care.",
       "body": "Diabetes and hypertension care in one record: two care modules, three portals for patient, caregiver and doctor, and an AI agent that answers from the patient's own data in English, Urdu or Roman Urdu.",
-      "facts": [["Record", "1 shared"], ["Care modules", "2"], ["Portals", "3"]],
+      "facts": [
+        [
+          "Record",
+          "1 shared"
+        ],
+        [
+          "Care modules",
+          "2"
+        ],
+        [
+          "Portals",
+          "3"
+        ]
+      ],
       "url": "https://divascura.vercel.app/",
       "img": "divascura"
     },
@@ -72,7 +152,20 @@
       "kind": "Resistance research",
       "line": "Where genotype meets phenotype.",
       "body": "A research workspace that links bacterial resistance genes with lab susceptibility results, so researchers can find and investigate the cases where the genome and the plate disagree.",
-      "facts": [["Engine", "Deterministic, reproducible"], ["Demo cohort", "Synthetic isolates"], ["Account", "None needed"]],
+      "facts": [
+        [
+          "Engine",
+          "Deterministic, reproducible"
+        ],
+        [
+          "Demo cohort",
+          "Synthetic isolates"
+        ],
+        [
+          "Account",
+          "None needed"
+        ]
+      ],
       "url": "https://amr-pulse-1e1l.vercel.app/",
       "img": "amrpulse"
     },
@@ -82,7 +175,20 @@
       "kind": "PharmEvo CSR · Discovering Hypertension",
       "line": "Your heart score in 60 seconds.",
       "body": "One blood pressure reading and four lifestyle answers become a weighted Heart Score out of 100. Stage 2 and crisis readings route straight to a cardiology referral. Phone numbers are hashed on the device.",
-      "facts": [["Screening", "60 seconds"], ["Heart Score", "Out of 100"], ["Thresholds", "WHO tiers"]],
+      "facts": [
+        [
+          "Screening",
+          "60 seconds"
+        ],
+        [
+          "Heart Score",
+          "Out of 100"
+        ],
+        [
+          "Thresholds",
+          "WHO tiers"
+        ]
+      ],
       "url": "https://bppassportmvp.lovable.app/",
       "img": "bppassport"
     }
@@ -92,81 +198,493 @@
     "kind": "Patient-first prescriptions · mobile",
     "line": "Prescriptions that finally make sense.",
     "body": "Scan a label or type the prescription. Samjha Rx extracts each medicine, dose and frequency, then puts every field through a human-in-the-loop confirmation gate. Missing or unclear parameters are never guessed.",
-    "facts": [["Languages", "English, Roman Urdu, Urdu"], ["Intake", "Label photo or typed Rx"], ["Safety", "Every field confirmed"]]
+    "facts": [
+      [
+        "Languages",
+        "English, Roman Urdu, Urdu"
+      ],
+      [
+        "Intake",
+        "Label photo or typed Rx"
+      ],
+      [
+        "Safety",
+        "Every field confirmed"
+      ]
+    ]
   },
   "more": [
-    { "name": "MindPause AI", "kind": "Digital wellness for students", "line": "A private AI companion for mood check-ins and two-minute resets. No account, offline-ready.", "url": "https://mindpauseai.netlify.app/", "img": "mindpause" },
-    { "name": "Summer Skills Catalyst '26", "kind": "Free digital-skills programme", "line": "127+ pharmacy students trained in five masterclasses at zero cost, with verifiable credentials.", "url": "https://fpssummerskillscatalyst.netlify.app/", "img": "fps" },
-    { "name": "ZEN Vacation Homes", "kind": "Short-term rentals, Karachi", "line": "Eleven verified furnished stays, shown in real unedited photos and booked on WhatsApp.", "url": "https://zenvacationhomes.netlify.app/", "img": "zen" },
-    { "name": "Carousel Studio", "kind": "AI carousel generator", "line": "Turns messy listing text into grounded 1080×1350 Instagram carousels across five themes.", "url": "https://rentalscarouselenginebyuzairahmad.netlify.app/", "img": "carousel" },
-    { "name": "LinkedGhost", "kind": "AI LinkedIn studio", "line": "Drafts LinkedIn posts from proven creator patterns, with Unicode typography and PDF carousels.", "url": "https://linkedghost-ai-by-uzairahmad.ai.studio/", "img": "linkedghost" }
+    {
+      "name": "MindPause AI",
+      "kind": "Digital wellness for students",
+      "line": "A private AI companion for mood check-ins and two-minute resets. No account, offline-ready.",
+      "url": "https://mindpauseai.netlify.app/",
+      "img": "mindpause"
+    },
+    {
+      "name": "Summer Skills Catalyst '26",
+      "kind": "Free digital-skills programme",
+      "line": "127+ pharmacy students trained in five masterclasses at zero cost, with verifiable credentials.",
+      "url": "https://fpssummerskillscatalyst.netlify.app/",
+      "img": "fps"
+    },
+    {
+      "name": "ZEN Vacation Homes",
+      "kind": "Short-term rentals, Karachi",
+      "line": "Eleven verified furnished stays, shown in real unedited photos and booked on WhatsApp.",
+      "url": "https://zenvacationhomes.netlify.app/",
+      "img": "zen"
+    },
+    {
+      "name": "Carousel Studio",
+      "kind": "AI carousel generator",
+      "line": "Turns messy listing text into grounded 1080×1350 Instagram carousels across five themes.",
+      "url": "https://rentalscarouselenginebyuzairahmad.netlify.app/",
+      "img": "carousel"
+    },
+    {
+      "name": "LinkedGhost",
+      "kind": "AI LinkedIn studio",
+      "line": "Drafts LinkedIn posts from proven creator patterns, with Unicode typography and PDF carousels.",
+      "url": "https://linkedghost-ai-by-uzairahmad.ai.studio/",
+      "img": "linkedghost"
+    }
   ],
   "demo": {
     "label": "Drawn from the work",
     "heading": "Each product comes down to <em>one line</em> on a chart.",
     "lede": "Pick a product. The panel draws the signal it reads, and the three facts beneath change with it.",
     "variants": [
-      { "id": "bp", "name": "BP Passport", "path": "M0,120 L60,120 L80,118 L95,60 L110,170 L125,104 L150,120 L230,120 L250,118 L265,60 L280,170 L295,104 L320,120 L400,120 L420,118 L435,60 L450,170 L465,104 L490,120 L600,120", "width": 2.2, "facts": [["Reads", "1 BP reading + 4 answers"], ["Returns", "Heart Score / 100"], ["Routes", "Stage 2 to cardiology"]] },
-      { "id": "dv", "name": "DiVascura", "path": "M0,150 C40,150 60,90 100,95 C140,100 150,160 200,150 C250,140 260,70 310,80 C360,90 370,150 420,140 C470,130 490,60 540,75 C570,84 585,110 600,110", "width": 2.2, "facts": [["Tracks", "Glucose and blood pressure"], ["Shares", "1 record, 3 portals"], ["Answers in", "English, Urdu, Roman Urdu"]] },
-      { "id": "amr", "name": "AMR-Shield PK", "path": "M0,40 C80,42 120,46 170,60 C220,74 250,110 300,150 C340,182 400,196 470,200 C520,203 570,204 600,204", "width": 3.2, "facts": [["Checks", "Antibiotic choice at the bedside"], ["Keeps", "Patient data in Zone 1"], ["Leaves", "The decision to the clinician"]] },
-      { "id": "rx", "name": "Samjha Rx", "path": "M10,170 C40,120 70,120 80,165 C88,200 120,200 135,150 C150,100 170,100 175,150 C180,195 215,195 230,140 L250,90 L262,170 C275,120 300,118 312,160 C322,195 360,195 372,150 L392,70 M392,150 C410,120 440,125 446,160 C452,192 492,192 500,150 L520,100 L540,160 L560,110 L590,170", "width": 2.6, "facts": [["Reads", "A label photo or typed Rx"], ["Confirms", "Every field, one by one"], ["Never", "Guesses a missing dose"]] }
+      {
+        "id": "bp",
+        "name": "BP Passport",
+        "path": "M0,120 L60,120 L80,118 L95,60 L110,170 L125,104 L150,120 L230,120 L250,118 L265,60 L280,170 L295,104 L320,120 L400,120 L420,118 L435,60 L450,170 L465,104 L490,120 L600,120",
+        "width": 2.2,
+        "facts": [
+          [
+            "Reads",
+            "1 BP reading + 4 answers"
+          ],
+          [
+            "Returns",
+            "Heart Score / 100"
+          ],
+          [
+            "Routes",
+            "Stage 2 to cardiology"
+          ]
+        ]
+      },
+      {
+        "id": "dv",
+        "name": "DiVascura",
+        "path": "M0,150 C40,150 60,90 100,95 C140,100 150,160 200,150 C250,140 260,70 310,80 C360,90 370,150 420,140 C470,130 490,60 540,75 C570,84 585,110 600,110",
+        "width": 2.2,
+        "facts": [
+          [
+            "Tracks",
+            "Glucose and blood pressure"
+          ],
+          [
+            "Shares",
+            "1 record, 3 portals"
+          ],
+          [
+            "Answers in",
+            "English, Urdu, Roman Urdu"
+          ]
+        ]
+      },
+      {
+        "id": "amr",
+        "name": "AMR-Shield PK",
+        "path": "M0,40 C80,42 120,46 170,60 C220,74 250,110 300,150 C340,182 400,196 470,200 C520,203 570,204 600,204",
+        "width": 3.2,
+        "facts": [
+          [
+            "Checks",
+            "Antibiotic choice at the bedside"
+          ],
+          [
+            "Keeps",
+            "Patient data in Zone 1"
+          ],
+          [
+            "Leaves",
+            "The decision to the clinician"
+          ]
+        ]
+      },
+      {
+        "id": "rx",
+        "name": "Samjha Rx",
+        "path": "M10,170 C40,120 70,120 80,165 C88,200 120,200 135,150 C150,100 170,100 175,150 C180,195 215,195 230,140 L250,90 L262,170 C275,120 300,118 312,160 C322,195 360,195 372,150 L392,70 M392,150 C410,120 440,125 446,160 C452,192 492,192 500,150 L520,100 L540,160 L560,110 L590,170",
+        "width": 2.6,
+        "facts": [
+          [
+            "Reads",
+            "A label photo or typed Rx"
+          ],
+          [
+            "Confirms",
+            "Every field, one by one"
+          ],
+          [
+            "Never",
+            "Guesses a missing dose"
+          ]
+        ]
+      }
     ]
   },
   "steps": {
     "label": "How I work",
     "heading": "Evidence first, then the <em>brand</em>, then the build.",
     "items": [
-      ["Read the evidence", "Guidelines, prescription trends and the ward. A claim or a rule starts from what the data supports."],
-      ["Write the brand", "Positioning, the message hierarchy and the deck that gets Product, Medical and Sales to agree."],
-      ["Build and measure", "Ship the campaign or the tool, then track reach, engagement or adoption and adjust."]
+      [
+        "Read the evidence",
+        "Guidelines, prescription trends and the ward. A claim or a rule starts from what the data supports."
+      ],
+      [
+        "Write the brand",
+        "Positioning, the message hierarchy and the deck that gets Product, Medical and Sales to agree."
+      ],
+      [
+        "Build and measure",
+        "Ship the campaign or the tool, then track reach, engagement or adoption and adjust."
+      ]
     ]
   },
   "experience": {
     "label": "Experience",
     "heading": "Where I've <em>done the work</em>.",
     "items": [
-      { "role": "Evodianship Summer Intern, Cardiology", "org": "PharmEvo · Karachi", "when": "Jun – Jul 2026", "points": ["Turned brand strategy into live promotional campaigns and educational detailers for the cardiology portfolio.", "Mapped prescription trends and built decks for executive brand reviews.", "Wrote a campaign plan for a rosuvastatin + ezetimibe brand; built the BP Passport app and a field-force automation demo."] },
-      { "role": "Digital Marketing & Social Media Manager", "org": "Freelance & Zen Vacation Homes · Remote", "when": "Apr 2019 – now", "points": ["Run social media and content for a short-term rental brand in Karachi and Islamabad.", "Built a reusable carousel system and produced 15 property carousels with it.", "Raised audience engagement by 86.77% across platforms."] },
-      { "role": "President", "org": "FUUAST Pharmacy Society · Karachi", "when": "Mar 2024 – now", "points": ["Directed World Pharmacist Day: 100k+ Meta reach across 10+ concurrent sessions.", "Designed AI for Pharm-D Students, a ChatGPT + Gemini masterclass shaped by data from 44 registrants.", "Led student teams and health drives, including CPR training with Aga Khan University."] },
-      { "role": "Clinical Pharmacist Intern", "org": "Patel Hospital & Naimat Begum Hospital", "when": "Nov 2023 – Feb 2025", "points": ["Verified ER and oncology medication orders and counselled patients."] },
-      { "role": "Regulatory & Forensic Intern", "org": "Provisional Drug Testing Lab", "when": "Jul – Aug 2025", "points": ["QC testing by UV and mass spectrometry under GMP; prepared batch release documentation."] }
+      {
+        "role": "Evodianship Summer Intern, Cardiology",
+        "org": "PharmEvo · Karachi",
+        "when": "Jun – Jul 2026",
+        "points": [
+          "Turned brand strategy into live promotional campaigns and educational detailers for the cardiology portfolio.",
+          "Mapped prescription trends and built decks for executive brand reviews.",
+          "Wrote a campaign plan for a rosuvastatin + ezetimibe brand; built the BP Passport app and a field-force automation demo."
+        ]
+      },
+      {
+        "role": "Digital Marketing & Social Media Manager",
+        "org": "Freelance & Zen Vacation Homes · Remote",
+        "when": "Apr 2019 – now",
+        "points": [
+          "Run social media and content for a short-term rental brand in Karachi and Islamabad.",
+          "Built a reusable carousel system and produced 15 property carousels with it.",
+          "Raised audience engagement by 86.77% across platforms."
+        ]
+      },
+      {
+        "role": "President",
+        "org": "FUUAST Pharmacy Society · Karachi",
+        "when": "Mar 2024 – now",
+        "points": [
+          "Directed World Pharmacist Day: 100k+ Meta reach across 10+ concurrent sessions.",
+          "Designed AI for Pharm-D Students, a ChatGPT + Gemini masterclass shaped by data from 44 registrants.",
+          "Led student teams and health drives, including CPR training with Aga Khan University."
+        ]
+      },
+      {
+        "role": "Clinical Pharmacist Intern",
+        "org": "Patel Hospital & Naimat Begum Hospital",
+        "when": "Nov 2023 – Feb 2025",
+        "points": [
+          "Verified ER and oncology medication orders and counselled patients."
+        ]
+      },
+      {
+        "role": "Regulatory & Forensic Intern",
+        "org": "Provisional Drug Testing Lab",
+        "when": "Jul – Aug 2025",
+        "points": [
+          "QC testing by UV and mass spectrometry under GMP; prepared batch release documentation."
+        ]
+      }
     ]
   },
   "brandProjects": {
     "label": "Brand planning projects",
     "items": [
-      ["Salusarum", "Salukast, montelukast · positioning, promotional content, differentiation", "Team head · Oct 2025"],
-      ["Neuroboost", "Nutraceutical energy bar · go-to-market plan, PKR 10,000 revenue in 2 days", "Team head · Aug 2024"],
-      ["Binerix", "Ibuceta, paracetamol + ibuprofen · competitor research, launch messaging", "Team member · Oct 2023"],
-      ["Synodos", "Community and career platform for pharmacy students and alumni · brand DNA", "In development"]
+      [
+        "Salusarum",
+        "Salukast, montelukast · positioning, promotional content, differentiation",
+        "Team head · Oct 2025"
+      ],
+      [
+        "Neuroboost",
+        "Nutraceutical energy bar · go-to-market plan, PKR 10,000 revenue in 2 days",
+        "Team head · Aug 2024"
+      ],
+      [
+        "Binerix",
+        "Ibuceta, paracetamol + ibuprofen · competitor research, launch messaging",
+        "Team member · Oct 2023"
+      ],
+      [
+        "Synodos",
+        "Community and career platform for pharmacy students and alumni · brand DNA",
+        "In development"
+      ]
     ]
   },
   "education": {
     "label": "Education & certifications",
     "heading": "The <em>training</em> behind it.",
     "rows": [
-      ["Doctor of Pharmacy (Pharm.D)", "FUUAST · final professional year", "3.7", "CGPA"],
-      ["Diploma in Brand Management & Marketing", "IBA Karachi", "2024", "Nov 2023 – Apr 2024"],
-      ["HSC Pre-Medical", "DJ Sindh Govt. Science College", "2021", "2019 – 2021"],
-      ["Generative AI for Marketing Automation", "Learn Prompting", "2024", "Certificate"],
-      ["Google Project Management Professional", "Coursera", "2024", "Certificate"],
-      ["Cybersecurity & Ethical Hacking", "NED University", "2025", "In progress"],
-      ["HPLC Techniques & Applications", "PCSIR workshop", "2024", "Workshop"]
+      [
+        "Doctor of Pharmacy (Pharm.D)",
+        "FUUAST · final professional year",
+        "3.7",
+        "CGPA"
+      ],
+      [
+        "Diploma in Brand Management & Marketing",
+        "IBA Karachi",
+        "2024",
+        "Nov 2023 – Apr 2024"
+      ],
+      [
+        "HSC Pre-Medical",
+        "DJ Sindh Govt. Science College",
+        "2021",
+        "2019 – 2021"
+      ],
+      [
+        "Generative AI for Marketing Automation",
+        "Learn Prompting",
+        "2024",
+        "Certificate"
+      ],
+      [
+        "Google Project Management Professional",
+        "Coursera",
+        "2024",
+        "Certificate"
+      ],
+      [
+        "Cybersecurity & Ethical Hacking",
+        "NED University",
+        "2025",
+        "In progress"
+      ],
+      [
+        "HPLC Techniques & Applications",
+        "PCSIR workshop",
+        "2024",
+        "Workshop"
+      ]
+    ],
+    "folders": [
+      {
+        "label": "DEGREES",
+        "color": "#2346C9",
+        "papers": [
+          "Pharm.D · FUUAST",
+          "IBA Brand Mgmt",
+          "HSC Pre-Medical"
+        ]
+      },
+      {
+        "label": "CERTIFICATES",
+        "color": "#141C2B",
+        "papers": [
+          "Generative AI · Learn Prompting",
+          "Google PM · Coursera",
+          "Cybersecurity · NED"
+        ]
+      },
+      {
+        "label": "WORKSHOPS",
+        "color": "#0E6B5C",
+        "papers": [
+          "HPLC · PCSIR",
+          "CPR Master Trainer",
+          "AI for Pharm-D · taught"
+        ]
+      }
     ]
   },
   "faq": {
     "label": "Questions",
     "items": [
-      ["What roles are you open to?", "Pharma brand and product management, digital marketing for healthcare brands, and digital health product roles where clinical judgement matters."],
-      ["Are the clinical apps using real patient data?", "No. Every public demo runs on synthetic data and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices."],
-      ["Do you work remotely?", "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019, and I am based in Karachi for on-site work."],
-      ["Can I see the code?", "Selected repositories are on my GitHub. Ask me about a specific product and I will walk you through how it was built."]
-    ]
+      [
+        "What roles are you open to?",
+        "Pharma brand and product management, digital marketing for healthcare brands, and digital health product roles where clinical judgement matters."
+      ],
+      [
+        "Are the clinical apps using real patient data?",
+        "No. Every public demo runs on synthetic data and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices."
+      ],
+      [
+        "Do you work remotely?",
+        "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019, and I am based in Karachi for on-site work."
+      ],
+      [
+        "Can I see the code?",
+        "Selected repositories are on my GitHub. Ask me about a specific product and I will walk you through how it was built."
+      ]
+    ],
+    "heading": "What people <em>usually ask</em>.",
+    "assistant": "Short answers to the questions recruiters and collaborators send most often."
   },
   "close": {
     "heading": "Have a brand to launch or a tool to <em>build</em>?",
     "fine": "Based in Karachi. Open to on-site, hybrid and remote work.",
-    "primary": { "label": "Email me", "href": "mailto:ua6546830@gmail.com" },
-    "secondary": { "label": "Message on LinkedIn", "href": "https://www.linkedin.com/in/uzairahmad02" }
+    "primary": {
+      "label": "Email me",
+      "href": "mailto:ua6546830@gmail.com"
+    },
+    "secondary": {
+      "label": "Message on LinkedIn",
+      "href": "https://www.linkedin.com/in/uzairahmad02"
+    }
+  },
+  "toolkit": {
+    "label": "Toolkit",
+    "heading": "Twelve things I do <em>every week</em>.",
+    "cards": [
+      [
+        "Pharma",
+        "Brand positioning",
+        "Find the space a molecule can own against its competitors and say it in one line."
+      ],
+      [
+        "Launch",
+        "Go-to-market plans",
+        "Timelines, channels and field-force messaging for a launch, from concept to execution."
+      ],
+      [
+        "Evidence",
+        "Competitive intelligence",
+        "Prescription trends and competitor claims mapped into decks for brand reviews."
+      ],
+      [
+        "Field",
+        "Detailers & HCP material",
+        "Educational detailers and promotional pieces doctors actually read."
+      ],
+      [
+        "Content",
+        "Carousel systems",
+        "Reusable slide systems: 15 property carousels came out of one template set."
+      ],
+      [
+        "Social",
+        "Instagram & LinkedIn",
+        "Captions, hashtags, alt text, reply templates and UGC-style video plans."
+      ],
+      [
+        "AI",
+        "Prompt design",
+        "AI-assisted content production with prompts written to stay grounded."
+      ],
+      [
+        "Automation",
+        "Form-to-report workflows",
+        "Jotform pipelines that turn submissions into reports without manual work."
+      ],
+      [
+        "Build",
+        "Clinical rule engines",
+        "Threshold rules, referrals and safety gates coded from guidelines."
+      ],
+      [
+        "Language",
+        "Urdu-first interfaces",
+        "English, Urdu and Roman Urdu flows for patients and caregivers."
+      ],
+      [
+        "Clinic",
+        "Medication review",
+        "ER and oncology order verification and patient counselling."
+      ],
+      [
+        "Quality",
+        "GMP & QC",
+        "UV and mass-spectrometry testing and batch release documentation."
+      ]
+    ]
+  },
+  "shelf": {
+    "label": "The shelf",
+    "heading": "All ten products, <em>on one shelf</em>.",
+    "hint": "Drag to turn the shelf"
+  },
+  "wall": {
+    "label": "From the field",
+    "heading": "Posters, portraits and <em>screens</em>.",
+    "items": [
+      {
+        "img": "poster-ai",
+        "h": 533,
+        "title": "AI Use Cases masterclass",
+        "url": "https://fpssummerskillscatalyst.netlify.app/"
+      },
+      {
+        "img": "wall-divascura",
+        "h": 278,
+        "title": "DiVascura portals",
+        "url": "https://divascura.vercel.app/"
+      },
+      {
+        "img": "portrait",
+        "h": 400,
+        "title": "Uzair Ahmad",
+        "url": ""
+      },
+      {
+        "img": "wall-amrpulse",
+        "h": 352,
+        "title": "AMR Pulse workspace",
+        "url": "https://amr-pulse-1e1l.vercel.app/"
+      },
+      {
+        "img": "poster-catalyst",
+        "h": 533,
+        "title": "Summer Skills Catalyst '26",
+        "url": "https://fpssummerskillscatalyst.netlify.app/"
+      },
+      {
+        "img": "wall-bppassport",
+        "h": 278,
+        "title": "BP Passport screening",
+        "url": "https://bppassportmvp.lovable.app/"
+      },
+      {
+        "img": "neon",
+        "h": 400,
+        "title": "Content shoot",
+        "url": "https://www.instagram.com/dr.uzair.m.ahmad"
+      },
+      {
+        "img": "wall-amrshield",
+        "h": 278,
+        "title": "AMR-Shield PK portals",
+        "url": "https://amrshieldpk.netlify.app/"
+      },
+      {
+        "img": "wall-zen",
+        "h": 250,
+        "title": "ZEN Vacation Homes",
+        "url": "https://zenvacationhomes.netlify.app/"
+      },
+      {
+        "img": "headshot",
+        "h": 400,
+        "title": "Speaker portrait",
+        "url": ""
+      },
+      {
+        "img": "wall-mindpause",
+        "h": 250,
+        "title": "MindPause AI",
+        "url": "https://mindpauseai.netlify.app/"
+      }
+    ]
   }
 }

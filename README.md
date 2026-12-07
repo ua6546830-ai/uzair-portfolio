@@ -17,6 +17,10 @@ Almost everything you will want to change is in **`content/site.json`**:
 | The self-drawing chart | `demo.variants`: each has an SVG `path` in a 600×240 box and three facts |
 | Experience, brand projects | `experience`, `brandProjects` |
 | Education and certificates | `education.rows`: `[title, institution, big figure, note]` |
+| Toolkit band (12 bento cards in the marquee) | `toolkit.cards`: `[label, title, description]` |
+| The shelf (WebGL gallery of all products) | `shelf`; it reads `featured`, `samjha` and `more` |
+| "From the field" photo wall | `wall.items`: `img` in `public/img`, `h` = height at 400 px wide, optional `url` |
+| Education folders | `education.folders`: label, colour, up to three papers |
 | FAQ, closing call to action | `faq`, `close` |
 | Your domain (for SEO) | `site.url`: set it to your real Vercel or custom domain |
 
@@ -24,6 +28,12 @@ Look and motion:
 
 - `src/styles.css`: the design tokens are at the top (`--bg`, `--ink`, `--blue`, fonts). Radius is 0 on purpose.
 - `src/main.js`: the travelling mascot (the `stops` list sets its path), the wordmark spread, the reveals and the chart.
+- `src/components.js`: the interface components, ported to plain JavaScript: pill nav (active dot), magnification dock,
+  card swap stack (GSAP), bento marquee (spotlight, edge glow, particles, ripple), masonry wall, folders, tilted cards
+  and the glowing-edge FAQ card. Their looks are in the "Interface components" block at the end of `styles.css`.
+- `src/shelf.mjs`: the curved product shelf, drawn with OGL (WebGL). Drag or use the arrow keys; it falls back to a grid without WebGL.
+- `public/vendor/`: GSAP and an OGL bundle, served locally (no CDN).
+- Everything respects "reduce motion": marquee, drift, float and sweep stop and the layout stays readable.
 - `public/img/`: screenshots and mascot art. To swap the mascot pose, replace `mascot-master.webp` (keep about 900 px tall, transparent).
 - `public/og.jpg`: the 1200×630 image shown when the link is shared.
 

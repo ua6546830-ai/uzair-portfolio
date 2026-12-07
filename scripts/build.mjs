@@ -21,15 +21,30 @@ const rows = (list) => list.map(([a, b, c]) => `<li class="row"><span class="row
 const facts = (list) => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>`;
 const letters = (w) => [...w].map((c) => `<span>${c === " " ? "&nbsp;" : h(c)}</span>`).join("");
 
+// outline icons (lucide geometry), drawn in currentColor
+const ICON = {
+  top: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  work: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+  GitHub: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+  Instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+  Email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+};
+const icon = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const CROSS = '<svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M24 8h16v16h16v16H40v16H24V40H8V24h16z" fill="currentColor"/></svg>';
+
+const NAV = [["Work", "#work"], ["Shelf", "#shelf"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
 const nav = `
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="${h(person.name)}, back to top">${h(person.name)}<i>.</i></a>
+    <a class="brand" href="#top" aria-label="${h(person.name)}, back to top"><span class="pill-logo">${CROSS}</span><span class="brand-t">${h(person.name)}<i>.</i></span></a>
+    <nav class="pillnav" aria-label="Sections"><ul>${NAV.map(([t, u]) => `<li><a class="pill" href="${u}" data-sec="${u}"><span class="pill-c" aria-hidden="true"></span><span class="pill-s"><span class="pill-l">${t}</span><span class="pill-h" aria-hidden="true">${t}</span></span></a></li>`).join("")}</ul></nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Main">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      ${NAV.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}
       <a class="btn solid sm" href="mailto:${h(person.email)}">Email me</a>
     </nav>
+    <a class="btn solid sm nav-cta" href="mailto:${h(person.email)}">Email me</a>
   </div>
 </header>`;
 
@@ -59,6 +74,16 @@ const argument = `
   </div>
 </section>`;
 
+// bento blocks in an endless marquee (two blocks per lane, the lane duplicated for a seamless loop)
+const TK = C.toolkit.cards;
+const bento = (cards) => `<div class="bento">${cards.map(([l, t, d], i) => `<article class="bcard b${i}"><span class="b-spot" aria-hidden="true"></span><span class="b-glow" aria-hidden="true"></span><p class="b-l">${h(l)}</p><h3>${h(t)}</h3><p class="b-d">${h(d)}</p></article>`).join("")}</div>`;
+const lane = (cards, dir) => `<div class="lane ${dir}"><div class="track">${bento(cards.slice(0, 6))}${bento(cards.slice(6, 12))}</div><div class="track" aria-hidden="true">${bento(cards.slice(0, 6))}${bento(cards.slice(6, 12))}</div></div>`;
+const toolkit = `
+<section class="sec toolkit" id="toolkit" aria-labelledby="tk-h">
+  <div class="wrap"><div class="sec-head">${label(C.toolkit.label)}<h2 id="tk-h">${rich(C.toolkit.heading)}</h2></div></div>
+  <div class="marquee" data-marquee>${lane(TK, "l")}</div>
+</section>`;
+
 const featured = C.featured.map((p, i) => `
   <article class="feat${i % 2 ? " flip" : ""}" id="${h(p.id)}" data-reveal>
     <a class="shot" href="${h(p.url)}" target="_blank" rel="noopener" aria-label="Open ${h(p.name)}">
@@ -77,7 +102,7 @@ const featured = C.featured.map((p, i) => `
 const S = C.samjha;
 const samjha = `
   <article class="feat samjha flip" id="samjha" data-reveal>
-    <div class="phone-shot"><img src="/img/samjha.webp" alt="Samjha Rx prescription confirmation screen" width="860" height="1864" loading="lazy" decoding="async"></div>
+    <figure class="tilt phone-tilt" data-tilt data-caption="Samjha Rx · demo on request"><div class="tilt-in"><div class="phone-shot"><img src="/img/samjha.webp" alt="Samjha Rx prescription confirmation screen" width="860" height="1864" loading="lazy" decoding="async"></div></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure>
     <div class="feat-copy">
       <p class="label"><span class="num">05</span> ${h(S.kind)}</p>
       <h3>${h(S.name)}</h3>
@@ -105,16 +130,25 @@ const work = `
       ${label("More builds")}
       <h2 id="more-h">Wellness, education, hospitality and <em>AI tools</em>.</h2>
     </div>
-    <ol class="list">${C.more.map((m, i) => `
-      <li><a class="list-row" href="${h(m.url)}" target="_blank" rel="noopener">
-        <span class="thumb"><img src="/img/${h(m.img)}-sm.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
-        <span class="list-n">${String(i + 6).padStart(2, "0")}</span>
-        <span class="list-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
-        <span class="list-d">${h(m.line)}</span>
-        <span class="list-go" aria-hidden="true">↗</span>
-      </a></li>`).join("")}
-    </ol>
+    <div class="more-grid">
+      <ol class="list">${C.more.map((m, i) => `
+        <li><a class="list-row" href="${h(m.url)}" target="_blank" rel="noopener" data-swap="${i}">
+          <span class="list-n">${String(i + 6).padStart(2, "0")}</span>
+          <span class="list-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
+          <span class="list-d">${h(m.line)}</span>
+          <span class="list-go" aria-hidden="true">↗</span>
+        </a></li>`).join("")}
+      </ol>
+      <div class="swap" data-swap-stack aria-hidden="true">${C.more.map((m) => `<div class="swap-card"><img src="/img/${h(m.img)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>${h(m.name)}</span></div>`).join("")}</div>
+    </div>
   </div>
+</section>
+<section class="sec shelf" id="shelf" aria-labelledby="shelf-h">
+  <div class="wrap"><div class="sec-head">${label(C.shelf.label)}<h2 id="shelf-h">${rich(C.shelf.heading)}</h2></div></div>
+  <div class="shelf-stage" data-shelf data-items="${h(JSON.stringify([...C.featured.map((p) => ({ image: `/img/${p.img}.webp`, text: p.name })), { image: "/img/samjha-wide.webp", text: "Samjha Rx" }, ...C.more.map((m) => ({ image: `/img/${m.img}.webp`, text: m.name }))]))}">
+    <noscript><p class="wrap">Ten products: ${[...C.featured, S, ...C.more].map((p) => h(p.name)).join(", ")}.</p></noscript>
+  </div>
+  <p class="wrap shelf-hint">${h(C.shelf.hint)} <span aria-hidden="true">⟷</span></p>
 </section>`;
 
 const D = C.demo;
@@ -152,12 +186,26 @@ const E = C.experience;
 const experience = `
 <section class="sec experience" id="experience" aria-labelledby="exp-h">
   <div class="wrap">
+    <div class="exp-grid">
+    <div>
     <div class="sec-head">${label(E.label)}<h2 id="exp-h">${rich(E.heading)}</h2></div>
     <ol class="timeline">${E.items.map((x) => `
       <li><span class="when">${h(x.when)}</span>
         <div><h3>${h(x.role)}</h3><p class="org">${h(x.org)}</p><ul>${x.points.map((p) => `<li>${h(p)}</li>`).join("")}</ul></div></li>`).join("")}
     </ol>
+    </div>
+    <aside class="exp-side"><figure class="tilt portrait-tilt" data-tilt data-caption="${h(person.name)} · ${h(person.city)}"><div class="tilt-in"><img src="/img/portrait.webp" alt="Portrait of ${h(person.name)}" width="900" height="900" loading="lazy" decoding="async"><span class="tilt-badge">Pharm.D · Karachi</span></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure></aside>
+    </div>
     <div class="brand-proj">${label(C.brandProjects.label)}<ul class="rows">${rows(C.brandProjects.items)}</ul></div>
+  </div>
+</section>`;
+
+const W_ = C.wall;
+const wall = `
+<section class="sec wall" id="field" aria-labelledby="wall-h">
+  <div class="wrap">
+    <div class="sec-head">${label(W_.label)}<h2 id="wall-h">${rich(W_.heading)}</h2></div>
+    <div class="masonry" data-masonry>${W_.items.map((it, i) => `<${it.url ? `a href="${h(it.url)}" target="_blank" rel="noopener"` : "div"} class="m-item" data-h="${it.h}" style="--i:${i}"><img src="/img/${h(it.img)}.webp" alt="${h(it.title)}" loading="lazy" decoding="async"><span class="m-tint" aria-hidden="true"></span><span class="m-cap">${h(it.title)}</span></${it.url ? "a" : "div"}>`).join("")}</div>
   </div>
 </section>`;
 
@@ -165,16 +213,27 @@ const ED = C.education;
 const education = `
 <section class="sec education" id="education" aria-labelledby="edu-h">
   <div class="wrap">
-    <div class="sec-head">${label(ED.label)}<h2 id="edu-h">${rich(ED.heading)}</h2></div>
+    <div class="edu-head"><div class="sec-head">${label(ED.label)}<h2 id="edu-h">${rich(ED.heading)}</h2></div>
+    <div class="folders">${ED.folders.map((f) => `<button type="button" class="folder" style="--fc:${h(f.color)}" aria-expanded="false" aria-label="${h(f.label)}: ${f.papers.map(h).join(", ")}"><span class="f-back"><span class="f-tab"></span>${f.papers.map((pp, i) => `<span class="paper p${i}">${h(pp)}</span>`).join("")}<span class="flap fl"></span><span class="flap fr"><b>${h(f.label)}</b></span></span></button>`).join("")}</div></div>
     <ul class="measures">${ED.rows.map(([a, b, fig, note]) => `<li><span class="m-t"><b>${h(a)}</b><small>${h(b)}</small></span><span class="m-n">${h(note)}</span><span class="m-f">${h(fig)}</span></li>`).join("")}</ul>
   </div>
 </section>`;
 
+const AURORA = `<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span>
+  <svg class="face" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 74 C66 56 86 54 94 66"/><path d="M110 66 C118 54 138 56 146 74"/>
+    <circle cx="78" cy="92" r="4.6" fill="#fff" stroke="none"/><circle cx="126" cy="92" r="4.6" fill="#fff" stroke="none"/>
+    <path d="M104 84 L98 124 L112 124"/><path d="M86 146 L118 146"/></svg></div>`;
 const faq = `
 <section class="sec faq" aria-labelledby="faq-h">
-  <div class="wrap split">
-    <div class="split-a">${label(C.faq.label)}<h2 id="faq-h">What people <em>usually ask</em>.</h2></div>
-    <div class="split-b acc">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}<span class="plus" aria-hidden="true"></span></summary><div class="acc-b"><p>${h(a)}</p></div></details>`).join("")}</div>
+  <div class="wrap">
+    <div class="glow-card" data-glow>
+      <span class="gc-border" aria-hidden="true"></span><span class="gc-bg" aria-hidden="true"></span><span class="gc-glow" aria-hidden="true"></span>
+      <div class="gc-in split">
+        <div class="split-a">${AURORA}${label(C.faq.label)}<h2 id="faq-h">${rich(C.faq.heading)}</h2><p class="lede">${h(C.faq.assistant)}</p></div>
+        <div class="split-b acc">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}<span class="plus" aria-hidden="true"></span></summary><div class="acc-b"><p>${h(a)}</p></div></details>`).join("")}</div>
+      </div>
+    </div>
   </div>
 </section>`;
 
@@ -183,7 +242,7 @@ const close = `
   <div class="wrap">
     <div class="close-in">
       <div><h2>${rich(C.close.heading)}</h2><p class="fine">${h(C.close.fine)}</p></div>
-      <div class="actions">${btn(C.close.primary, "solid")}${btn(C.close.secondary, "line")}</div>
+      <div class="actions"><a class="beam" href="${h(C.close.primary.href)}"><span class="beam-ring" aria-hidden="true"></span><span class="beam-in" aria-hidden="true"></span><span class="beam-t">${h(C.close.primary.label)} <span aria-hidden="true">→</span></span></a>${btn(C.close.secondary, "line inv")}</div>
     </div>
     <ul class="contact-rows">${person.links.map((l) => `<li><a href="${h(l.url)}"${ext(l.url)}><span>${h(l.label)}</span><b>${h(l.handle)}</b><i aria-hidden="true">↗</i></a></li>`).join("")}</ul>
     <div class="foot"><span>© ${new Date().getFullYear()} ${h(person.name)} · ${h(person.city)}</span><span>Hand-built in HTML, CSS and JavaScript</span><a href="#top">Back to top ↑</a></div>
@@ -239,16 +298,28 @@ ${nav}
 <main id="main">
 ${hero}
 ${argument}
+${toolkit}
 ${work}
 ${demo}
 ${steps}
 ${experience}
+${wall}
 ${education}
 ${faq}
 </main>
 ${close}
+<nav class="dock" aria-label="Quick contact" data-dock>
+  <div class="dock-panel">
+    <a class="dock-i" href="#top" aria-label="Back to top">${icon("top")}<span class="dock-tip">Top</span></a>
+    <a class="dock-i" href="#work" aria-label="Work">${icon("work")}<span class="dock-tip">Work</span></a>
+    ${person.links.map((l) => `<a class="dock-i" href="${h(l.url)}"${ext(l.url)} aria-label="${h(l.label)}">${icon(l.label)}<span class="dock-tip">${h(l.label)}</span></a>`).join("")}
+  </div>
+</nav>
 <div class="grain" aria-hidden="true"></div>
+<script src="/vendor/gsap.min.js" defer></script>
 <script src="/main.js" defer></script>
+<script src="/components.js" defer></script>
+<script type="module" src="/shelf.mjs"></script>
 </body>
 </html>
 `;
