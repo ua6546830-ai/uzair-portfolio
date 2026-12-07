@@ -17,8 +17,11 @@ Almost everything you will want to change is in **`content/site.json`**:
 | The self-drawing chart | `demo.variants`: each has an SVG `path` in a 600×240 box and three facts |
 | Experience, brand projects | `experience`, `brandProjects` |
 | Education and certificates | `education.rows`: `[title, institution, big figure, note]` |
-| Toolkit band (12 bento cards in the marquee) | `toolkit.cards`: `[label, title, description]` |
-| The shelf (WebGL gallery of all products) | `shelf`; it reads `featured`, `samjha` and `more` |
+| Phone / WhatsApp | `person.phone`, `person.whatsapp`, and the WhatsApp entry in `person.links` |
+| "Open to roles" status badge | `hero.status` |
+| Scrolling ticker under the hero | `ticker` |
+| Résumé summary and skills (the rest comes from experience, education and products) | `resume` |
+| Ask Uzair questions and answers (the mascot companion) | `ask.items`: `[question, answer, [[link label, url], …]]` |
 | "From the field" photo wall | `wall.items`: `img` in `public/img`, `h` = height at 400 px wide, optional `url` |
 | Education folders | `education.folders`: label, colour, up to three papers |
 | FAQ, closing call to action | `faq`, `close` |
@@ -28,14 +31,23 @@ Look and motion:
 
 - `src/styles.css`: the design tokens are at the top (`--bg`, `--ink`, `--blue`, fonts). Radius is 0 on purpose.
 - `src/main.js`: the travelling mascot (the `stops` list sets its path), the wordmark spread, the reveals and the chart.
-- `src/components.js`: the interface components, ported to plain JavaScript: pill nav (active dot), magnification dock,
-  card swap stack (GSAP), bento marquee (spotlight, edge glow, particles, ripple), masonry wall, folders, tilted cards
-  and the glowing-edge FAQ card. Their looks are in the "Interface components" block at the end of `styles.css`.
-- `src/shelf.mjs`: the curved product shelf, drawn with OGL (WebGL). Drag or use the arrow keys; it falls back to a grid without WebGL.
-- `public/vendor/`: GSAP and an OGL bundle, served locally (no CDN).
-- Everything respects "reduce motion": marquee, drift, float and sweep stop and the layout stays readable.
+- `src/components.js`: pill nav (active dot), magnification dock, the project list's "View" cursor, the mascot companion
+  and Ask Uzair panel (poses per section live in `POSES`), masonry wall, folders, tilted cards and the glowing-edge FAQ card.
+  Their looks are at the end of `styles.css` ("Interface components" and "Warm-industrial layer").
+- `public/img/buddy-*.webp`: the companion's poses (320 px tall). Swap a file to change a pose.
+- Everything respects "reduce motion": ticker, marquee, float, pulse and sweep stop and the layout stays readable.
 - `public/img/`: screenshots and mascot art. To swap the mascot pose, replace `mascot-master.webp` (keep about 900 px tall, transparent).
 - `public/og.jpg`: the 1200×630 image shown when the link is shared.
+
+## Résumé
+
+`/resume/` is built from the same content (one column, standard headings, real text) so it never goes out of date.
+`public/uzair-ahmad-resume.pdf` is printed from that page. After you change your experience or education, refresh it:
+
+```bash
+npm i -D playwright && npx playwright install chromium   # once
+npm run resume-pdf
+```
 
 ## Run it locally
 

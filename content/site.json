@@ -1,8 +1,8 @@
 {
   "site": {
     "url": "https://uzair-ahmad.vercel.app",
-    "title": "Uzair Ahmad · Pharmacist, brand strategist and health-tech builder, Karachi",
-    "description": "Final-year Pharm.D and IBA-certified marketer in Karachi. I plan pharma brands, run digital content, and build clinical software: AMR-Shield PK, DiVascura, AMR Pulse, BP Passport and Samjha Rx.",
+    "title": "Uzair Ahmad · Pharm.D, Pharma Brand Strategist & Health-Tech Builder, Karachi",
+    "description": "Uzair Ahmad is a final-year Pharm.D and IBA-trained marketer in Karachi who plans pharma brands and builds clinical software, from AMR-Shield PK to Samjha Rx.",
     "lang": "en",
     "themeColor": "#EFE9DD",
     "updated": "2026-12-07"
@@ -20,6 +20,11 @@
         "url": "https://www.linkedin.com/in/uzairahmad02"
       },
       {
+        "label": "WhatsApp",
+        "handle": "+92 347 8043689",
+        "url": "https://wa.me/923478043689"
+      },
+      {
         "label": "GitHub",
         "handle": "ua6546830-ai",
         "url": "https://github.com/ua6546830-ai"
@@ -34,12 +39,14 @@
         "handle": "ua6546830@gmail.com",
         "url": "mailto:ua6546830@gmail.com"
       }
-    ]
+    ],
+    "phone": "+92 347 8043689",
+    "whatsapp": "https://wa.me/923478043689"
   },
   "hero": {
     "kicker": "Pharm.D, final year · IBA brand management · Karachi",
-    "headline": "A pharmacist who plans brands and <em>ships the software</em> behind them.",
-    "lede": "I turn pharmaceutical science into campaigns, executive decks and working software. Five of my ten products are clinical tools, each built for a clinic, campaign or competition brief in Pakistan.",
+    "headline": "Uzair Ahmad, a pharmacist who plans brands and <em>ships the software</em> behind them.",
+    "lede": "I turn pharmaceutical science into campaigns, executive decks and working software. Open to pharma brand management, healthcare marketing and digital-health product roles.",
     "primary": {
       "label": "See the work",
       "href": "#work"
@@ -62,10 +69,11 @@
         "127+"
       ],
       [
-        "Engagement lift, Zen",
+        "Social engagement raised",
         "+86.77%"
       ]
-    ]
+    ],
+    "status": "Open to roles · 2026"
   },
   "argument": {
     "label": "What I do",
@@ -250,111 +258,6 @@
       "img": "linkedghost"
     }
   ],
-  "demo": {
-    "label": "Drawn from the work",
-    "heading": "Each product comes down to <em>one line</em> on a chart.",
-    "lede": "Pick a product. The panel draws the signal it reads, and the three facts beneath change with it.",
-    "variants": [
-      {
-        "id": "bp",
-        "name": "BP Passport",
-        "path": "M0,120 L60,120 L80,118 L95,60 L110,170 L125,104 L150,120 L230,120 L250,118 L265,60 L280,170 L295,104 L320,120 L400,120 L420,118 L435,60 L450,170 L465,104 L490,120 L600,120",
-        "width": 2.2,
-        "facts": [
-          [
-            "Reads",
-            "1 BP reading + 4 answers"
-          ],
-          [
-            "Returns",
-            "Heart Score / 100"
-          ],
-          [
-            "Routes",
-            "Stage 2 to cardiology"
-          ]
-        ]
-      },
-      {
-        "id": "dv",
-        "name": "DiVascura",
-        "path": "M0,150 C40,150 60,90 100,95 C140,100 150,160 200,150 C250,140 260,70 310,80 C360,90 370,150 420,140 C470,130 490,60 540,75 C570,84 585,110 600,110",
-        "width": 2.2,
-        "facts": [
-          [
-            "Tracks",
-            "Glucose and blood pressure"
-          ],
-          [
-            "Shares",
-            "1 record, 3 portals"
-          ],
-          [
-            "Answers in",
-            "English, Urdu, Roman Urdu"
-          ]
-        ]
-      },
-      {
-        "id": "amr",
-        "name": "AMR-Shield PK",
-        "path": "M0,40 C80,42 120,46 170,60 C220,74 250,110 300,150 C340,182 400,196 470,200 C520,203 570,204 600,204",
-        "width": 3.2,
-        "facts": [
-          [
-            "Checks",
-            "Antibiotic choice at the bedside"
-          ],
-          [
-            "Keeps",
-            "Patient data in Zone 1"
-          ],
-          [
-            "Leaves",
-            "The decision to the clinician"
-          ]
-        ]
-      },
-      {
-        "id": "rx",
-        "name": "Samjha Rx",
-        "path": "M10,170 C40,120 70,120 80,165 C88,200 120,200 135,150 C150,100 170,100 175,150 C180,195 215,195 230,140 L250,90 L262,170 C275,120 300,118 312,160 C322,195 360,195 372,150 L392,70 M392,150 C410,120 440,125 446,160 C452,192 492,192 500,150 L520,100 L540,160 L560,110 L590,170",
-        "width": 2.6,
-        "facts": [
-          [
-            "Reads",
-            "A label photo or typed Rx"
-          ],
-          [
-            "Confirms",
-            "Every field, one by one"
-          ],
-          [
-            "Never",
-            "Guesses a missing dose"
-          ]
-        ]
-      }
-    ]
-  },
-  "steps": {
-    "label": "How I work",
-    "heading": "Evidence first, then the <em>brand</em>, then the build.",
-    "items": [
-      [
-        "Read the evidence",
-        "Guidelines, prescription trends and the ward. A claim or a rule starts from what the data supports."
-      ],
-      [
-        "Write the brand",
-        "Positioning, the message hierarchy and the deck that gets Product, Medical and Sales to agree."
-      ],
-      [
-        "Build and measure",
-        "Ship the campaign or the tool, then track reach, engagement or adoption and adjust."
-      ]
-    ]
-  },
   "experience": {
     "label": "Experience",
     "heading": "Where I've <em>done the work</em>.",
@@ -526,7 +429,7 @@
       ],
       [
         "Can I see the code?",
-        "Selected repositories are on my GitHub. Ask me about a specific product and I will walk you through how it was built."
+        "Selected repositories are on my GitHub, and every product above links to its live demo. Ask me about one and I will walk you through how it was built."
       ]
     ],
     "heading": "What people <em>usually ask</em>.",
@@ -540,84 +443,13 @@
       "href": "mailto:ua6546830@gmail.com"
     },
     "secondary": {
-      "label": "Message on LinkedIn",
-      "href": "https://www.linkedin.com/in/uzairahmad02"
+      "label": "WhatsApp me",
+      "href": "https://wa.me/923478043689"
     }
-  },
-  "toolkit": {
-    "label": "Toolkit",
-    "heading": "Twelve things I do <em>every week</em>.",
-    "cards": [
-      [
-        "Pharma",
-        "Brand positioning",
-        "Find the space a molecule can own against its competitors and say it in one line."
-      ],
-      [
-        "Launch",
-        "Go-to-market plans",
-        "Timelines, channels and field-force messaging for a launch, from concept to execution."
-      ],
-      [
-        "Evidence",
-        "Competitive intelligence",
-        "Prescription trends and competitor claims mapped into decks for brand reviews."
-      ],
-      [
-        "Field",
-        "Detailers & HCP material",
-        "Educational detailers and promotional pieces doctors actually read."
-      ],
-      [
-        "Content",
-        "Carousel systems",
-        "Reusable slide systems: 15 property carousels came out of one template set."
-      ],
-      [
-        "Social",
-        "Instagram & LinkedIn",
-        "Captions, hashtags, alt text, reply templates and UGC-style video plans."
-      ],
-      [
-        "AI",
-        "Prompt design",
-        "AI-assisted content production with prompts written to stay grounded."
-      ],
-      [
-        "Automation",
-        "Form-to-report workflows",
-        "Jotform pipelines that turn submissions into reports without manual work."
-      ],
-      [
-        "Build",
-        "Clinical rule engines",
-        "Threshold rules, referrals and safety gates coded from guidelines."
-      ],
-      [
-        "Language",
-        "Urdu-first interfaces",
-        "English, Urdu and Roman Urdu flows for patients and caregivers."
-      ],
-      [
-        "Clinic",
-        "Medication review",
-        "ER and oncology order verification and patient counselling."
-      ],
-      [
-        "Quality",
-        "GMP & QC",
-        "UV and mass-spectrometry testing and batch release documentation."
-      ]
-    ]
-  },
-  "shelf": {
-    "label": "The shelf",
-    "heading": "All ten products, <em>on one shelf</em>.",
-    "hint": "Drag to turn the shelf"
   },
   "wall": {
     "label": "From the field",
-    "heading": "Posters, portraits and <em>screens</em>.",
+    "heading": "Teaching, speaking and <em>content</em>.",
     "items": [
       {
         "img": "poster-ai",
@@ -626,34 +458,10 @@
         "url": "https://fpssummerskillscatalyst.netlify.app/"
       },
       {
-        "img": "wall-divascura",
-        "h": 278,
-        "title": "DiVascura portals",
-        "url": "https://divascura.vercel.app/"
-      },
-      {
-        "img": "portrait",
-        "h": 400,
-        "title": "Uzair Ahmad",
-        "url": ""
-      },
-      {
-        "img": "wall-amrpulse",
-        "h": 352,
-        "title": "AMR Pulse workspace",
-        "url": "https://amr-pulse-1e1l.vercel.app/"
-      },
-      {
         "img": "poster-catalyst",
         "h": 533,
         "title": "Summer Skills Catalyst '26",
         "url": "https://fpssummerskillscatalyst.netlify.app/"
-      },
-      {
-        "img": "wall-bppassport",
-        "h": 278,
-        "title": "BP Passport screening",
-        "url": "https://bppassportmvp.lovable.app/"
       },
       {
         "img": "neon",
@@ -662,29 +470,107 @@
         "url": "https://www.instagram.com/dr.uzair.m.ahmad"
       },
       {
-        "img": "wall-amrshield",
-        "h": 278,
-        "title": "AMR-Shield PK portals",
-        "url": "https://amrshieldpk.netlify.app/"
-      },
-      {
-        "img": "wall-zen",
-        "h": 250,
-        "title": "ZEN Vacation Homes",
-        "url": "https://zenvacationhomes.netlify.app/"
-      },
-      {
         "img": "headshot",
         "h": 400,
         "title": "Speaker portrait",
         "url": ""
-      },
-      {
-        "img": "wall-mindpause",
-        "h": 250,
-        "title": "MindPause AI",
-        "url": "https://mindpauseai.netlify.app/"
       }
+    ]
+  },
+  "ticker": [
+    "Pharm.D",
+    "Brand strategy",
+    "Clinical software",
+    "Healthcare marketing",
+    "Urdu-first design",
+    "Generative AI"
+  ],
+  "resume": {
+    "headline": "Pharm.D Candidate · Pharmaceutical Brand Strategist · Health-Tech Builder",
+    "summary": "Final-year Doctor of Pharmacy (Pharm.D) candidate at FUUAST (CGPA 3.7) with a Diploma in Brand Management & Marketing from IBA Karachi. Combines clinical pharmacy training with pharmaceutical marketing and software: wrote brand and campaign plans in PharmEvo's cardiology portfolio, raised social media engagement by 86.77%, and shipped 10 web products, including the clinical tools AMR-Shield PK, DiVascura, AMR Pulse and BP Passport. As President of the FUUAST Pharmacy Society, trained 127+ students free of charge.",
+    "skills": [
+      [
+        "Pharmaceutical marketing",
+        "Brand management, brand positioning, go-to-market strategy, launch messaging, competitive intelligence, prescription trend analysis, detailers and promotional material"
+      ],
+      [
+        "Digital marketing",
+        "Social media marketing (Instagram, LinkedIn), content strategy, copywriting, carousel and slide systems, mobile video"
+      ],
+      [
+        "AI and automation",
+        "Generative AI (ChatGPT, Claude, Gemini), prompt engineering, AI-assisted content production, Jotform form-to-report automation"
+      ],
+      [
+        "Product and software",
+        "Web application development, clinical decision support, rule engines, bilingual English and Urdu interfaces, synthetic test data"
+      ],
+      [
+        "Clinical and quality",
+        "Clinical pharmacy, medication order verification (ER, oncology), patient counselling, medical writing, GMP, quality control, UV spectroscopy, mass spectrometry, HPLC"
+      ],
+      [
+        "Management",
+        "Project management (Google certificate), team leadership, event direction"
+      ]
+    ]
+  },
+  "ask": {
+    "greeting": "Assalam o Alaikum! I'm Uzair's mascot. Pick a question, or reach him directly below.",
+    "items": [
+      [
+        "Can I see your résumé?",
+        "Yes. It's on this site as a plain, ATS-friendly page, and you can download it as a PDF from there.",
+        [
+          [
+            "Open résumé",
+            "/resume/"
+          ]
+        ]
+      ],
+      [
+        "What roles are you open to?",
+        "Pharma brand and product management, digital marketing for healthcare brands, and digital health product roles where clinical judgement matters.",
+        []
+      ],
+      [
+        "Which product should I look at first?",
+        "Start with AMR-Shield PK, an antibiotic stewardship workspace with doctor, pharmacy, lab and command portals. Then DiVascura for diabetes and hypertension care in one record.",
+        [
+          [
+            "Open AMR-Shield PK",
+            "https://amrshieldpk.netlify.app/"
+          ],
+          [
+            "See all work",
+            "#work"
+          ]
+        ]
+      ],
+      [
+        "Are the clinical apps using real patient data?",
+        "No. Every public demo runs on synthetic data and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices.",
+        []
+      ],
+      [
+        "Do you work remotely?",
+        "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019, and I am based in Karachi for on-site work.",
+        []
+      ],
+      [
+        "What's the fastest way to reach you?",
+        "WhatsApp is fastest. Email works for anything with attachments.",
+        [
+          [
+            "WhatsApp",
+            "https://wa.me/923478043689"
+          ],
+          [
+            "Email",
+            "mailto:ua6546830@gmail.com"
+          ]
+        ]
+      ]
     ]
   }
 }

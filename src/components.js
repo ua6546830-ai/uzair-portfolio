@@ -1,5 +1,5 @@
 // Interface components, ported to plain JavaScript for this site:
-// PillNav, MagnificationDock, CardSwap (GSAP), MagicBento marquee, MasonryGallery,
+// PillNav, MagnificationDock, project list reveal, mascot companion (Ask Uzair), MasonryGallery,
 // InteractiveFolder, TiltedCard and GlowingEdgeCard. Every one degrades to a still, readable
 // layout when motion is reduced or JavaScript is off.
 (() => {
@@ -58,90 +58,70 @@
     addEventListener("scroll", show, { passive: true }); show();
   }
 
-  // ---------- CardSwap: an elastic stack of screenshots; the front card drops and goes to the back
-  const stack = $("[data-swap-stack]");
-  if (stack) {
-    const cards = $$(".swap-card", stack), n = cards.length, dx = 46, dy = 40, skew = 5;
-    const slot = (i) => ({ x: i * dx, y: -i * dy, z: -i * dx * 1.5, zIndex: n - i });
-    let order = cards.map((_, i) => i);
-    const place = (el, s) => { el.style.zIndex = s.zIndex; el.style.transform = `translate(-50%,-50%) translate3d(${s.x}px,${s.y}px,${s.z}px) skewY(${skew}deg)`; };
-    cards.forEach((c, i) => place(c, slot(i)));
-    const G = window.gsap;
-    if (motion && G) {
-      cards.forEach((c, i) => { c.style.transform = ""; G.set(c, { xPercent: -50, yPercent: -50, skewY: skew, transformOrigin: "50% 50%", force3D: true, ...slot(i) }); });
-      let tl = null, timer = null, hover = false;
-      const swap = () => {
-        if (order.length < 2) return;
-        const [front, ...rest] = order;
-        const el = cards[front];
-        tl = G.timeline();
-        tl.to(el, { y: "+=520", duration: 2, ease: "elastic.out(0.6,0.9)" });
-        tl.addLabel("promote", "-=1.8");
-        rest.forEach((idx, i) => {
-          const s = slot(i);
-          tl.set(cards[idx], { zIndex: s.zIndex }, "promote");
-          tl.to(cards[idx], { x: s.x, y: s.y, z: s.z, duration: 2, ease: "elastic.out(0.6,0.9)" }, `promote+=${i * .15}`);
-        });
-        const back = slot(n - 1);
-        tl.addLabel("return", "promote+=0.1");
-        tl.call(() => G.set(el, { zIndex: back.zIndex }), null, "return");
-        tl.to(el, { x: back.x, y: back.y, z: back.z, duration: 2, ease: "elastic.out(0.6,0.9)" }, "return");
-        tl.call(() => { order = [...rest, front]; });
-      };
-      const start = () => { clearInterval(timer); timer = setInterval(() => { if (!hover && !document.hidden) swap(); }, 4200); };
-      const box = stack.closest(".more-grid") || stack;
-      box.addEventListener("pointerenter", () => { hover = true; tl && tl.pause(); });
-      box.addEventListener("pointerleave", () => { hover = false; tl && tl.play(); });
-      onView(stack, () => { swap(); start(); });
-      // hovering a row in the list brings its card to the front
-      $$("[data-swap]").forEach((row) => row.addEventListener("pointerenter", () => {
-        const want = +row.dataset.swap; if (order[0] === want || (tl && tl.isActive())) return;
-        order = [want, ...order.filter((x) => x !== want)];
-        order.forEach((idx, i) => G.to(cards[idx], { ...slot(i), duration: .9, ease: "elastic.out(0.6,0.9)", onStart: () => G.set(cards[idx], { zIndex: slot(i).zIndex }) }));
-      }));
-    }
+  // ---------- Project list: clip-path image reveal on hover (CSS) + a "View" circle that follows the pointer
+  const plist = $("[data-plist]"), dot = $(".view-dot");
+  if (plist && dot && fine && motion) {
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => { cx += (x - cx) * .18; cy += (y - cy) * .18; dot.style.transform = `translate(${cx}px, ${cy}px)`; raf = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(loop) : 0; };
+    plist.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!dot.classList.contains("on")) { cx = x; cy = y; } dot.classList.add("on"); if (!raf) raf = requestAnimationFrame(loop); });
+    plist.addEventListener("pointerleave", () => dot.classList.remove("on"));
   }
 
-  // ---------- MagicBento marquee: endless slow drift with masked edges; spotlight, edge glow, particles, ripple
-  const mq = $("[data-marquee]");
-  if (mq) {
-    const cards = $$(".bcard", mq);
-    if (fine) {
-      mq.addEventListener("pointermove", (e) => {
-        cards.forEach((c) => {
-          const r = c.getBoundingClientRect();
-          if (r.right < 0 || r.left > innerWidth) return;
-          const x = e.clientX - r.left, y = e.clientY - r.top;
-          const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
-          c.style.setProperty("--mx", `${(x / r.width) * 100}%`); c.style.setProperty("--my", `${(y / r.height) * 100}%`);
-          c.style.setProperty("--gi", clamp(1 - d / 300, 0, 1).toFixed(3));
-        });
-      });
-      mq.addEventListener("pointerleave", () => cards.forEach((c) => c.style.setProperty("--gi", 0)));
-      if (motion) cards.forEach((c) => {
-        let live = [], iv = null;
-        c.addEventListener("pointerenter", () => {
-          clearInterval(iv);
-          iv = setInterval(() => {
-            if (live.length > 10) return;
-            const p = document.createElement("span"); p.className = "b-part";
-            p.style.left = Math.random() * 100 + "%"; p.style.top = Math.random() * 100 + "%";
-            p.style.setProperty("--px", (Math.random() - .5) * 120 + "px"); p.style.setProperty("--py", (Math.random() - .5) * 120 + "px");
-            c.appendChild(p); live.push(p);
-            p.addEventListener("animationend", () => { p.remove(); live = live.filter((q) => q !== p); });
-          }, 110);
-        });
-        c.addEventListener("pointerleave", () => clearInterval(iv));
-        c.addEventListener("click", (e) => {
-          const r = c.getBoundingClientRect(), R = Math.hypot(Math.max(e.clientX - r.left, r.right - e.clientX), Math.max(e.clientY - r.top, r.bottom - e.clientY));
-          const w = document.createElement("span"); w.className = "b-ripple";
-          Object.assign(w.style, { width: R * 2 + "px", height: R * 2 + "px", left: e.clientX - r.left - R + "px", top: e.clientY - r.top - R + "px" });
-          c.appendChild(w); w.addEventListener("animationend", () => w.remove());
-        });
-      });
-    }
-    // only drift while on screen
-    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => mq.classList.toggle("paused", !e.isIntersecting)).observe(mq);
+  // ---------- Mascot companion: follows the reader through every section, changes pose, opens "Ask Uzair"
+  const buddy = $("[data-buddy]");
+  if (buddy) {
+    const btnB = $(".buddy-btn", buddy), img = $(".buddy-img", buddy), say = $(".buddy-say", buddy), panel = $("#ask", buddy);
+    const log = $(".ask-log", buddy), data = JSON.parse(($("#ask-data") || {}).textContent || "[]");
+    const POSES = {
+      about: ["present", "Ask me anything"], work: ["laptop", "Want a demo?"], more: ["idea", "More builds here"],
+      experience: ["thumbs-up", "Need the résumé?"], field: ["present", "Ask Uzair"], education: ["idea", "Ask about training"],
+      faq: ["idea", "Got a question?"], contact: ["wave", "Say salaam!"],
+    };
+    let pose = "master";
+    const setPose = (k, line) => {
+      if (line) say.textContent = line;
+      if (k === pose) return; pose = k;
+      img.src = `/img/buddy-${k}.webp`;
+      if (motion) { buddy.classList.remove("pop"); void buddy.offsetWidth; buddy.classList.add("pop"); }
+    };
+    // preload the poses so a swap never flashes
+    Object.values(POSES).forEach(([k]) => { const im = new Image(); im.src = `/img/buddy-${k}.webp`; });
+    if (!buddy.hasAttribute("data-static")) {
+      const secs = Object.keys(POSES).map((id) => [id, document.getElementById(id) || ($(`#${id}-h`) || { closest: () => null }).closest("section")]).filter(([, el]) => el);
+      const hero = $(".hero"), trav = $(".traveller");
+      const onScroll = () => {
+        const mid = innerHeight * .5;
+        let cur = null; secs.forEach(([id, el]) => { const r = el.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = id; });
+        if (cur && panel.hidden) setPose(POSES[cur][0], POSES[cur][1]);
+        // on wide screens the big travelling mascot owns the top of the page; the companion takes over after it
+        const travOn = !!trav && getComputedStyle(trav).display !== "none" && trav.style.visibility === "visible";
+        buddy.classList.toggle("show", !panel.hidden || (scrollY > (hero ? hero.offsetHeight * .6 : 300) && !travOn));
+      };
+      addEventListener("scroll", onScroll, { passive: true }); addEventListener("load", onScroll); onScroll();
+    } else { buddy.classList.add("show"); setPose("wave", "Ask Uzair"); }
+
+    // the chat panel: answers come from the site's own content, typed after a short pause
+    const add = (cls, html) => { const p = document.createElement("div"); p.className = "msg " + cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
+    const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const open = (v) => {
+      panel.hidden = !v; btnB.setAttribute("aria-expanded", String(v)); buddy.classList.toggle("open", v);
+      if (v) { buddy.classList.add("show"); setPose("wave", "Ask Uzair"); ($("button[data-q]", panel) || panel).focus(); } else btnB.focus();
+    };
+    btnB.addEventListener("click", () => open(panel.hidden));
+    $(".ask-x", panel).addEventListener("click", () => open(false));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) open(false); });
+    $$("button[data-q]", panel).forEach((b) => b.addEventListener("click", () => {
+      const [q, a, links] = data[+b.dataset.q];
+      add("out", esc(q));
+      const t = add("in typing", "<i></i><i></i><i></i>");
+      setTimeout(() => {
+        t.classList.remove("typing");
+        t.innerHTML = esc(a) + (links && links.length ? `<span class="msg-links">${links.map(([l, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${esc(l)} →</a>`).join("")}</span>` : "");
+        log.scrollTop = log.scrollHeight;
+        $$("a[href^='#']", t).forEach((a2) => a2.addEventListener("click", () => open(false)));
+      }, motion ? 650 : 0);
+    }));
+    if (/[?&]ask=1/.test(location.search)) open(true);
   }
 
   // ---------- MasonryGallery: shortest-column placement, blur to focus on first view

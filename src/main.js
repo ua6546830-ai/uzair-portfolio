@@ -78,29 +78,4 @@
     addEventListener("scroll", onScroll, { passive: true });
   }
 
-  // ---------- the demonstration that draws itself
-  const data = JSON.parse(($("#demo-data") || {}).textContent || "[]");
-  const path = $(".trace"), panel = $(".panel"), factsEl = $(".demo-facts");
-  const draw = () => {
-    if (!path) return;
-    const len = path.getTotalLength();
-    path.style.transition = "none";
-    path.style.strokeDasharray = len; path.style.strokeDashoffset = motion ? len : 0;
-    path.getBoundingClientRect();
-    if (motion) { path.style.transition = "stroke-dashoffset 2s cubic-bezier(.4,0,.2,1)"; path.style.strokeDashoffset = 0; }
-  };
-  if (path && panel) {
-    if (motion && "IntersectionObserver" in window) {
-      path.style.strokeDasharray = path.getTotalLength(); path.style.strokeDashoffset = path.getTotalLength();
-      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { draw(); io.disconnect(); } }, { threshold: .4 });
-      io.observe(panel);
-    }
-    $$(".pick").forEach((b) => b.addEventListener("click", () => {
-      const v = data[+b.dataset.v]; if (!v) return;
-      $$(".pick").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      path.setAttribute("d", v.path); path.setAttribute("stroke-width", v.width);
-      factsEl.innerHTML = v.facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
-      draw();
-    }));
-  }
 })();

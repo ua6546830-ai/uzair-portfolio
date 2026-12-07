@@ -1,6 +1,6 @@
 // Builds the static site: content/site.json + src/ + public/  ->  dist/
 // node scripts/build.mjs        (no dependencies; Node 18+)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,12 +28,14 @@ const ICON = {
   LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
   GitHub: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
   Instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+  WhatsApp: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+  Resume: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
   Email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
 };
-const icon = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const icon = (k, s = 22) => !ICON[k] ? "" : `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const CROSS = '<svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M24 8h16v16h16v16H40v16H24V40H8V24h16z" fill="currentColor"/></svg>';
 
-const NAV = [["Work", "#work"], ["Shelf", "#shelf"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
+const NAV = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
 const nav = `
 <header class="nav" id="top">
   <div class="wrap nav-in">
@@ -52,6 +54,7 @@ const hero = `
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-in">
     <div class="hero-copy">
+      <p class="status"><span class="pulse" aria-hidden="true"></span>${h(C.hero.status)}</p>
       ${label(C.hero.kicker)}
       <h1 id="hero-h">${rich(C.hero.headline)}</h1>
       <p class="lede">${h(C.hero.lede)}</p>
@@ -61,6 +64,10 @@ const hero = `
   </div>
   <div class="wordmark hero-mark" aria-hidden="true">${letters(person.wordmark)}</div>
 </section>`;
+
+const tick = (C.ticker || []).map((t, i) => `<span class="${i % 2 ? "t-it" : "t-st"}">${h(t)}</span><span class="t-star">✦</span>`).join("");
+const ticker = `
+<div class="ticker" aria-hidden="true"><div class="t-lane"><div class="t-run">${tick}</div><div class="t-run">${tick}</div></div></div>`;
 
 const argument = `
 <section class="sec argument" id="about" aria-labelledby="arg-h">
@@ -74,15 +81,6 @@ const argument = `
   </div>
 </section>`;
 
-// bento blocks in an endless marquee (two blocks per lane, the lane duplicated for a seamless loop)
-const TK = C.toolkit.cards;
-const bento = (cards) => `<div class="bento">${cards.map(([l, t, d], i) => `<article class="bcard b${i}"><span class="b-spot" aria-hidden="true"></span><span class="b-glow" aria-hidden="true"></span><p class="b-l">${h(l)}</p><h3>${h(t)}</h3><p class="b-d">${h(d)}</p></article>`).join("")}</div>`;
-const lane = (cards, dir) => `<div class="lane ${dir}"><div class="track">${bento(cards.slice(0, 6))}${bento(cards.slice(6, 12))}</div><div class="track" aria-hidden="true">${bento(cards.slice(0, 6))}${bento(cards.slice(6, 12))}</div></div>`;
-const toolkit = `
-<section class="sec toolkit" id="toolkit" aria-labelledby="tk-h">
-  <div class="wrap"><div class="sec-head">${label(C.toolkit.label)}<h2 id="tk-h">${rich(C.toolkit.heading)}</h2></div></div>
-  <div class="marquee" data-marquee>${lane(TK, "l")}</div>
-</section>`;
 
 const featured = C.featured.map((p, i) => `
   <article class="feat${i % 2 ? " flip" : ""}" id="${h(p.id)}" data-reveal>
@@ -130,57 +128,19 @@ const work = `
       ${label("More builds")}
       <h2 id="more-h">Wellness, education, hospitality and <em>AI tools</em>.</h2>
     </div>
-    <div class="more-grid">
-      <ol class="list">${C.more.map((m, i) => `
-        <li><a class="list-row" href="${h(m.url)}" target="_blank" rel="noopener" data-swap="${i}">
-          <span class="list-n">${String(i + 6).padStart(2, "0")}</span>
-          <span class="list-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
-          <span class="list-d">${h(m.line)}</span>
-          <span class="list-go" aria-hidden="true">↗</span>
-        </a></li>`).join("")}
-      </ol>
-      <div class="swap" data-swap-stack aria-hidden="true">${C.more.map((m) => `<div class="swap-card"><img src="/img/${h(m.img)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>${h(m.name)}</span></div>`).join("")}</div>
-    </div>
+    <ol class="plist" data-plist>${C.more.map((m, i) => `
+      <li><a class="prow" href="${h(m.url)}" target="_blank" rel="noopener">
+        <span class="p-n">${String(i + 6).padStart(2, "0")}</span>
+        <span class="p-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
+        <span class="p-d">${h(m.line)}</span>
+        <span class="p-img" aria-hidden="true"><img src="/img/${h(m.img)}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
+        <span class="p-go" aria-hidden="true">↗</span>
+      </a></li>`).join("")}
+    </ol>
   </div>
-</section>
-<section class="sec shelf" id="shelf" aria-labelledby="shelf-h">
-  <div class="wrap"><div class="sec-head">${label(C.shelf.label)}<h2 id="shelf-h">${rich(C.shelf.heading)}</h2></div></div>
-  <div class="shelf-stage" data-shelf data-items="${h(JSON.stringify([...C.featured.map((p) => ({ image: `/img/${p.img}.webp`, text: p.name })), { image: "/img/samjha-wide.webp", text: "Samjha Rx" }, ...C.more.map((m) => ({ image: `/img/${m.img}.webp`, text: m.name }))]))}">
-    <noscript><p class="wrap">Ten products: ${[...C.featured, S, ...C.more].map((p) => h(p.name)).join(", ")}.</p></noscript>
-  </div>
-  <p class="wrap shelf-hint">${h(C.shelf.hint)} <span aria-hidden="true">⟷</span></p>
+  <div class="view-dot" aria-hidden="true">View <span>↗</span></div>
 </section>`;
 
-const D = C.demo;
-const demo = `
-<section class="sec demo" id="demo" aria-labelledby="demo-h">
-  <div class="wrap">
-    <div class="sec-head">
-      ${label(D.label)}
-      <h2 id="demo-h">${rich(D.heading)}</h2>
-      <p class="lede">${h(D.lede)}</p>
-    </div>
-    <div class="picker" role="group" aria-label="Choose a product">
-      ${D.variants.map((v, i) => `<button type="button" class="pick" data-v="${i}" aria-pressed="${i === 0}">${h(v.name)}</button>`).join("")}
-    </div>
-    <figure class="panel" data-reveal>
-      <svg viewBox="0 0 600 240" role="img" aria-label="Signal drawn for the chosen product" preserveAspectRatio="xMidYMid meet">
-        <g class="grid">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 60}" y1="0" x2="${i * 60}" y2="240"/>`).join("")}${Array.from({ length: 5 }, (_, i) => `<line x1="0" y1="${i * 60}" x2="600" y2="${i * 60}"/>`).join("")}</g>
-        <path class="trace" d="${h(D.variants[0].path)}" stroke-width="${D.variants[0].width}"/>
-      </svg>
-    </figure>
-    <dl class="facts demo-facts">${D.variants[0].facts.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>
-  </div>
-  <script type="application/json" id="demo-data">${JSON.stringify(D.variants).replace(/</g, "\\u003c")}</script>
-</section>`;
-
-const steps = `
-<section class="sec steps" aria-labelledby="steps-h">
-  <div class="wrap">
-    <div class="sec-head">${label(C.steps.label)}<h2 id="steps-h">${rich(C.steps.heading)}</h2></div>
-    <ol class="step-list">${C.steps.items.map(([t, d], i) => `<li><span class="big">0${i + 1}</span><h3>${h(t)}</h3><p>${h(d)}</p></li>`).join("")}</ol>
-  </div>
-</section>`;
 
 const E = C.experience;
 const experience = `
@@ -237,29 +197,49 @@ const faq = `
   </div>
 </section>`;
 
+const ASK = C.ask;
+const buddy = (open = true) => `
+<div class="buddy" data-buddy${open ? "" : ' data-static'}>
+  <div class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-h" hidden>
+    <div class="ask-top"><img src="/img/buddy-wave.webp" alt="" width="54" height="80"><div><p id="ask-h">Ask Uzair</p><small><span class="pulse" aria-hidden="true"></span>Answers from this site</small></div><button type="button" class="ask-x" aria-label="Close">×</button></div>
+    <div class="ask-log" aria-live="polite"><p class="msg in">${h(ASK.greeting)}</p></div>
+    <div class="ask-q">${ASK.items.map(([q], i) => `<button type="button" data-q="${i}">${h(q)}</button>`).join("")}</div>
+    <div class="ask-links">${person.links.map((l) => `<a href="${h(l.url)}"${ext(l.url)} aria-label="${h(l.label)}">${icon(l.label, 18)}</a>`).join("")}<a href="/resume/" aria-label="Résumé">${icon("Resume", 18)}</a></div>
+    <script type="application/json" id="ask-data">${JSON.stringify(ASK.items).replace(/</g, "\\u003c")}</script>
+  </div>
+  <button type="button" class="buddy-btn" aria-expanded="false" aria-controls="ask"><span class="buddy-say">Ask Uzair</span><img class="buddy-img" src="/img/buddy-master.webp" alt="" width="130" height="320"><span class="sr">Open Ask Uzair</span></button>
+</div>`;
+const HAS_PDF = existsSync(join(ROOT, "public", "uzair-ahmad-resume.pdf"));
 const close = `
 <footer class="close" id="contact">
   <div class="wrap">
     <div class="close-in">
-      <div><h2>${rich(C.close.heading)}</h2><p class="fine">${h(C.close.fine)}</p></div>
+      <div><h2>${rich(C.close.heading)}</h2><p class="fine">${h(C.close.fine)}</p>
+        <a class="big-mail" href="mailto:${h(person.email)}">${h(person.email)}</a></div>
       <div class="actions"><a class="beam" href="${h(C.close.primary.href)}"><span class="beam-ring" aria-hidden="true"></span><span class="beam-in" aria-hidden="true"></span><span class="beam-t">${h(C.close.primary.label)} <span aria-hidden="true">→</span></span></a>${btn(C.close.secondary, "line inv")}</div>
     </div>
+    <div class="cv" id="resume">
+      <div class="cv-k">${icon("Resume", 26)}<div><b>Résumé</b><small>One page, ATS-friendly, always current with this site</small></div></div>
+      <div class="cv-a"><a class="btn line inv" href="/resume/">Read online</a>${HAS_PDF ? `<a class="btn solid inv" href="/uzair-ahmad-resume.pdf" download>Download PDF</a>` : ""}</div>
+    </div>
     <ul class="contact-rows">${person.links.map((l) => `<li><a href="${h(l.url)}"${ext(l.url)}><span>${h(l.label)}</span><b>${h(l.handle)}</b><i aria-hidden="true">↗</i></a></li>`).join("")}</ul>
-    <div class="foot"><span>© ${new Date().getFullYear()} ${h(person.name)} · ${h(person.city)}</span><span>Hand-built in HTML, CSS and JavaScript</span><a href="#top">Back to top ↑</a></div>
+    <div class="foot"><span class="status inv"><span class="pulse" aria-hidden="true"></span>${h(C.hero.status)}</span><span>© ${new Date().getFullYear()} ${h(person.name)} · ${h(person.city)}</span><a href="#top">Back to top ↑</a></div>
   </div>
-  <div class="wordmark close-mark" aria-hidden="true">${letters(person.wordmark)}</div>
+  <div class="mega" aria-hidden="true"><div class="mega-lane"><span>${h(person.wordmark)}</span><span>${h(person.wordmark)}</span></div></div>
 </footer>`;
 
 // structured data for search engines and AI answer engines
 const ld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: URL_, email: `mailto:${person.email}`,
+    { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: URL_, email: `mailto:${person.email}`, telephone: person.phone,
       jobTitle: "Pharm.D candidate, pharma brand strategist and health-tech builder",
       address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "Federal Urdu University of Arts, Science and Technology (FUUAST)" }, { "@type": "CollegeOrUniversity", name: "Institute of Business Administration (IBA) Karachi" }],
       knowsAbout: ["Pharmaceutical marketing", "Brand planning", "Antimicrobial stewardship", "Digital health", "Clinical pharmacy", "Social media marketing", "Generative AI"],
-      sameAs: person.links.filter((l) => /^https/.test(l.url)).map((l) => l.url), image: `${URL_}/img/mascot-master.webp` },
+      sameAs: person.links.filter((l) => /^https/.test(l.url)).map((l) => l.url), image: `${URL_}/img/portrait.webp` },
+    { "@type": "ProfilePage", "@id": `${URL_}/#profile`, url: `${URL_}/`, name: site.title, description: site.description, inLanguage: site.lang, dateModified: site.updated, mainEntity: { "@id": `${URL_}/#person` } },
+    { "@type": "FAQPage", "@id": `${URL_}/#faq`, mainEntity: C.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     { "@type": "WebSite", "@id": `${URL_}/#site`, url: URL_, name: person.name, inLanguage: site.lang, publisher: { "@id": `${URL_}/#person` } },
     { "@type": "ItemList", name: "Products by Uzair Ahmad", itemListElement: [...C.featured.map((p) => ({ name: p.name, url: p.url, d: p.line })), ...C.more.map((m) => ({ name: m.name, url: m.url, d: m.line }))]
       .map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "SoftwareApplication", name: p.name, url: p.url, description: p.d, applicationCategory: "WebApplication", operatingSystem: "Web", author: { "@id": `${URL_}/#person` } } })) },
@@ -293,21 +273,21 @@ const page = `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="gridlines" aria-hidden="true"><div class="wrap"><span></span></div></div>
 ${nav}
 <img class="traveller" src="/img/mascot-master.webp" alt="" width="366" height="900" aria-hidden="true">
 <main id="main">
 ${hero}
+${ticker}
 ${argument}
-${toolkit}
 ${work}
-${demo}
-${steps}
 ${experience}
 ${wall}
 ${education}
 ${faq}
 </main>
 ${close}
+${buddy()}
 <nav class="dock" aria-label="Quick contact" data-dock>
   <div class="dock-panel">
     <a class="dock-i" href="#top" aria-label="Back to top">${icon("top")}<span class="dock-tip">Top</span></a>
@@ -316,13 +296,94 @@ ${close}
   </div>
 </nav>
 <div class="grain" aria-hidden="true"></div>
-<script src="/vendor/gsap.min.js" defer></script>
 <script src="/main.js" defer></script>
 <script src="/components.js" defer></script>
-<script type="module" src="/shelf.mjs"></script>
 </body>
 </html>
 `;
+
+
+// ---------- résumé: one ATS-friendly page built from the same content (single column, real text, standard headings)
+const RS = C.resume;
+const degrees = ED.rows.slice(0, 3), certs = ED.rows.slice(3);
+const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const resumeHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${h(person.name)} · Résumé · Pharm.D, Pharma Brand Strategist, Health-Tech Builder</title>
+<meta name="description" content="Résumé of ${h(person.name)}: final-year Pharm.D (FUUAST, CGPA 3.7), IBA Karachi brand management diploma, pharma brand planning, healthcare digital marketing and clinical software.">
+<link rel="canonical" href="${URL_}/resume/">
+<meta name="author" content="${h(person.name)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root { --ink: #141C2B; --ink2: #3d4657; --blue: #2346C9; --rule: #d9d3c7; --bg: #EFE9DD; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 14px/1.55 "Helvetica Neue", Arial, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px max(16px, calc(50% - 420px)); background: rgba(239,233,221,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); font: 700 11px/1 "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.bar a { color: var(--ink); text-decoration: none; }
+.bar .acts { display: flex; gap: 8px; }
+.bar .b { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; letter-spacing: inherit; cursor: pointer; }
+.bar .b.solid { background: var(--ink); color: #fff; }
+.sheet { max-width: 840px; margin: 28px auto 80px; background: #fff; padding: 52px 56px; box-shadow: 0 30px 60px -40px rgba(20,28,43,.5); }
+h1 { font: 500 38px/1.05 "Newsreader", Georgia, serif; letter-spacing: -.01em; }
+.role { margin-top: 6px; font-weight: 700; color: var(--blue); }
+.contact { margin-top: 10px; color: var(--ink2); font-size: 13px; }
+.contact a { color: inherit; }
+h2 { margin-top: 24px; padding-bottom: 4px; border-bottom: 1.5px solid var(--ink); font: 700 13px/1.3 "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: uppercase; }
+h3 { font-size: 14.5px; font-weight: 700; }
+.item { margin-top: 12px; break-inside: avoid; }
+.meta { display: flex; justify-content: space-between; gap: 16px; color: var(--ink2); font-size: 13px; }
+.meta span:last-child { white-space: nowrap; }
+ul { margin: 5px 0 0 18px; } li { margin-top: 2px; }
+p.sum { margin-top: 10px; }
+.skills p { margin-top: 6px; }
+.skills b, .proj b { font-weight: 700; }
+a { color: var(--blue); }
+.back { position: fixed; right: 18px; bottom: 16px; display: flex; align-items: flex-end; gap: 6px; text-decoration: none; color: var(--ink); font: 700 11px/1 "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.back span { padding: 8px 10px; background: #fff; border: 1px solid var(--ink); margin-bottom: 30px; }
+.back img { height: 110px; width: auto; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .back img { animation: none; } }
+@media (max-width: 640px) { .sheet { margin: 0; padding: 28px 20px 120px; box-shadow: none; } .meta { flex-direction: column; gap: 0; } .bar .hide-s { display: none; } h1 { font-size: 32px; } .back img { height: 80px; } }
+@page { size: A4; margin: 11mm 13mm; }
+@media print { body { background: #fff; font-size: 9.6pt; line-height: 1.38; } h1 { font-size: 26pt; } h3 { font-size: 10pt; } .meta, .contact { font-size: 9pt; } ul { margin-top: 2px; } li { margin-top: 0; } .bar, .back { display: none; } .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; } a { color: inherit; text-decoration: none; } h2 { margin-top: 10px; font-size: 10pt; } .item { margin-top: 5px; } p.sum, .skills p { margin-top: 4px; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="/">← Portfolio</a><div class="acts">${HAS_PDF ? `<a class="b solid" href="/uzair-ahmad-resume.pdf" download>Download PDF</a>` : ""}<button class="b hide-s" type="button" onclick="print()">Print</button></div></div>
+<main class="sheet">
+<header>
+<h1>${h(person.name)}</h1>
+<p class="role">${h(RS.headline)}</p>
+<p class="contact">${h(person.city)} · <a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a> · <a href="mailto:${h(person.email)}">${h(person.email)}</a><br>
+<a href="https://www.linkedin.com/in/uzairahmad02">linkedin.com/in/uzairahmad02</a> · <a href="https://github.com/ua6546830-ai">github.com/ua6546830-ai</a> · <a href="${URL_}/">${host(URL_)}</a></p>
+</header>
+
+<section><h2>Summary</h2><p class="sum">${h(RS.summary)}</p></section>
+
+<section><h2>Experience</h2>${E.items.map((x) => `
+<div class="item"><div class="meta"><h3>${h(x.role)}</h3><span>${h(x.when)}</span></div><div class="meta"><span>${h(x.org)}</span></div>
+<ul>${x.points.map((pt) => `<li>${h(pt)}</li>`).join("")}</ul></div>`).join("")}
+</section>
+
+<section><h2>Products and Projects</h2><ul class="proj">${[...C.featured.map((pp) => `<li><b>${h(pp.name)}</b> (${h(pp.kind)}): ${h(pp.body.split(". ")[0].replace(/\.$/, ""))}. ${host(pp.url)}</li>`), `<li><b>${h(S.name)}</b> (mobile): ${h(S.body.split(". ").slice(0, 2).join(". "))}.</li>`, ...C.more.map((m) => `<li><b>${h(m.name)}</b> (${h(m.kind)}): ${h(m.line)} ${host(m.url)}</li>`)].join("")}</ul></section>
+
+<section><h2>Brand Planning Projects</h2><ul>${C.brandProjects.items.map(([a, b, c]) => `<li><b>${h(a)}</b>: ${h(b)} (${h(c)})</li>`).join("")}</ul></section>
+
+<section><h2>Education</h2>${degrees.map(([a, b, f, n]) => `
+<div class="item"><div class="meta"><h3>${h(a)}</h3><span>${h(/^\d{4}$/.test(f) ? n : `CGPA ${f}`)}</span></div><div class="meta"><span>${h(b)}</span></div></div>`).join("")}
+</section>
+
+<section><h2>Certifications</h2><ul>${certs.map(([a, b, f, n]) => `<li>${h(a)}, ${h(b)} (${h(n === "Certificate" ? f : `${n}, ${f}`)})</li>`).join("")}</ul></section>
+
+<section class="skills"><h2>Skills</h2>${RS.skills.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join("")}</section>
+</main>
+<a class="back" href="/?ask=1"><span>Ask Uzair</span><img src="/img/buddy-wave.webp" alt="" width="130" height="320"></a>
+</body>
+</html>`;
 
 // ---------- write dist
 rmSync(OUT, { recursive: true, force: true });
@@ -330,12 +391,15 @@ mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 for (const f of readdirSync(join(ROOT, "src"))) cpSync(join(ROOT, "src", f), join(OUT, f));
 writeFileSync(join(OUT, "index.html"), page);
+mkdirSync(join(OUT, "resume"), { recursive: true });
+writeFileSync(join(OUT, "resume", "index.html"), resumeHtml);
 
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod>
 ${C.featured.map((p) => `    <image:image><image:loc>${URL_}/img/${p.img}.webp</image:loc></image:image>`).join("\n")}
   </url>
+  <url><loc>${URL_}/resume/</loc><lastmod>${site.updated}</lastmod></url>
 </urlset>
 `);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
@@ -354,9 +418,13 @@ ${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")}`)
 ## Education
 ${ED.rows.map(([a, b, f, n]) => `- ${a}, ${b} (${n}${/^\d/.test(f) && f !== n ? `, ${f}` : ""})`).join("\n")}
 
+## Résumé
+- ${URL_}/resume/${HAS_PDF ? ` (PDF: ${URL_}/uzair-ahmad-resume.pdf)` : ""}
+
 ## Contact
+- Phone and WhatsApp: ${person.phone}
 ${person.links.map((l) => `- ${l.label}: ${l.url.replace("mailto:", "")}`).join("\n")}
 `);
 writeFileSync(join(OUT, "site.webmanifest"), JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }] }, null, 2));
-writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ${h(person.name)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main class="wrap"><p class="label">404</p><h1>This page is <em>not on file</em>.</h1><p class="lede">The link may be old. Everything lives on the home page.</p><div class="actions"><a class="btn solid" href="/">Go to the home page</a></div></main></body></html>`);
+writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ${h(person.name)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main class="wrap"><p class="label">404</p><h1>This page is <em>not on file</em>.</h1><p class="lede">The link may be old. Everything lives on the home page.</p><div class="actions"><a class="btn solid" href="/">Go to the home page</a><a class="btn line" href="/resume/">Read the résumé</a></div></main>${buddy(false)}<script src="/components.js" defer></script></body></html>`);
 console.log("built dist/ ·", (page.length / 1024).toFixed(1), "KB html");
