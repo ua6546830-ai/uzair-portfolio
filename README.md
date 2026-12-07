@@ -21,6 +21,7 @@ Almost everything you will want to change is in **`content/site.json`**:
 | "Open to roles" status badge | `hero.status` |
 | Scrolling ticker under the hero | `ticker` |
 | Résumé summary and skills (the rest comes from experience, education and products) | `resume` |
+| Hiring / clients cards ("Two ways to work together") | `paths.cards` |
 | Ask Uzair questions and answers (the mascot companion) | `ask.items`: `[question, answer, [[link label, url], …]]` |
 | "From the field" photo wall | `wall.items`: `img` in `public/img`, `h` = height at 400 px wide, optional `url` |
 | Education folders | `education.folders`: label, colour, up to three papers |
@@ -35,6 +36,8 @@ Look and motion:
   and Ask Uzair panel (poses per section live in `POSES`), masonry wall, folders, tilted cards and the glowing-edge FAQ card.
   Their looks are at the end of `styles.css` ("Interface components" and "Warm-industrial layer").
 - `public/img/buddy-*.webp`: the companion's poses (320 px tall). Swap a file to change a pose.
+- Sound effects are synthesised in `components.js` (`SFX`, no audio files). They stay off until a visitor presses Sound in the nav; the choice is saved in the browser.
+- Page changes between the home page, résumé and 404 fade with the View Transitions API (browsers without it just load normally).
 - Everything respects "reduce motion": ticker, marquee, float, pulse and sweep stop and the layout stays readable.
 - `public/img/`: screenshots and mascot art. To swap the mascot pose, replace `mascot-master.webp` (keep about 900 px tall, transparent).
 - `public/og.jpg`: the 1200×630 image shown when the link is shared.

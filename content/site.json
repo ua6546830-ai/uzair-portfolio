@@ -572,5 +572,41 @@
         ]
       ]
     ]
+  },
+  "paths": {
+    "label": "Two ways to work together",
+    "heading": "Hiring, or <em>building</em>?",
+    "cards": [
+      {
+        "tag": "01 · For hiring teams",
+        "title": "Hire a pharmacist who ships.",
+        "body": "Pharma brand management, healthcare marketing and digital-health product roles. On-site in Karachi, hybrid or remote.",
+        "links": [
+          [
+            "Read the résumé",
+            "/resume/"
+          ],
+          [
+            "Download PDF",
+            "/uzair-ahmad-resume.pdf"
+          ]
+        ]
+      },
+      {
+        "tag": "02 · For brands and clinics",
+        "title": "Plan the brand, or build the tool.",
+        "body": "Launch plans, detailers and social content for pharma brands, and web tools for clinics, campaigns and competitions.",
+        "links": [
+          [
+            "WhatsApp me",
+            "https://wa.me/923478043689"
+          ],
+          [
+            "Email",
+            "mailto:ua6546830@gmail.com"
+          ]
+        ]
+      }
+    ]
   }
 }

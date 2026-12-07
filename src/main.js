@@ -79,3 +79,62 @@
   }
 
 })();
+
+// Second layer: nav state, progress, hero drift, counters, local clock, staggered reveals, heading wipes, card parallax
+(() => {
+  const motion = document.documentElement.classList.contains("motion");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const nav = $(".nav"), bar = $(".progress"), heroCopy = $(".hero-copy"), hero = $(".hero");
+  const pars = $$("[data-par]");
+
+  // Karachi clock: a recruiter abroad sees at a glance whether it is a sensible hour to call
+  const clock = $("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Karachi" });
+    const tick = () => { clock.textContent = fmt.format(new Date()); clock.dateTime = new Date().toISOString(); };
+    tick(); setInterval(tick, 30000);
+  }
+
+  // count the hero figures up once (keeps prefix, suffix and decimals: "+86.77%", "127+", "3.7")
+  if (motion) $$(".specs b").forEach((b, n) => {
+    const m = b.textContent.match(/^([^\d]*)([\d.]+)(.*)$/); if (!m) return;
+    const [, pre, num, post] = m, end = parseFloat(num), dec = (num.split(".")[1] || "").length;
+    b.style.minWidth = b.offsetWidth + "px";
+    const t0 = performance.now() + 500 + n * 120, D = 1400;
+    const step = (t) => {
+      const p = Math.min(1, Math.max(0, (t - t0) / D)), e = 1 - Math.pow(1 - p, 4);
+      b.textContent = pre + (end * e).toFixed(dec) + post;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    b.textContent = pre + (0).toFixed(dec) + post; requestAnimationFrame(step);
+  });
+
+  // staggered children and heading wipes, fired once
+  $$("[data-stagger]").forEach((list) => [...list.children].forEach((c, i) => c.style.setProperty("--d", `${Math.min(i, 8) * 70}ms`)));
+  const targets = [...$$("[data-stagger]"), ...$$(".sec-head h2, .close h2")];
+  if (motion && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+    targets.forEach((el) => io.observe(el));
+  } else targets.forEach((el) => el.classList.add("in"));
+
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const sy = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    if (nav) nav.classList.toggle("scrolled", sy > 24);
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
+    if (!motion) return;
+    if (heroCopy && hero && sy < hero.offsetHeight) {
+      heroCopy.style.transform = sy > 0 ? `translateY(${-sy * .18}px)` : "";
+      heroCopy.style.opacity = String(Math.max(0, 1 - sy / (hero.offsetHeight * .75)));
+    }
+    pars.forEach((el) => {
+      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const k = ((r.top + r.height / 2) - vh / 2) / vh; // -1..1 around the centre of the screen
+      el.style.transform = innerWidth > 900 ? `translateY(${(k * 60 * +el.dataset.par).toFixed(1)}px)` : "";
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); frame();
+})();

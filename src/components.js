@@ -14,6 +14,47 @@
     io.observe(el);
   };
 
+
+  // ---------- UI sound: synthesised with Web Audio (no files). Off until the visitor turns it on; the choice is remembered.
+  const SFX = (() => {
+    let ctx = null, on = false, last = 0;
+    try { on = localStorage.getItem("ua-sound") === "on"; } catch (e) { /* private mode */ }
+    const ac = () => { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === "suspended") ctx.resume(); return ctx; };
+    const tone = (f1, f2, dur, type = "sine", vol = .05, delay = 0) => {
+      const a = ac(); if (!a) return;
+      const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.setValueAtTime(f1, t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+    };
+    const swish = (dur = .16, vol = .05) => {
+      const a = ac(); if (!a) return;
+      const n = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = n.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+      const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = "bandpass"; f.frequency.setValueAtTime(900, a.currentTime); f.frequency.exponentialRampToValueAtTime(3200, a.currentTime + dur); f.Q.value = .8;
+      g.gain.value = vol; src.buffer = n; src.connect(f).connect(g).connect(a.destination); src.start();
+    };
+    const SOUNDS = {
+      hover: () => tone(2200, 2000, .03, "sine", .012),
+      tap: () => { tone(620, 880, .06, "triangle", .045); },
+      pop: () => tone(420, 980, .1, "sine", .05),
+      open: () => { tone(880, 880, .22, "sine", .04); tone(1320, 1320, .3, "sine", .03, .07); },
+      close: () => tone(700, 420, .12, "sine", .035),
+      msg: () => { tone(1040, 1040, .07, "sine", .03); tone(1560, 1560, .09, "sine", .02, .05); },
+      paper: () => swish(.18, .06),
+      on: () => { tone(660, 660, .1, "sine", .04); tone(990, 990, .14, "sine", .04, .08); tone(1320, 1320, .2, "sine", .03, .16); },
+    };
+    const play = (k) => { if (!on || !SOUNDS[k]) return; if (k === "hover") { const t = performance.now(); if (t - last < 70) return; last = t; } SOUNDS[k](); };
+    const set = (v) => { on = v; try { localStorage.setItem("ua-sound", v ? "on" : "off"); } catch (e) { /* ignore */ } $$(".snd").forEach((b) => b.setAttribute("aria-pressed", String(v))); if (v) { ac(); SOUNDS.on(); } };
+    $$(".snd").forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.addEventListener("click", () => set(!on)); });
+    // event-wide hooks: soft tick on hover, tap on press
+    const hov = ".btn, .beam, .pill, .prow, .dock-i, .list-row, .go, .contact-rows a, .ask-q button, .ask-links a, .path-links a, .folder, .buddy-btn, .m-item";
+    if (fine) document.addEventListener("pointerover", (e) => { const el = e.target.closest(hov); if (el && !el.contains(e.relatedTarget)) play("hover"); });
+    document.addEventListener("click", (e) => { if (e.target.closest(".snd")) return; if (e.target.closest("a, button, summary")) play("tap"); });
+    return { play };
+  })();
+
   // ---------- PillNav: the hover circle and label swap are CSS; here only the active section dot
   const pills = $$(".pill[data-sec]");
   if (pills.length && "IntersectionObserver" in window) {
@@ -83,6 +124,7 @@
       if (k === pose) return; pose = k;
       img.src = `/img/buddy-${k}.webp`;
       if (motion) { buddy.classList.remove("pop"); void buddy.offsetWidth; buddy.classList.add("pop"); }
+      SFX.play("pop");
     };
     // preload the poses so a swap never flashes
     Object.values(POSES).forEach(([k]) => { const im = new Image(); im.src = `/img/buddy-${k}.webp`; });
@@ -104,7 +146,7 @@
     const add = (cls, html) => { const p = document.createElement("div"); p.className = "msg " + cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; };
     const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
     const open = (v) => {
-      panel.hidden = !v; btnB.setAttribute("aria-expanded", String(v)); buddy.classList.toggle("open", v);
+      panel.hidden = !v; btnB.setAttribute("aria-expanded", String(v)); buddy.classList.toggle("open", v); SFX.play(v ? "open" : "close");
       if (v) { buddy.classList.add("show"); setPose("wave", "Ask Uzair"); ($("button[data-q]", panel) || panel).focus(); } else btnB.focus();
     };
     btnB.addEventListener("click", () => open(panel.hidden));
@@ -115,7 +157,7 @@
       add("out", esc(q));
       const t = add("in typing", "<i></i><i></i><i></i>");
       setTimeout(() => {
-        t.classList.remove("typing");
+        t.classList.remove("typing"); SFX.play("msg");
         t.innerHTML = esc(a) + (links && links.length ? `<span class="msg-links">${links.map(([l, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${esc(l)} →</a>`).join("")}</span>` : "");
         log.scrollTop = log.scrollHeight;
         $$("a[href^='#']", t).forEach((a2) => a2.addEventListener("click", () => open(false)));
@@ -146,7 +188,7 @@
   // ---------- InteractiveFolder: click to open and fan the papers; papers follow the pointer a little
   $$(".folder").forEach((f) => {
     const papers = $$(".paper", f);
-    const set = (open) => { f.classList.toggle("open", open); f.setAttribute("aria-expanded", String(open)); if (!open) papers.forEach((p) => p.style.removeProperty("--m")); };
+    const set = (open) => { SFX.play("paper"); f.classList.toggle("open", open); f.setAttribute("aria-expanded", String(open)); if (!open) papers.forEach((p) => p.style.removeProperty("--m")); };
     f.addEventListener("click", (e) => { e.stopPropagation(); set(!f.classList.contains("open")); });
     if (motion && fine) f.addEventListener("pointermove", (e) => {
       if (!f.classList.contains("open")) return;

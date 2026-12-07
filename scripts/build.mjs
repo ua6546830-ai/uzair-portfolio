@@ -9,6 +9,7 @@ const OUT = join(ROOT, "dist");
 const C = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
 const { site, person } = C;
 const URL_ = site.url.replace(/\/$/, "");
+const HAS_PDF = existsSync(join(ROOT, "public", "uzair-ahmad-resume.pdf"));
 
 // text helpers: h() escapes; rich() also allows <em> for the italic accent phrase
 const h = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -30,6 +31,8 @@ const ICON = {
   Instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
   WhatsApp: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
   Resume: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
+  SoundOn: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>',
+  SoundOff: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
   Email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
 };
 const icon = (k, s = 22) => !ICON[k] ? "" : `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -46,8 +49,10 @@ const nav = `
       ${NAV.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}
       <a class="btn solid sm" href="mailto:${h(person.email)}">Email me</a>
     </nav>
-    <a class="btn solid sm nav-cta" href="mailto:${h(person.email)}">Email me</a>
+    <div class="nav-r"><button type="button" class="snd" aria-pressed="false" aria-label="Sound effects"><span class="snd-off">${icon("SoundOff", 16)}</span><span class="snd-on">${icon("SoundOn", 16)}</span><span class="snd-t">Sound</span></button>
+    <a class="btn solid sm nav-cta" href="mailto:${h(person.email)}">Email me</a></div>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>`;
 
 const hero = `
@@ -59,6 +64,7 @@ const hero = `
       <h1 id="hero-h">${rich(C.hero.headline)}</h1>
       <p class="lede">${h(C.hero.lede)}</p>
       <div class="actions">${btn(C.hero.primary, "solid")}${btn(C.hero.secondary, "line")}</div>
+      <p class="readout"><span>Karachi</span><i aria-hidden="true"></i><span><time data-clock>PKT</time> local time</span><i aria-hidden="true"></i><span>UTC+5</span></p>
     </div>
     <ul class="specs">${C.hero.specs.map(([k, v]) => `<li><span>${h(k)}</span><b>${h(v)}</b></li>`).join("")}</ul>
   </div>
@@ -128,7 +134,7 @@ const work = `
       ${label("More builds")}
       <h2 id="more-h">Wellness, education, hospitality and <em>AI tools</em>.</h2>
     </div>
-    <ol class="plist" data-plist>${C.more.map((m, i) => `
+    <ol class="plist" data-plist data-stagger>${C.more.map((m, i) => `
       <li><a class="prow" href="${h(m.url)}" target="_blank" rel="noopener">
         <span class="p-n">${String(i + 6).padStart(2, "0")}</span>
         <span class="p-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
@@ -149,7 +155,7 @@ const experience = `
     <div class="exp-grid">
     <div>
     <div class="sec-head">${label(E.label)}<h2 id="exp-h">${rich(E.heading)}</h2></div>
-    <ol class="timeline">${E.items.map((x) => `
+    <ol class="timeline" data-stagger>${E.items.map((x) => `
       <li><span class="when">${h(x.when)}</span>
         <div><h3>${h(x.role)}</h3><p class="org">${h(x.org)}</p><ul>${x.points.map((p) => `<li>${h(p)}</li>`).join("")}</ul></div></li>`).join("")}
     </ol>
@@ -175,7 +181,22 @@ const education = `
   <div class="wrap">
     <div class="edu-head"><div class="sec-head">${label(ED.label)}<h2 id="edu-h">${rich(ED.heading)}</h2></div>
     <div class="folders">${ED.folders.map((f) => `<button type="button" class="folder" style="--fc:${h(f.color)}" aria-expanded="false" aria-label="${h(f.label)}: ${f.papers.map(h).join(", ")}"><span class="f-back"><span class="f-tab"></span>${f.papers.map((pp, i) => `<span class="paper p${i}">${h(pp)}</span>`).join("")}<span class="flap fl"></span><span class="flap fr"><b>${h(f.label)}</b></span></span></button>`).join("")}</div></div>
-    <ul class="measures">${ED.rows.map(([a, b, fig, note]) => `<li><span class="m-t"><b>${h(a)}</b><small>${h(b)}</small></span><span class="m-n">${h(note)}</span><span class="m-f">${h(fig)}</span></li>`).join("")}</ul>
+    <ul class="measures" data-stagger>${ED.rows.map(([a, b, fig, note]) => `<li><span class="m-t"><b>${h(a)}</b><small>${h(b)}</small></span><span class="m-n">${h(note)}</span><span class="m-f">${h(fig)}</span></li>`).join("")}</ul>
+  </div>
+</section>`;
+
+const PA = C.paths;
+const paths = `
+<section class="sec paths" id="paths" aria-labelledby="paths-h">
+  <div class="wrap">
+    <div class="sec-head">${label(PA.label)}<h2 id="paths-h">${rich(PA.heading)}</h2></div>
+    <div class="path-grid">${PA.cards.map((c, i) => `
+      <div class="path-par" data-par="${i ? -1 : 1}"><article class="path p${i}" data-reveal>
+        <div class="path-top"><span class="path-ic" aria-hidden="true">${i ? "↗" : "✚"}</span><span class="path-tag">${h(c.tag)}</span></div>
+        <div><h3>${h(c.title)}</h3><p>${h(c.body)}</p></div>
+        <div class="path-links">${c.links.filter(([, u]) => u !== "/uzair-ahmad-resume.pdf" || HAS_PDF).map(([l, u]) => `<a href="${h(u)}"${ext(u)}${u.endsWith(".pdf") ? " download" : ""}>${h(l)} <span aria-hidden="true">→</span></a>`).join("")}</div>
+      </article></div>`).join("")}
+    </div>
   </div>
 </section>`;
 
@@ -209,7 +230,6 @@ const buddy = (open = true) => `
   </div>
   <button type="button" class="buddy-btn" aria-expanded="false" aria-controls="ask"><span class="buddy-say">Ask Uzair</span><img class="buddy-img" src="/img/buddy-master.webp" alt="" width="130" height="320"><span class="sr">Open Ask Uzair</span></button>
 </div>`;
-const HAS_PDF = existsSync(join(ROOT, "public", "uzair-ahmad-resume.pdf"));
 const close = `
 <footer class="close" id="contact">
   <div class="wrap">
@@ -222,7 +242,7 @@ const close = `
       <div class="cv-k">${icon("Resume", 26)}<div><b>Résumé</b><small>One page, ATS-friendly, always current with this site</small></div></div>
       <div class="cv-a"><a class="btn line inv" href="/resume/">Read online</a>${HAS_PDF ? `<a class="btn solid inv" href="/uzair-ahmad-resume.pdf" download>Download PDF</a>` : ""}</div>
     </div>
-    <ul class="contact-rows">${person.links.map((l) => `<li><a href="${h(l.url)}"${ext(l.url)}><span>${h(l.label)}</span><b>${h(l.handle)}</b><i aria-hidden="true">↗</i></a></li>`).join("")}</ul>
+    <ul class="contact-rows" data-stagger>${person.links.map((l) => `<li><a href="${h(l.url)}"${ext(l.url)}><span>${h(l.label)}</span><b>${h(l.handle)}</b><i aria-hidden="true">↗</i></a></li>`).join("")}</ul>
     <div class="foot"><span class="status inv"><span class="pulse" aria-hidden="true"></span>${h(C.hero.status)}</span><span>© ${new Date().getFullYear()} ${h(person.name)} · ${h(person.city)}</span><a href="#top">Back to top ↑</a></div>
   </div>
   <div class="mega" aria-hidden="true"><div class="mega-lane"><span>${h(person.wordmark)}</span><span>${h(person.wordmark)}</span></div></div>
@@ -284,6 +304,7 @@ ${work}
 ${experience}
 ${wall}
 ${education}
+${paths}
 ${faq}
 </main>
 ${close}
@@ -346,7 +367,10 @@ a { color: var(--blue); }
 .back span { padding: 8px 10px; background: #fff; border: 1px solid var(--ink); margin-bottom: 30px; }
 .back img { height: 110px; width: auto; animation: bob 3s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .back img { animation: none; } }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vo .35s cubic-bezier(.16,1,.3,1) both; } ::view-transition-new(root) { animation: vi .55s cubic-bezier(.16,1,.3,1) both; }
+@keyframes vo { to { opacity: 0; transform: translateY(-12px); } } @keyframes vi { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .back img { animation: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 @media (max-width: 640px) { .sheet { margin: 0; padding: 28px 20px 120px; box-shadow: none; } .meta { flex-direction: column; gap: 0; } .bar .hide-s { display: none; } h1 { font-size: 32px; } .back img { height: 80px; } }
 @page { size: A4; margin: 11mm 13mm; }
 @media print { body { background: #fff; font-size: 9.6pt; line-height: 1.38; } h1 { font-size: 26pt; } h3 { font-size: 10pt; } .meta, .contact { font-size: 9pt; } ul { margin-top: 2px; } li { margin-top: 0; } .bar, .back { display: none; } .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; } a { color: inherit; text-decoration: none; } h2 { margin-top: 10px; font-size: 10pt; } .item { margin-top: 5px; } p.sum, .skills p { margin-top: 4px; } }
