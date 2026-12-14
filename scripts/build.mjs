@@ -108,14 +108,14 @@ const featured = C.featured.map((p, i) => `
 const S = C.samjha;
 const samjha = `
   <article class="feat samjha flip" id="samjha" data-reveal>
-    <figure class="tilt phone-tilt" data-tilt data-caption="Samjha Rx · demo on request"><div class="tilt-in"><div class="phone-shot"><img src="/img/samjha.webp" alt="Samjha Rx prescription confirmation screen" width="860" height="1864" loading="lazy" decoding="async"></div></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure>
+    <figure class="tilt phone-tilt" data-tilt data-caption="Samjha Rx · live at samjha-rx.vercel.app"><div class="tilt-in"><div class="phone-shot"><img src="/img/samjha.webp" alt="Samjha Rx home screen with a handwritten slip being decoded" width="860" height="1864" loading="lazy" decoding="async"></div></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure>
     <div class="feat-copy">
-      <p class="label"><span class="num">05</span> ${h(S.kind)}</p>
+      <p class="label"><span class="num">0${C.featured.length + 1}</span> ${h(S.kind)}</p>
       <h3>${h(S.name)}</h3>
       <p class="tagline">${h(S.line)}</p>
       <p class="body">${h(S.body)}</p>
       ${facts(S.facts)}
-      <a class="go" href="mailto:${h(person.email)}?subject=Samjha%20Rx%20demo">Ask for a demo <span aria-hidden="true">→</span></a>
+      <a class="go" href="${h(S.url)}" target="_blank" rel="noopener">Open ${h(S.name)} <span aria-hidden="true">↗</span></a>
     </div>
   </article>`;
 
@@ -124,7 +124,7 @@ const work = `
   <div class="wrap">
     <div class="sec-head">
       ${label("Selected work")}
-      <h2 id="work-h">Five clinical tools, <em>built end to end</em>.</h2>
+      <h2 id="work-h">Six clinical tools, <em>built end to end</em>.</h2>
     </div>
     ${featured}
     ${samjha}
@@ -404,7 +404,7 @@ a { color: var(--blue); }
 <ul>${x.points.map((pt) => `<li>${h(pt)}</li>`).join("")}</ul></div>`).join("")}
 </section>
 
-<section><h2>Products and Projects</h2><ul class="proj">${[...C.featured.map((pp) => `<li><b>${h(pp.name)}</b> (${h(pp.kind)}): ${h(pp.body.split(". ")[0].replace(/\.$/, ""))}. ${host(pp.url)}</li>`), `<li><b>${h(S.name)}</b> (mobile): ${h(S.body.split(". ").slice(0, 2).join(". "))}.</li>`, ...C.more.map((m) => `<li><b>${h(m.name)}</b> (${h(m.kind)}): ${h(m.line)} ${host(m.url)}</li>`)].join("")}</ul></section>
+<section><h2>Products and Projects</h2><ul class="proj">${[...C.featured.map((pp) => `<li><b>${h(pp.name)}</b> (${h(pp.kind)}): ${h(pp.body.split(". ")[0].replace(/\.$/, ""))}. ${host(pp.url)}</li>`), `<li><b>${h(S.name)}</b> (${h(S.kind)}): ${h(S.body.split(". ")[0])}. ${host(S.url)}</li>`, ...C.more.map((m) => `<li><b>${h(m.name)}</b> (${h(m.kind)}): ${h(m.line)} ${host(m.url)}</li>`)].join("")}</ul></section>
 
 <section><h2>Brand Planning Projects</h2><ul>${C.brandProjects.items.map(([a, b, c]) => `<li><b>${h(a)}</b>: ${h(b)} (${h(c)})</li>`).join("")}</ul></section>
 
@@ -445,7 +445,7 @@ writeFileSync(join(OUT, "llms.txt"), `# ${person.name}
 ${plain(C.argument.lede)}
 
 ## Products
-${[...C.featured.map((p) => `- [${p.name}](${p.url}): ${p.kind}. ${p.line} ${p.body}`), `- ${S.name} (mobile, demo on request): ${S.line} ${S.body}`, ...C.more.map((m) => `- [${m.name}](${m.url}): ${m.kind}. ${m.line}`)].join("\n")}
+${[...C.featured.map((p) => `- [${p.name}](${p.url}): ${p.kind}. ${p.line} ${p.body}`), `- [${S.name}](${S.url}): ${S.kind}. ${S.line} ${S.body}`, ...C.more.map((m) => `- [${m.name}](${m.url}): ${m.kind}. ${m.line}`)].join("\n")}
 
 ## Experience
 ${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")}`).join("\n")}

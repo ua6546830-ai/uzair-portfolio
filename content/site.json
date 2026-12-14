@@ -62,7 +62,7 @@
       ],
       [
         "Products shipped",
-        "10"
+        "11"
       ],
       [
         "Students trained free",
@@ -108,6 +108,29 @@
     ]
   },
   "featured": [
+    {
+      "id": "nigahban",
+      "name": "Nigahban",
+      "kind": "Diabetic eye screening · on-device AI",
+      "line": "A retinal screen at the pharmacy counter.",
+      "body": "Two on-device models grade diabetic retinopathy and screen for seven other eye diseases from one photo, offline, in under a second. Conformal prediction hands uncertain eyes to a specialist, and an agent plans the referral in Urdu and follows up until the patient is seen. Research prototype, not yet validated on Pakistani eyes.",
+      "facts": [
+        [
+          "Runs",
+          "Offline, in the browser"
+        ],
+        [
+          "Held-out test",
+          "7,026 eyes, AUC 0.91 for referable DR"
+        ],
+        [
+          "Built for",
+          "HealthaCon 2027"
+        ]
+      ],
+      "url": "https://nigahban.vercel.app/",
+      "img": "nigahban"
+    },
     {
       "id": "amrshield",
       "name": "AMR-Shield PK",
@@ -203,23 +226,24 @@
   ],
   "samjha": {
     "name": "Samjha Rx",
-    "kind": "Patient-first prescriptions · mobile",
+    "kind": "Patient-first prescriptions · web app",
     "line": "Prescriptions that finally make sense.",
-    "body": "Scan a label or type the prescription. Samjha Rx extracts each medicine, dose and frequency, then puts every field through a human-in-the-loop confirmation gate. Missing or unclear parameters are never guessed.",
+    "body": "Photograph or type a prescription. Samjha Rx reads it, on the phone itself when the AI service is busy, and turns each line into a plain plan in English, Roman Urdu or Urdu. Unclear doses go to a pharmacist to confirm; missing ones are never guessed.",
     "facts": [
       [
         "Languages",
         "English, Roman Urdu, Urdu"
       ],
       [
-        "Intake",
-        "Label photo or typed Rx"
+        "Reading",
+        "AI, or on-phone OCR offline"
       ],
       [
         "Safety",
-        "Every field confirmed"
+        "Pharmacist confirms unclear lines"
       ]
-    ]
+    ],
+    "url": "https://samjha-rx.vercel.app/"
   },
   "more": [
     {
@@ -421,7 +445,7 @@
       ],
       [
         "Are the clinical apps using real patient data?",
-        "No. Every public demo runs on synthetic data and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices."
+        "No. Every public demo runs on synthetic data or on public, de-identified research images (Nigahban's sample eyes come from the EyePACS and ODIR-5K datasets), and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices."
       ],
       [
         "Do you work remotely?",
@@ -487,7 +511,7 @@
   ],
   "resume": {
     "headline": "Pharm.D Candidate · Pharmaceutical Brand Strategist · Health-Tech Builder",
-    "summary": "Final-year Doctor of Pharmacy (Pharm.D) candidate at FUUAST (CGPA 3.7) with a Diploma in Brand Management & Marketing from IBA Karachi. Combines clinical pharmacy training with pharmaceutical marketing and software: wrote brand and campaign plans in PharmEvo's cardiology portfolio, raised social media engagement by 86.77%, and shipped 10 web products, including the clinical tools AMR-Shield PK, DiVascura, AMR Pulse and BP Passport. As President of the FUUAST Pharmacy Society, trained 127+ students free of charge.",
+    "summary": "Final-year Doctor of Pharmacy (Pharm.D) candidate at FUUAST (CGPA 3.7) with a Diploma in Brand Management & Marketing from IBA Karachi. Combines clinical pharmacy training with pharmaceutical marketing and software: wrote brand and campaign plans in PharmEvo's cardiology portfolio, raised social media engagement by 86.77%, and shipped 11 products, including the clinical tools Nigahban, Samjha Rx, AMR-Shield PK, DiVascura, AMR Pulse and BP Passport. As President of the FUUAST Pharmacy Society, trained 127+ students free of charge.",
     "skills": [
       [
         "Pharmaceutical marketing",
@@ -549,7 +573,7 @@
       ],
       [
         "Are the clinical apps using real patient data?",
-        "No. Every public demo runs on synthetic data and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices.",
+        "No. Every public demo runs on synthetic data or on public, de-identified research images (Nigahban's sample eyes come from the EyePACS and ODIR-5K datasets), and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices.",
         []
       ],
       [
