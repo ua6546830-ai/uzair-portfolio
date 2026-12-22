@@ -1,140 +1,112 @@
-// Uzair Ahmad portfolio: motion and interaction. No dependencies.
-(() => {
-  const motion = document.documentElement.classList.contains("motion");
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (t) => t * t * (3 - 2 * t);
+// The page works without this file. It adds the Ask Uzair panel and the Copy button, closes the phone menu for you, moves
+// the highlights that follow you, plays each drawing once, and then loads the moving light (light.js) when everything else is done.
+const $ = (q, root = document) => root.querySelector(q);
+const $$ = (q, root = document) => [...root.querySelectorAll(q)];
+const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+const place = (node, at, size, name) => {
+  // the first time, it appears in place; after that it travels
+  const show = () => node.classList.add("on");
+  node.style.setProperty("--at", `${at}px`);
+  node.style.setProperty(name, `${size}px`);
+  if (!node.classList.contains("on")) node.offsetWidth;
+  show();
+};
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ---------- mobile menu
-  const btn = $(".menu-btn"), menu = $("#menu");
-  if (btn && menu) {
-    const set = (open) => { menu.classList.toggle("open", open); $(".nav").classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close" : "Menu"; document.body.style.overflow = open ? "hidden" : ""; };
-    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
-    $$("a", menu).forEach((a) => a.addEventListener("click", () => set(false)));
-    addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+// ---------- phone menu: a native <details>, so it opens on its own
+const menu = $("[data-menu]");
+const shut = () => { menu.open = false; };
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) shut(); });
+document.addEventListener("click", (e) => { if (!menu.contains(e.target)) shut(); });
+menu.addEventListener("focusout", (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) shut(); }); // tabbing past the last link closes it
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { shut(); $("summary", menu).focus(); } });
+
+// ---------- top bar: a lighter pill of glass marks the section you are in
+const links = $("[data-links]"), here = make("i", { className: "here" });
+links.append(here);
+const spy = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    const now = target.id && $(`a[href="#${target.id}"]`, links);
+    for (const a of $$("a", links)) if (a === now) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    if (now) place(here, now.offsetLeft, now.offsetWidth, "--w"); else here.classList.remove("on");
   }
+}, { rootMargin: "-40% 0px -55%" });
+$$("main > section").forEach((s) => spy.observe(s));
+// and over the navy section the bar itself turns dark, as real glass would
+const bar = $(".top");
+new IntersectionObserver(([navy]) => bar.classList.toggle("night", navy.isIntersecting), { rootMargin: "-40px 0px -99%" }).observe($("#contact"));
 
-  // ---------- wordmark letters get an index for the load reveal
-  $$(".wordmark").forEach((w) => $$("span", w).forEach((s, i) => s.style.setProperty("--i", i)));
-
-  // ---------- entry reveals: fire once, never un-reveal
-  const reveal = $$("[data-reveal]");
-  if (motion && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-    reveal.forEach((el) => io.observe(el));
-  } else reveal.forEach((el) => el.classList.add("in"));
-
-  // ---------- the travelling mascot + wordmark spread, both bound to scroll position (reversible)
-  const trav = $(".traveller"), hero = $(".hero"), arg = $("#about"), work = $("#work");
-  const mark = $$(".hero-mark span");
-  let stops = [], wide = true;
-  const layout = () => {
-    const vh = innerHeight, top = (el) => el.getBoundingClientRect().top + scrollY;
-    wide = innerWidth >= 900;
-    stops = [];
-    if (!wide) return;
-    const a = top(arg) - 58, w = top(work);
-    const lede = $(".argument .lede"), H = trav.offsetHeight, k = .46;
-    const seat = lede.getBoundingClientRect().bottom + scrollY + 48 + H * k; // page y where the mascot stands in "What I do"
-    // x: fraction of viewport width. y: bottom edge as a fraction of the viewport, or py: a page position (it then scrolls with the page)
-    stops = [
-      { s: 0, x: .76, y: .93, r: 0, k: 1, o: 1 },
-      { s: a * .16, x: .74, y: 1.02, r: 4, k: .82, o: 1 },
-      { s: a * .42, x: .7, y: 1.75, r: 10, k: .6, o: 1 },
-      { s: a * .5, x: .22, y: 1.75, r: -6, k, o: 1 },
-      { s: a * .95, x: .22, py: seat, r: -5, k, o: 1 },
-      { s: w - vh * .9, x: .22, py: seat, r: -5, k, o: 1 },
-      { s: w - vh * .55, x: .16, py: seat + 60, r: -12, k: .4, o: 0 },
-    ];
-  };
-  const vy = (st, sy, vh) => st.py !== undefined ? (st.py - sy) / vh : st.y;
-  const frame = () => {
-    const sy = scrollY, vw = innerWidth, vh = innerHeight;
-    if (trav && motion && stops.length) {
-      let i = 0; while (i < stops.length - 2 && sy > stops[i + 1].s) i++;
-      const A = stops[i], B = stops[i + 1];
-      const t = smooth(clamp((sy - A.s) / Math.max(1, B.s - A.s)));
-      const L = (p) => A[p] + (B[p] - A[p]) * t;
-      const Y = vy(A, sy, vh) + (vy(B, sy, vh) - vy(A, sy, vh)) * t;
-      const o = sy >= stops[stops.length - 1].s ? 0 : L("o");
-      const h = trav.offsetHeight, w = trav.offsetWidth;
-      trav.style.transform = `translate(${L("x") * vw - w / 2}px, ${Y * vh - h}px) rotate(${L("r")}deg) scale(${L("k")})`;
-      trav.style.opacity = o;
-      trav.style.visibility = o <= 0.01 ? "hidden" : "visible";
-    } else if (trav) trav.style.visibility = "hidden";
-    if (motion && hero && mark.length) {
-      const p = clamp(sy / hero.offsetHeight), mid = (mark.length - 1) / 2;
-      mark.forEach((s, i) => { s.style.transform = p > 0 ? `translate(${(i - mid) * p * 1.6}vw, ${p * 34}%)` : ""; });
-    }
-  };
-  let ticking = false;
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
-  if (trav && motion) {
-    const go = () => { layout(); frame(); };
-    if (trav.complete) go(); else trav.addEventListener("load", go);
-    addEventListener("resize", go);
-    addEventListener("load", go);
-    addEventListener("scroll", onScroll, { passive: true });
-  }
-
-})();
-
-// Second layer: nav state, progress, hero drift, counters, local clock, staggered reveals, heading wipes, card parallax
-(() => {
-  const motion = document.documentElement.classList.contains("motion");
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const nav = $(".nav"), bar = $(".progress"), heroCopy = $(".hero-copy"), hero = $(".hero");
-  const pars = $$("[data-par]");
-
-  // Karachi clock: a recruiter abroad sees at a glance whether it is a sensible hour to call
-  const clock = $("[data-clock]");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Karachi" });
-    const tick = () => { clock.textContent = fmt.format(new Date()); clock.dateTime = new Date().toISOString(); };
-    tick(); setInterval(tick, 30000);
-  }
-
-  // count the hero figures up once (keeps prefix, suffix and decimals: "+86.77%", "127+", "3.7")
-  if (motion) $$(".specs b").forEach((b, n) => {
-    const m = b.textContent.match(/^([^\d]*)([\d.]+)(.*)$/); if (!m) return;
-    const [, pre, num, post] = m, end = parseFloat(num), dec = (num.split(".")[1] || "").length;
-    b.style.minWidth = b.offsetWidth + "px";
-    const t0 = performance.now() + 500 + n * 120, D = 1400;
-    const step = (t) => {
-      const p = Math.min(1, Math.max(0, (t - t0) / D)), e = 1 - Math.pow(1 - p, 4);
-      b.textContent = pre + (end * e).toFixed(dec) + post;
-      if (p < 1) requestAnimationFrame(step);
-    };
-    b.textContent = pre + (0).toFixed(dec) + post; requestAnimationFrame(step);
+// ---------- with a mouse: light follows it across the glass, and one highlight slides between the services
+if (mouse) {
+  addEventListener("pointermove", (e) => {
+    const pane = e.target.closest?.(".glass");
+    if (!pane) return;
+    const box = pane.getBoundingClientRect();
+    pane.style.setProperty("--x", `${e.clientX - box.left}px`);
+    pane.style.setProperty("--y", `${e.clientY - box.top}px`);
+  }, { passive: true });
+  const board = $("[data-board]"), glow = make("i", { className: "glow" });
+  board.prepend(glow);
+  board.addEventListener("pointerover", (e) => {
+    const row = e.target.closest("tbody tr");
+    if (row) place(glow, row.offsetTop, row.offsetHeight, "--h");
   });
+}
 
-  // staggered children and heading wipes, fired once
-  $$("[data-stagger]").forEach((list) => [...list.children].forEach((c, i) => c.style.setProperty("--d", `${Math.min(i, 8) * 70}ms`)));
-  const targets = [...$$("[data-stagger]"), ...$$(".sec-head h2, .close h2")];
-  if (motion && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-    targets.forEach((el) => io.observe(el));
-  } else targets.forEach((el) => el.classList.add("in"));
-
-  let ticking = false;
-  const frame = () => {
-    ticking = false;
-    const sy = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    if (nav) nav.classList.toggle("scrolled", sy > 24);
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
-    if (!motion) return;
-    if (heroCopy && hero && sy < hero.offsetHeight) {
-      heroCopy.style.transform = sy > 0 ? `translateY(${-sy * .18}px)` : "";
-      heroCopy.style.opacity = String(Math.max(0, 1 - sy / (hero.offsetHeight * .75)));
+// ---------- drawings that play once, when about a third of the screen has reached them. Ones already on screen stay as drawn
+if (!calm) {
+  const once = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, boundingClientRect: box } of entries) {
+      if (isIntersecting) { once.unobserve(target); target.classList.replace("wait", "play"); }
+      else if (box.top > innerHeight) target.classList.add("wait");
     }
-    pars.forEach((el) => {
-      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
-      const k = ((r.top + r.height / 2) - vh / 2) / vh; // -1..1 around the centre of the screen
-      el.style.transform = innerWidth > 900 ? `translateY(${(k * 60 * +el.dataset.par).toFixed(1)}px)` : "";
-    });
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); frame();
-})();
+  }, { rootMargin: "0px 0px -30%" });
+  $$("[data-play]").forEach((drawing) => once.observe(drawing));
+}
+
+// ---------- a Copy button beside the email address, for computers with no mail app set up
+if (navigator.clipboard) {
+  const mail = $("[data-mail]"), copy = make("button", { type: "button", className: "copy" }), word = new Text("Copy"), said = make("span", { className: "sr" });
+  copy.append(word, make("span", { className: "sr", textContent: " email address" }));
+  said.setAttribute("role", "status");
+  mail.append(copy, said);
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText($("a", mail).textContent);
+    word.data = "Copied";
+    said.textContent = "Email address copied";
+    setTimeout(() => { word.data = "Copy"; said.textContent = ""; }, 2400);
+  });
+}
+
+// ---------- Ask Uzair: a native <dialog>, so focus, Escape and screen readers are handled by the browser
+const ask = $("#ask"), bubble = $("[data-bubble]", ask), pose = $("[data-pose]", ask);
+const answers = JSON.parse($("#ask-data").textContent);
+$("[data-ask]").addEventListener("click", () => { shut(); ask.showModal(); });
+ask.addEventListener("click", (e) => {
+  if (e.target === ask && !inside(e) || e.target.closest("[data-close]")) return ask.close();
+  if (e.target.closest("a[href^='#']")) return ask.close();
+  const button = e.target.closest("[data-q]");
+  if (!button) return;
+  const { q, a, links: more, pose: p } = answers[button.dataset.q];
+  const row = make("p"), title = make("p");
+  title.append(make("b", { textContent: q }));
+  for (const [text, href] of more) row.append(make("a", { textContent: text, href, ...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : href.endsWith(".pdf") ? { download: "" } : {}) }));
+  bubble.replaceChildren(title, make("p", { textContent: a }), ...(more.length ? [row] : []));
+  for (const b of $$("[data-q]", ask)) b.setAttribute("aria-pressed", b === button);
+  const next = make("img", { src: `/img/ask-${p}.webp` });
+  next.decode().then(() => { pose.src = next.src; pose.width = next.width; pose.height = next.height; }).catch(() => {});
+  ask.scrollTop = 0;
+});
+// a press on the dimmed page counts as a press on the dialog itself, so check where it landed
+function inside({ clientX: x, clientY: y }) {
+  const { left, right, top, bottom } = ask.getBoundingClientRect();
+  return x > left && x < right && y > top && y < bottom;
+}
+
+// ---------- the moving light comes last. Not for people who prefer less motion or are saving data
+if (!calm && !navigator.connection?.saveData) {
+  const begin = () => (window.requestIdleCallback || setTimeout)(() => import("./light.js").then((m) => m.start()));
+  if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
+}

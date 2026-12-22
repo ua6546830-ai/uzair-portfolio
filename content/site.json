@@ -1,617 +1,499 @@
 {
   "site": {
-    "url": "https://uzair-portfolio.vercel.app",
-    "title": "Uzair Ahmad · Pharm.D, Pharma Brand Strategist & Health-Tech Builder, Karachi",
-    "description": "Uzair Ahmad is a final-year Pharm.D and IBA-trained marketer in Karachi who plans pharma brands and builds clinical software, from AMR-Shield PK to Samjha Rx.",
-    "lang": "en",
+    "url": "https://uzair-portfolio-murex.vercel.app",
+    "title": "Uzair Ahmad, Pharm.D: pharma brands and health software",
+    "description": "Pharm.D graduate and IBA-trained marketer in Karachi. Plans pharma brands and builds AI-backed healthcare tools. Open to full-time and freelance work.",
+    "lang": "en-GB",
     "themeColor": "#EFE9DD",
-    "updated": "2026-12-07"
+    "updated": "2026-12-22"
   },
   "person": {
     "name": "Uzair Ahmad",
-    "wordmark": "UZAIR AHMAD",
-    "role": "Pharma marketing · Digital strategy · Brand planning",
     "city": "Karachi, Pakistan",
-    "email": "ua6546830@gmail.com",
+    "email": "dr.uzair.m.ahmad@gmail.com",
+    "phone": "+92 347 8043689",
+    "whatsapp": "https://wa.me/923478043689",
+    "availableFrom": "",
+    "relocation": "",
     "links": [
       {
         "label": "LinkedIn",
-        "handle": "in/uzairahmad02",
         "url": "https://www.linkedin.com/in/uzairahmad02"
       },
       {
-        "label": "WhatsApp",
-        "handle": "+92 347 8043689",
-        "url": "https://wa.me/923478043689"
-      },
-      {
         "label": "GitHub",
-        "handle": "ua6546830-ai",
         "url": "https://github.com/ua6546830-ai"
       },
       {
         "label": "Instagram",
-        "handle": "@dr.uzair.m.ahmad",
         "url": "https://www.instagram.com/dr.uzair.m.ahmad"
-      },
-      {
-        "label": "Email",
-        "handle": "ua6546830@gmail.com",
-        "url": "mailto:ua6546830@gmail.com"
       }
-    ],
-    "phone": "+92 347 8043689",
-    "whatsapp": "https://wa.me/923478043689"
+    ]
   },
   "hero": {
-    "kicker": "Pharm.D, final year · IBA brand management · Karachi",
+    "open": "Open to full-time roles.",
+    "side": "Freelance on the side.",
     "headline": "Uzair Ahmad, a pharmacist who plans brands and <em>ships the software</em> behind them.",
-    "lede": "I turn pharmaceutical science into campaigns, executive decks and working software. Open to pharma brand management, healthcare marketing and digital-health product roles.",
-    "primary": {
-      "label": "See the work",
-      "href": "#work"
-    },
-    "secondary": {
-      "label": "Email me",
-      "href": "mailto:ua6546830@gmail.com"
-    },
-    "specs": [
-      [
-        "Pharm.D CGPA",
-        "3.7"
-      ],
-      [
-        "Products shipped",
-        "11"
-      ],
-      [
-        "Students trained free",
-        "127+"
-      ],
-      [
-        "Social engagement raised",
-        "+86.77%"
-      ]
-    ],
-    "status": "Open to roles · 2026"
-  },
-  "argument": {
-    "label": "What I do",
-    "heading": "Clinical training keeps the <em>science accurate</em>. Marketing makes it move.",
-    "lede": "Most brand plans in pharma are written by people who never counselled a patient. Most health apps are built by people who never wrote a launch plan. I do both, so the claim on the detailer and the rule in the app come from the same reading of the evidence.",
-    "rows": [
-      [
-        "Pharma & brand",
-        "Positioning, go-to-market plans, launch messaging, competitive intelligence, detailers and promotional material.",
-        "PharmEvo"
-      ],
-      [
-        "Digital & content",
-        "Social campaigns, Instagram and LinkedIn content, carousel and slide systems, copywriting, mobile video.",
-        "Since 2019"
-      ],
-      [
-        "AI & automation",
-        "Prompt design, AI-assisted content production, form-to-report workflows, LLM features inside clinical tools.",
-        "Claude · Gemini"
-      ],
-      [
-        "Product & code",
-        "Web apps from brief to deploy: interfaces, rule engines, bilingual Urdu and English flows, synthetic test data.",
-        "10 shipped"
-      ],
-      [
-        "Clinical foundations",
-        "Clinical pharmacology, medical writing, GMP, quality control, ER and oncology medication review.",
-        "Ward-trained"
-      ]
+    "lede": "I find problems in pharma and healthcare, turn them into AI-backed MVPs (small working versions people can try), and lead the specialists who help take them further.",
+    "problem": "Have a healthcare problem?",
+    "slide": [
+      {
+        "logo": "fuuast",
+        "name": "Pharm.D",
+        "org": "FUUAST"
+      },
+      {
+        "logo": "iba",
+        "name": "Brand Management",
+        "org": "IBA diploma"
+      },
+      {
+        "logo": "google",
+        "name": "Project Management",
+        "org": "Google certificate"
+      },
+      {
+        "logo": "ned",
+        "name": "Cybersecurity",
+        "org": "NED, in progress"
+      }
     ]
+  },
+  "proof": [
+    [
+      "PharmEvo",
+      "Marketing Intern, Cardio Division, 2026"
+    ],
+    [
+      "{builds} builds",
+      "{health} for health. Each one says what stage it is at."
+    ],
+    [
+      "127+ students",
+      "trained free in Summer Skills Catalyst '26, which I led"
+    ]
+  ],
+  "stages": {
+    "Concept": "Shows the idea. Some parts are simulated.",
+    "Demo": "Works, with made-up data.",
+    "Prototype": "Works, but real use is not proven yet.",
+    "In use": "People use it today."
+  },
+  "demoWarning": "Demo only. Do not enter real patient details.",
+  "work": {
+    "heading": "Two clinical tools"
   },
   "featured": [
     {
       "id": "nigahban",
       "name": "Nigahban",
-      "kind": "Diabetic eye screening · on-device AI",
-      "line": "A retinal screen at the pharmacy counter.",
-      "body": "Two on-device models grade diabetic retinopathy and screen for seven other eye diseases from one photo, offline, in under a second. Conformal prediction hands uncertain eyes to a specialist, and an agent plans the referral in Urdu and follows up until the patient is seen. Research prototype, not yet validated on Pakistani eyes.",
-      "facts": [
+      "stage": "Prototype",
+      "health": true,
+      "line": "An eye check for people with diabetes, designed to run at a pharmacy counter from one photo.",
+      "problem": "Diabetes can damage the back of the eye with no pain until sight is lost. About 34.5 million adults in Pakistan have diabetes ([IDF Diabetes Atlas, 2025](https://diabetesatlas.org/data-by-location/country/pakistan)). Many of them visit a pharmacy every month for medicine, but nobody owns the eye check.",
+      "role": "I chose the problem, set the safety rules and checked the test results. Claude Code wrote most of the code.",
+      "does": "Reads the photo on the device, with no internet needed. Refuses a blurry photo and asks for another. Refers unsure and serious results to an eye specialist, then drafts the referral and the follow-up. A second, less accurate model looks for five other eye conditions.",
+      "flow": [
         [
-          "Runs",
-          "Offline, in the browser"
+          "Take the photo",
+          "One picture of the back of the eye"
         ],
         [
-          "Held-out test",
-          "7,026 eyes, AUC 0.91 for referable DR"
+          "Check its quality",
+          "Too dark or blurry? Take another"
         ],
         [
-          "Built for",
-          "HealthaCon 2027"
+          "Grade it on the device",
+          "From 0 (clear) to 4 (most severe)"
+        ],
+        [
+          "Refer if unsure or serious",
+          "An eye specialist decides"
+        ],
+        [
+          "Follow up",
+          "Until the person is seen"
         ]
       ],
+      "evidence": "Built for HealthaCon 2027. Tested on 7,026 eye photos it had never seen, all from EyePACS, a US screening data set. It scored an AUC of 0.91 at spotting eyes that need a specialist. AUC runs from 0.5 (guessing) to 1.0 (perfect).",
+      "eyes": {
+        "caught": 76,
+        "title": "Of every 100 eyes that need a specialist",
+        "caughtText": "about 76 caught",
+        "missedText": "about 24 missed",
+        "note": "Measured at the cut-off it is planned to use. About 1 in 10 eyes that did not need a specialist were flagged too."
+      },
+      "limits": "This was an internal test, not an external validation. It has not been tested on Pakistani eyes and is not registered with DRAP, Pakistan's medicines regulator. It is not a medical device and does not diagnose.",
       "url": "https://nigahban.vercel.app/",
-      "img": "nigahban"
+      "shots": [
+        {
+          "img": "nigahban-photo",
+          "alt": "Nigahban on a phone: a photo of the back of an eye, ready to screen"
+        },
+        {
+          "img": "nigahban-result",
+          "alt": "Nigahban's result for that eye: grade 3, see an eye specialist within 2 weeks, then an explanation in plain words"
+        }
+      ],
+      "caption": "The large eye is a drawing. The lens shows the kind of small marks diabetes can leave. The photo in the app is a sample from a public research data set."
     },
     {
       "id": "amrshield",
       "name": "AMR-Shield PK",
-      "kind": "Antibiotic stewardship",
-      "line": "Every antibiotic course, remembered.",
-      "body": "A clinical decision-support workspace for Karachi clinics, pharmacies, labs and hospital stewardship teams. Zone 1 keeps patient records private; Zone 2 powers anonymised surveillance. The clinician always decides.",
-      "facts": [
+      "stage": "Demo",
+      "health": true,
+      "line": "It shows a doctor which antibiotics a patient has already taken before they prescribe another.",
+      "problem": "When bacteria stop responding to antibiotics, common infections get harder to treat. This is antimicrobial resistance (AMR). A doctor choosing an antibiotic may not know what the patient took in the past year.",
+      "role": "I chose the problem, set the rules and the limits, and checked the results. AI tools wrote most of the code.",
+      "does": "Links four views: doctor, pharmacy, lab and hospital. The doctor picks a patient and types a note in English or Roman Urdu (Urdu in English letters). The tool shows warnings and safer choices, and the doctor confirms.",
+      "flow": [
         [
-          "Portals",
-          "Doctor, pharmacy, lab, command"
+          "Pick the patient",
+          "The past year of antibiotics appears"
         ],
         [
-          "Bedside check",
-          "4 steps, Urdu slip"
+          "Type the note",
+          "In English or Roman Urdu"
         ],
         [
-          "Built for",
-          "HealthaCon 2026"
+          "Read the warnings",
+          "With safer choices beside them"
+        ],
+        [
+          "The doctor confirms",
+          "The tool never decides"
+        ],
+        [
+          "Print the care slip",
+          "In Urdu, for the patient"
         ]
       ],
+      "evidence": "A working demo built for HealthaCon 2026, using made-up patients. It has no clinic results yet.",
+      "limits": "The doctor always decides. It does not set children's doses. Its risk percentages have not been validated. It recognises only some medicine names so far, so \"Looks fine\" does not mean a medicine is safe.",
       "url": "https://amrshieldpk.netlify.app/",
-      "img": "amrshield"
-    },
-    {
-      "id": "divascura",
-      "name": "DiVascura",
-      "kind": "Diabetes and hypertension",
-      "line": "One shared record. Connected care.",
-      "body": "Diabetes and hypertension care in one record: two care modules, three portals for patient, caregiver and doctor, and an AI agent that answers from the patient's own data in English, Urdu or Roman Urdu.",
-      "facts": [
-        [
-          "Record",
-          "1 shared"
-        ],
-        [
-          "Care modules",
-          "2"
-        ],
-        [
-          "Portals",
-          "3"
-        ]
+      "shots": [
+        {
+          "img": "amrshield-history",
+          "alt": "AMR-Shield PK's history table for a made-up patient: ciprofloxacin 58 days ago, cefixime 156 days ago and ciprofloxacin 282 days ago"
+        },
+        {
+          "img": "amrshield-warning",
+          "alt": "AMR-Shield PK's warning for the same made-up patient: be careful, ciprofloxacin is likely to fail"
+        }
       ],
-      "url": "https://divascura.vercel.app/",
-      "img": "divascura"
-    },
-    {
-      "id": "amrpulse",
-      "name": "AMR Pulse",
-      "kind": "Resistance research",
-      "line": "Where genotype meets phenotype.",
-      "body": "A research workspace that links bacterial resistance genes with lab susceptibility results, so researchers can find and investigate the cases where the genome and the plate disagree.",
-      "facts": [
-        [
-          "Engine",
-          "Deterministic, reproducible"
-        ],
-        [
-          "Demo cohort",
-          "Synthetic isolates"
-        ],
-        [
-          "Account",
-          "None needed"
-        ]
-      ],
-      "url": "https://amr-pulse-1e1l.vercel.app/",
-      "img": "amrpulse"
-    },
-    {
-      "id": "bppassport",
-      "name": "BP Passport",
-      "kind": "PharmEvo CSR · Discovering Hypertension",
-      "line": "Your heart score in 60 seconds.",
-      "body": "One blood pressure reading and four lifestyle answers become a weighted Heart Score out of 100. Stage 2 and crisis readings route straight to a cardiology referral. Phone numbers are hashed on the device.",
-      "facts": [
-        [
-          "Screening",
-          "60 seconds"
-        ],
-        [
-          "Heart Score",
-          "Out of 100"
-        ],
-        [
-          "Thresholds",
-          "WHO tiers"
-        ]
-      ],
-      "url": "https://bppassportmvp.lovable.app/",
-      "img": "bppassport"
+      "caption": "The plate is a drawing. A clear ring means the antibiotic still works; no ring means the bacteria resist it. The patient is made up, and the risk figures have not been validated."
     }
   ],
-  "samjha": {
-    "name": "Samjha Rx",
-    "kind": "Patient-first prescriptions · web app",
-    "line": "Prescriptions that finally make sense.",
-    "body": "Photograph or type a prescription. Samjha Rx reads it, on the phone itself when the AI service is busy, and turns each line into a plain plan in English, Roman Urdu or Urdu. Unclear doses go to a pharmacist to confirm; missing ones are never guessed.",
-    "facts": [
+  "services": {
+    "heading": "Have a healthcare problem?",
+    "lede": "For pharma companies, health startups and NGOs. I bring in developers and specialists I have worked with before. They are not my staff, and I am not an agency.",
+    "columns": [
+      "Service",
+      "Your problem",
+      "What you get"
+    ],
+    "rows": [
       [
-        "Languages",
-        "English, Roman Urdu, Urdu"
+        "Problem to MVP",
+        "You have a problem and no clear solution yet",
+        "Research, a proposal and a first working version"
       ],
       [
-        "Reading",
-        "AI, or on-phone OCR offline"
+        "Build and integration leadership",
+        "You have an MVP and need it put to use",
+        "I lead the developers and experts who get it there"
       ],
       [
-        "Safety",
-        "Pharmacist confirms unclear lines"
+        "AI automation",
+        "Your team repeats the same manual work",
+        "Workflows, and tools that turn a filled form into a report"
+      ],
+      [
+        "Pharma brand and content",
+        "You have a launch or a message to share",
+        "Brand plans, detailers and social content"
       ]
     ],
-    "url": "https://samjha-rx.vercel.app/"
+    "lead": "Start here",
+    "processHeading": "How it goes",
+    "process": [
+      [
+        "Find the problem",
+        "Research what goes wrong, and for whom"
+      ],
+      [
+        "Propose",
+        "A proposal and a pitch"
+      ],
+      [
+        "Build",
+        "A first working version"
+      ],
+      [
+        "Test with users",
+        "The people it is for try it"
+      ],
+      [
+        "Lead the full build",
+        "I guide the developers and experts who finish it"
+      ]
+    ],
+    "startHere": ""
   },
-  "more": [
-    {
-      "name": "MindPause AI",
-      "kind": "Digital wellness for students",
-      "line": "A private AI companion for mood check-ins and two-minute resets. No account, offline-ready.",
-      "url": "https://mindpauseai.netlify.app/",
-      "img": "mindpause"
-    },
-    {
-      "name": "Summer Skills Catalyst '26",
-      "kind": "Free digital-skills programme",
-      "line": "127+ pharmacy students trained in five masterclasses at zero cost, with verifiable credentials.",
-      "url": "https://fpssummerskillscatalyst.netlify.app/",
-      "img": "fps"
-    },
-    {
-      "name": "ZEN Vacation Homes",
-      "kind": "Short-term rentals, Karachi",
-      "line": "Eleven verified furnished stays, shown in real unedited photos and booked on WhatsApp.",
-      "url": "https://zenvacationhomes.netlify.app/",
-      "img": "zen"
-    },
-    {
-      "name": "Carousel Studio",
-      "kind": "AI carousel generator",
-      "line": "Turns messy listing text into grounded 1080×1350 Instagram carousels across five themes.",
-      "url": "https://rentalscarouselenginebyuzairahmad.netlify.app/",
-      "img": "carousel"
-    },
-    {
-      "name": "LinkedGhost",
-      "kind": "AI LinkedIn studio",
-      "line": "Drafts LinkedIn posts from proven creator patterns, with Unicode typography and PDF carousels.",
-      "url": "https://linkedghost-ai-by-uzairahmad.ai.studio/",
-      "img": "linkedghost"
-    }
-  ],
   "experience": {
-    "label": "Experience",
-    "heading": "Where I've <em>done the work</em>.",
+    "heading": "Where I've done the work",
     "items": [
       {
-        "role": "Evodianship Summer Intern, Cardiology",
-        "org": "PharmEvo · Karachi",
-        "when": "Jun – Jul 2026",
+        "role": "Digital Marketing and Social Media Manager",
+        "org": "Freelance and Zen Vacation Homes, remote",
+        "when": "Apr 2019 to now",
         "points": [
-          "Turned brand strategy into live promotional campaigns and educational detailers for the cardiology portfolio.",
-          "Mapped prescription trends and built decks for executive brand reviews.",
-          "Wrote a campaign plan for a rosuvastatin + ezetimibe brand; built the BP Passport app and a field-force automation demo."
+          "Run social media and content for a short-term rental brand in Karachi and Islamabad.",
+          "Built a reusable carousel system and made 15 property carousels with it."
         ]
       },
       {
-        "role": "Digital Marketing & Social Media Manager",
-        "org": "Freelance & Zen Vacation Homes · Remote",
-        "when": "Apr 2019 – now",
+        "role": "Marketing Intern, Cardio Division",
+        "org": "PharmEvo, Karachi",
+        "when": "Jun to Jul 2026",
         "points": [
-          "Run social media and content for a short-term rental brand in Karachi and Islamabad.",
-          "Built a reusable carousel system and produced 15 property carousels with it.",
-          "Raised audience engagement by 86.77% across platforms."
+          "Reviewed lipid guidelines and major cardiovascular trials, and studied market share and brand trends using IQVIA.",
+          "Redesigned a detail aid for a lipid-lowering brand, and co-developed a campaign strategy and identity with the team.",
+          "Prepared round-table and training materials, and moderated a cardiology exam review session."
         ]
       },
       {
         "role": "President (two-year tenure)",
-        "org": "FUUAST Pharmacy Society · Karachi",
-        "when": "Mar 2024 – 2026",
+        "org": "FUUAST Pharmacy Society, Karachi",
+        "when": "Mar 2024 to 2026",
         "points": [
-          "Revived the society after a period of inactivity; led an executive cabinet, three committees, batch coordinators and 60+ student volunteers across morning and evening programs.",
-          "Led Summer Skills Catalyst '26: trained 127+ students free in Canva, InShot, LinkedIn, CV writing, AI and corporate communication, taught sessions and launched a credential-verification portal.",
-          "Organised PharmaCon'25 and co-organised PHARMACON 2.0 for World Pharmacists Day with the Pakistan Pharmacists Association (Sindh); 100k+ Meta reach.",
-          "Designed AI for Pharm-D Students, a ChatGPT + Gemini masterclass shaped by data from 44 registrants.",
-          "Arranged CPR and First Aid training, a World Heart Day session with Getz Pharma, a blood drive with Indus Hospital Blood Centre and a Thalassemia Youth Convention.",
-          "Built partnerships: TechnoFest with two campus societies, a Pakistan Air Force career session, and a FUUAST meeting with Aga Khan University Hospital's community health network."
+          "Restarted an inactive society and led its cabinet, three committees and 60+ student volunteers.",
+          "Led Summer Skills Catalyst '26: 127+ students trained free in Canva, InShot, LinkedIn, CV writing, AI and corporate communication, with certificates that can be checked online.",
+          "Organised PharmaCon'25 and co-organised PHARMACON 2.0 with the Pakistan Pharmacists Association (Sindh). Reach on Facebook and Instagram: 100k+.",
+          "Designed \"AI for Pharm-D Students\", a ChatGPT and Gemini class shaped by data from 44 registrants.",
+          "Arranged CPR and first aid training, a World Heart Day session with Getz Pharma, a blood drive with Indus Hospital Blood Centre and a thalassaemia youth convention.",
+          "Built partnerships: TechnoFest with two campus societies, a Pakistan Air Force career session, and a meeting with Aga Khan University Hospital's community health network."
+        ]
+      },
+      {
+        "role": "Regulatory and Forensic Intern",
+        "org": "Provisional Drug Testing Lab",
+        "when": "Jul to Aug 2025",
+        "points": [
+          "Ran quality tests with UV and mass spectrometry under good manufacturing practice (GMP), and prepared batch release documents."
         ]
       },
       {
         "role": "Clinical Pharmacist Intern",
-        "org": "Patel Hospital & Naimat Begum Hospital",
-        "when": "Nov 2023 – Feb 2025",
+        "org": "Patel Hospital and Naimat Begum Hospital",
+        "when": "Nov 2023 to Feb 2025",
         "points": [
-          "Verified ER and oncology medication orders and counselled patients."
-        ]
-      },
-      {
-        "role": "Regulatory & Forensic Intern",
-        "org": "Provisional Drug Testing Lab",
-        "when": "Jul – Aug 2025",
-        "points": [
-          "QC testing by UV and mass spectrometry under GMP; prepared batch release documentation."
+          "Verified emergency and cancer medicine orders and counselled patients."
         ]
       }
     ]
   },
-  "brandProjects": {
-    "label": "Brand planning projects",
+  "more": {
+    "heading": "{More} more builds",
+    "lede": "Every build says what stage it is at.",
     "items": [
-      [
-        "Salusarum",
-        "Salukast, montelukast · positioning, promotional content, differentiation",
-        "Team head · Oct 2025"
-      ],
-      [
-        "Neuroboost",
-        "Nutraceutical energy bar · go-to-market plan, PKR 10,000 revenue in 2 days",
-        "Team head · Aug 2024"
-      ],
-      [
-        "Binerix",
-        "Ibuceta, paracetamol + ibuprofen · competitor research, launch messaging",
-        "Team member · Oct 2023"
-      ],
-      [
-        "Synodos",
-        "Community and career platform for pharmacy students and alumni · brand DNA",
-        "In development"
-      ]
+      {
+        "name": "DiVascura",
+        "stage": "Concept",
+        "health": true,
+        "img": "divascura",
+        "url": "https://divascura.vercel.app/",
+        "line": "One record for diabetes and high blood pressure, with views for the patient, caregiver and doctor. Simulated data. Not a medical device."
+      },
+      {
+        "name": "AMR Pulse",
+        "stage": "Demo",
+        "health": true,
+        "img": "amrpulse",
+        "url": "https://amr-pulse-1e1l.vercel.app/",
+        "line": "Compares what a bacterium's genes predict with what the lab test shows, so researchers can study the cases that disagree. Made-up samples."
+      },
+      {
+        "name": "BP Passport",
+        "stage": "Concept",
+        "health": true,
+        "img": "",
+        "url": "",
+        "line": "One blood pressure reading and four lifestyle answers become a heart score out of 100. It is not a validated medical test.",
+        "id": "bppassport",
+        "drawing": "Drawing"
+      },
+      {
+        "name": "Samjha Rx",
+        "stage": "Prototype",
+        "health": true,
+        "img": "samjha",
+        "url": "https://samjha-rx.vercel.app/",
+        "line": "Turns a photographed or typed prescription into a plain plan in English, Urdu or Roman Urdu. Unclear doses go to a pharmacist. Missing ones are never guessed."
+      },
+      {
+        "name": "MindPause AI",
+        "stage": "Prototype",
+        "health": true,
+        "img": "mindpause",
+        "url": "https://mindpauseai.netlify.app/",
+        "line": "Mood check-ins and two-minute breaks for students. No account needed."
+      },
+      {
+        "name": "Summer Skills Catalyst '26",
+        "stage": "Prototype",
+        "health": false,
+        "img": "catalyst",
+        "url": "https://fpssummerskillscatalyst.netlify.app/",
+        "line": "The website for the free skills programme I led, with five classes and certificates you can check online."
+      },
+      {
+        "name": "Zen Vacation Homes",
+        "stage": "Prototype",
+        "health": false,
+        "img": "zen",
+        "url": "https://zenvacationhomes.netlify.app/",
+        "line": "A website for furnished short stays in Karachi, booked on WhatsApp."
+      },
+      {
+        "name": "Carousel Studio",
+        "stage": "Prototype",
+        "health": false,
+        "img": "carousel",
+        "url": "https://rentalscarouselenginebyuzairahmad.netlify.app/",
+        "line": "Turns messy property listings into Instagram carousels in five themes."
+      },
+      {
+        "name": "LinkedGhost",
+        "stage": "Prototype",
+        "health": false,
+        "img": "linkedghost",
+        "url": "https://linkedghost-ai-by-uzairahmad.ai.studio/",
+        "line": "Drafts LinkedIn posts and PDF carousels."
+      }
     ]
   },
-  "education": {
-    "label": "Education & certifications",
-    "heading": "The <em>training</em> behind it.",
-    "rows": [
+  "training": {
+    "heading": "Tools and education",
+    "tools": [
       [
-        "Doctor of Pharmacy (Pharm.D)",
-        "FUUAST · final professional year",
-        "3.7",
-        "CGPA"
+        "Build",
+        "Claude, Claude Code, Google AI Studio, Gemini, Emergent, Replit, Cursor"
       ],
       [
-        "Diploma in Brand Management & Marketing",
-        "IBA Karachi",
-        "2024",
-        "Nov 2023 – Apr 2024"
+        "Publish",
+        "GitHub, Vercel, Netlify"
       ],
       [
-        "HSC Pre-Medical",
-        "DJ Sindh Govt. Science College",
-        "2021",
-        "2019 – 2021"
-      ],
-      [
-        "Generative AI for Marketing Automation",
-        "Learn Prompting",
-        "2024",
-        "Certificate"
-      ],
-      [
-        "Google Project Management Professional",
-        "Coursera",
-        "2024",
-        "Certificate"
-      ],
-      [
-        "Cybersecurity & Ethical Hacking",
-        "NED University",
-        "2025",
-        "In progress"
-      ],
-      [
-        "HPLC Techniques & Applications",
-        "PCSIR workshop",
-        "2024",
-        "Workshop"
+        "Design and content",
+        "Canva, PowerPoint, InShot, CapCut"
       ]
     ],
-    "folders": [
+    "degrees": [
       {
-        "label": "DEGREES",
-        "color": "#2346C9",
-        "papers": [
-          "Pharm.D · FUUAST",
-          "IBA Brand Mgmt",
-          "HSC Pre-Medical"
-        ]
+        "logo": "fuuast",
+        "name": "Doctor of Pharmacy (Pharm.D)",
+        "org": "Federal Urdu University of Arts, Science and Technology (FUUAST)",
+        "when": "Graduated December 2026",
+        "note": "Pharmacy council registration: applied",
+        "cgpa": ""
       },
       {
-        "label": "CERTIFICATES",
-        "color": "#141C2B",
-        "papers": [
-          "Generative AI · Learn Prompting",
-          "Google PM · Coursera",
-          "Cybersecurity · NED"
-        ]
+        "logo": "iba",
+        "name": "Diploma in Brand Management and Marketing",
+        "org": "Institute of Business Administration (IBA), Karachi",
+        "when": "2024",
+        "note": ""
       },
       {
-        "label": "WORKSHOPS",
-        "color": "#0E6B5C",
-        "papers": [
-          "HPLC · PCSIR",
-          "CPR Master Trainer",
-          "AI for Pharm-D · taught"
-        ]
+        "logo": "dj",
+        "name": "HSC Pre-Medical (Class 12)",
+        "org": "DJ Sindh Govt. Science College",
+        "when": "2021",
+        "note": ""
+      }
+    ],
+    "certificates": [
+      {
+        "logo": "google",
+        "name": "Google Project Management Professional Certificate",
+        "org": "Coursera",
+        "when": "2024"
+      },
+      {
+        "logo": "ned",
+        "name": "Cybersecurity and Ethical Hacking",
+        "org": "NED University of Engineering and Technology",
+        "when": "in progress"
+      },
+      {
+        "letters": "LP",
+        "name": "Generative AI for Marketing Automation",
+        "org": "Learn Prompting",
+        "when": "2024"
+      },
+      {
+        "letters": "PCSIR",
+        "name": "HPLC Techniques and Applications",
+        "org": "Pakistan Council of Scientific and Industrial Research (PCSIR), workshop",
+        "when": "2024"
       }
     ]
   },
   "faq": {
-    "label": "Questions",
+    "heading": "What people usually ask",
     "items": [
       [
         "What roles are you open to?",
-        "Pharma brand and product management, digital marketing for healthcare brands, and digital health product roles where clinical judgement matters."
+        "Full-time roles in pharma brand management, healthcare marketing and digital-health product. I take freelance projects on the side."
       ],
       [
-        "Are the clinical apps using real patient data?",
-        "No. Every public demo runs on synthetic data or on public, de-identified research images (Nigahban's sample eyes come from the EyePACS and ODIR-5K datasets), and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices."
+        "Are you a registered pharmacist?",
+        "Not yet. I graduated in December 2026 and have applied to the pharmacy council for registration."
+      ],
+      [
+        "Do the healthcare tools use real patient data?",
+        "No private records. The demos use made-up patients or, in Nigahban, eye photos from EyePACS, a research data set. The tools are concepts, demos and prototypes, not medical devices. Please do not enter real patient details."
+      ],
+      [
+        "What did AI do, and what did you do?",
+        "I choose the problem, set the rules and check the results. AI tools write most of the code."
       ],
       [
         "Do you work remotely?",
-        "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019, and I am based in Karachi for on-site work."
+        "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019. I am in Karachi for on-site work."
       ],
       [
         "Can I see the code?",
-        "Selected repositories are on my GitHub, and every product above links to its live demo. Ask me about one and I will walk you through how it was built."
+        "Some of it is public on my GitHub, including Nigahban. Ask me about any build and I will show you how it was made."
       ]
-    ],
-    "heading": "What people <em>usually ask</em>.",
-    "assistant": "Short answers to the questions recruiters and collaborators send most often."
-  },
-  "close": {
-    "heading": "Have a brand to launch or a tool to <em>build</em>?",
-    "fine": "Based in Karachi. Open to on-site, hybrid and remote work.",
-    "primary": {
-      "label": "Email me",
-      "href": "mailto:ua6546830@gmail.com"
-    },
-    "secondary": {
-      "label": "WhatsApp me",
-      "href": "https://wa.me/923478043689"
-    }
-  },
-  "wall": {
-    "label": "From the field",
-    "heading": "Teaching, speaking and <em>content</em>.",
-    "items": [
-      {
-        "img": "poster-ai",
-        "h": 533,
-        "title": "AI Use Cases masterclass",
-        "url": "https://fpssummerskillscatalyst.netlify.app/"
-      },
-      {
-        "img": "poster-catalyst",
-        "h": 533,
-        "title": "Summer Skills Catalyst '26",
-        "url": "https://fpssummerskillscatalyst.netlify.app/"
-      },
-      {
-        "img": "neon",
-        "h": 400,
-        "title": "Content shoot",
-        "url": "https://www.instagram.com/dr.uzair.m.ahmad"
-      },
-      {
-        "img": "headshot",
-        "h": 400,
-        "title": "Speaker portrait",
-        "url": ""
-      }
     ]
   },
-  "ticker": [
-    "Pharm.D",
-    "Brand strategy",
-    "Clinical software",
-    "Healthcare marketing",
-    "Urdu-first design",
-    "Generative AI"
-  ],
-  "resume": {
-    "headline": "Pharm.D Candidate · Pharmaceutical Brand Strategist · Health-Tech Builder",
-    "summary": "Final-year Doctor of Pharmacy (Pharm.D) candidate at FUUAST (CGPA 3.7) with a Diploma in Brand Management & Marketing from IBA Karachi. Combines clinical pharmacy training with pharmaceutical marketing and software: wrote brand and campaign plans in PharmEvo's cardiology portfolio, raised social media engagement by 86.77%, and shipped 11 products, including the clinical tools Nigahban, Samjha Rx, AMR-Shield PK, DiVascura, AMR Pulse and BP Passport. As President of the FUUAST Pharmacy Society, trained 127+ students free of charge.",
-    "skills": [
-      [
-        "Pharmaceutical marketing",
-        "Brand management, brand positioning, go-to-market strategy, launch messaging, competitive intelligence, prescription trend analysis, detailers and promotional material"
-      ],
-      [
-        "Digital marketing",
-        "Social media marketing (Instagram, LinkedIn), content strategy, copywriting, carousel and slide systems, mobile video"
-      ],
-      [
-        "AI and automation",
-        "Generative AI (ChatGPT, Claude, Gemini), prompt engineering, AI-assisted content production, Jotform form-to-report automation"
-      ],
-      [
-        "Product and software",
-        "Web application development, clinical decision support, rule engines, bilingual English and Urdu interfaces, synthetic test data"
-      ],
-      [
-        "Clinical and quality",
-        "Clinical pharmacy, medication order verification (ER, oncology), patient counselling, medical writing, GMP, quality control, UV spectroscopy, mass spectrometry, HPLC"
-      ],
-      [
-        "Management",
-        "Project management (Google certificate), team leadership, event direction"
-      ]
+  "contact": {
+    "heading": "Have a brand to launch or a tool to build?",
+    "line": "Based in Karachi. Open to on-site, hybrid and remote work.",
+    "hello": "Hello Uzair, I'm writing",
+    "hiring": [
+      "Hiring",
+      "Full-time roles in pharma brand management, healthcare marketing and digital-health product."
+    ],
+    "freelance": [
+      "Freelance",
+      "Projects for pharma companies, health startups and NGOs."
     ]
   },
   "ask": {
-    "greeting": "Assalam o Alaikum! I'm Uzair's mascot. Pick a question, or reach him directly below.",
+    "button": "Ask Uzair",
+    "greeting": "Assalam o Alaikum! Pick a question, or reach me directly below.",
     "items": [
-      [
-        "Can I see your résumé?",
-        "Yes. It's on this site as a plain, ATS-friendly page, and you can download it as a PDF from there.",
-        [
-          [
-            "Open résumé",
-            "/resume/"
-          ]
-        ]
-      ],
-      [
-        "What roles are you open to?",
-        "Pharma brand and product management, digital marketing for healthcare brands, and digital health product roles where clinical judgement matters.",
-        []
-      ],
-      [
-        "Which product should I look at first?",
-        "Start with AMR-Shield PK, an antibiotic stewardship workspace with doctor, pharmacy, lab and command portals. Then DiVascura for diabetes and hypertension care in one record.",
-        [
-          [
-            "Open AMR-Shield PK",
-            "https://amrshieldpk.netlify.app/"
-          ],
-          [
-            "See all work",
-            "#work"
-          ]
-        ]
-      ],
-      [
-        "Are the clinical apps using real patient data?",
-        "No. Every public demo runs on synthetic data or on public, de-identified research images (Nigahban's sample eyes come from the EyePACS and ODIR-5K datasets), and says so on screen. They are concept MVPs built for competitions, campaigns and pilots, not medical devices.",
-        []
-      ],
-      [
-        "Do you work remotely?",
-        "Yes. I have run content for a Karachi and Islamabad brand remotely since 2019, and I am based in Karachi for on-site work.",
-        []
-      ],
-      [
-        "What's the fastest way to reach you?",
-        "WhatsApp is fastest. Email works for anything with attachments.",
-        [
-          [
-            "WhatsApp",
-            "https://wa.me/923478043689"
-          ],
-          [
-            "Email",
-            "mailto:ua6546830@gmail.com"
-          ]
-        ]
-      ]
-    ]
-  },
-  "paths": {
-    "label": "Two ways to work together",
-    "heading": "Hiring, or <em>building</em>?",
-    "cards": [
       {
-        "tag": "01 · For hiring teams",
-        "title": "Hire a pharmacist who ships.",
-        "body": "Pharma brand management, healthcare marketing and digital-health product roles. On-site in Karachi, hybrid or remote.",
+        "q": "Can I see your résumé?",
+        "a": "Yes. Read it on this site or download the PDF. Both match this page.",
+        "pose": "present",
         "links": [
           [
             "Read the résumé",
-            "/resume/"
+            "/resume"
           ],
           [
             "Download PDF",
@@ -620,20 +502,98 @@
         ]
       },
       {
-        "tag": "02 · For brands and clinics",
-        "title": "Plan the brand, or build the tool.",
-        "body": "Launch plans, detailers and social content for pharma brands, and web tools for clinics, campaigns and competitions.",
+        "q": "What roles are you open to?",
+        "faq": 0,
+        "pose": "thumbs-up"
+      },
+      {
+        "q": "Which build should I look at first?",
+        "a": "Nigahban for health software. If you are hiring for a brand role, start with my PharmEvo internship.",
+        "pose": "tablet",
         "links": [
           [
-            "WhatsApp me",
-            "https://wa.me/923478043689"
+            "See Nigahban",
+            "#nigahban"
+          ],
+          [
+            "See my experience",
+            "#experience"
+          ]
+        ]
+      },
+      {
+        "q": "Are you a registered pharmacist?",
+        "faq": 1,
+        "pose": "present"
+      },
+      {
+        "q": "Do the healthcare tools use real patient data?",
+        "faq": 2,
+        "pose": "idea"
+      },
+      {
+        "q": "What did AI do, and what did you do?",
+        "faq": 3,
+        "pose": "tablet"
+      },
+      {
+        "q": "Do you work remotely?",
+        "faq": 4,
+        "pose": "thumbs-up"
+      },
+      {
+        "q": "Can I see the code?",
+        "faq": 5,
+        "pose": "tablet",
+        "links": [
+          [
+            "GitHub",
+            "https://github.com/ua6546830-ai"
+          ]
+        ]
+      },
+      {
+        "q": "What's the fastest way to reach you?",
+        "a": "WhatsApp is fastest. Email works for anything with attachments.",
+        "pose": "wave",
+        "links": [
+          [
+            "WhatsApp",
+            "whatsapp"
           ],
           [
             "Email",
-            "mailto:ua6546830@gmail.com"
+            "email"
           ]
         ]
       }
+    ]
+  },
+  "resume": {
+    "headline": "Pharm.D graduate for pharma brand management, healthcare marketing and digital-health product",
+    "registration": "Pharmacy council registration applied for",
+    "summary": "Pharm.D graduate (FUUAST, December 2026) with a Diploma in Brand Management and Marketing from IBA Karachi. As a Marketing Intern in PharmEvo's Cardio Division, redesigned a detail aid for a lipid-lowering brand and co-developed a campaign strategy with the team. Made {builds} builds, {health} of them for health, including the Nigahban eye-check prototype and the AMR-Shield PK antibiotic demo. As President of the FUUAST Pharmacy Society, led a free skills programme for 127+ students.",
+    "skills": [
+      [
+        "Pharma marketing",
+        "Brand and campaign planning, positioning, launch messaging, competitor research, market data (IQVIA), detail aids"
+      ],
+      [
+        "Digital marketing",
+        "Social media (Instagram, LinkedIn), content planning, copywriting, carousels and slides, mobile video"
+      ],
+      [
+        "Health products and AI",
+        "Problem research, proposals, first working versions (MVPs), form-to-report automation, English and Urdu interfaces, safety rules, made-up test data"
+      ],
+      [
+        "Clinical and quality",
+        "Medicine order checks (emergency, cancer), patient counselling, medical writing, GMP, quality control, UV and mass spectrometry, HPLC"
+      ],
+      [
+        "Leadership",
+        "Team leadership, event direction, project management (Google certificate)"
+      ]
     ]
   }
 }

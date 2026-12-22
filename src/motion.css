@@ -1,0 +1,96 @@
+/* Everything that moves. It all sits inside "no-preference": for anyone who asks for less motion, the page is still and complete.
+   Two rules: words are readable before, during and after a movement, and nothing that can be pressed waits for one. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* ---- first screen, once. The slide is the lead: it glides across and the light catches it. The portrait settles behind it, the pen line comes last */
+  .me .slide { animation: glide var(--grand) .12s var(--ease) backwards; transition: opacity var(--mid); }
+  @keyframes glide { from { translate: 36% 0; } }
+  .me .slide::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 60%) 130% 0 / 260% 100% no-repeat; pointer-events: none; animation: sheen 1.1s .5s var(--ease) both; }
+  @keyframes sheen { to { background-position: -40% 0; } }
+  .me picture img { transform-origin: 50% 100%; animation: settle 1.7s var(--ease) backwards; }
+  @keyframes settle { from { scale: 1.07; } }
+  h1 em { animation: pen .8s .8s cubic-bezier(.6, .1, .2, 1) backwards; }
+  @keyframes pen { from { background-size: 0 .15em; } }
+  .lit > canvas { transition: opacity 1.4s; }
+
+  /* ---- things that follow you: they start at once and settle softly */
+  .top::before, .top::after { transition: opacity var(--mid), visibility var(--mid); }
+  .name, .links a, .ask-open, .menu summary { transition: color var(--mid), background-color var(--fast), scale var(--mid) var(--spring); }
+  .here { transition: opacity var(--mid); }
+  .here.on { transition: translate var(--slow) var(--spring), width var(--slow) var(--spring), opacity var(--mid); }
+  .glow { transition: opacity var(--mid); }
+  .glow.on { transition: translate var(--mid) var(--ease), height var(--mid) var(--ease), opacity var(--fast); }
+  .pic { transition: translate var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
+  .pic img { transition: scale .9s var(--ease); }
+  @media (hover: hover) and (min-width: 43.75em) {
+    .builds li:has(a):hover .pic { translate: 0 -4px; box-shadow: 0 0 0 1px var(--line), 0 28px 40px -26px rgba(16, 27, 59, .65); }
+    .builds li:has(a):hover .pic img { scale: 1.035; }
+  }
+
+  /* ---- opening and closing */
+  .menu[open] nav { transform-origin: 90% 0; animation: drop var(--mid) var(--ease); }
+  @keyframes drop { from { opacity: 0; translate: 0 -10px; scale: .96; } }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--slow) var(--ease), content-visibility var(--slow) allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+  .ask, .ask::backdrop { opacity: 0; transition: opacity .2s, translate .2s, scale .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
+  .ask { translate: 0 28px; scale: .97; transform-origin: 80% 0; }
+  .ask[open], .ask[open]::backdrop { opacity: 1; transition-duration: var(--slow); transition-timing-function: var(--ease); }
+  .ask[open] { translate: 0; scale: 1; }
+  @starting-style { .ask[open], .ask[open]::backdrop { opacity: 0; } .ask[open] { translate: 0 28px; scale: .97; } }
+  .bubble > * { animation: say var(--mid) var(--ease); }
+  @keyframes say { from { opacity: 0; translate: 0 6px; } }
+
+  /* ---- drawings that play once when they come into view. main.js sets .wait only while they are still below the screen */
+  .wait .vessels path { stroke-dasharray: 0 1; }
+  .play .vessels path { animation: grow 1.3s var(--ease) var(--t, 0s) backwards; }
+  @keyframes grow { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+  .zone { transform-box: fill-box; transform-origin: 50% 50%; }
+  .wait .zone { scale: .2; }
+  .play .zone { animation: open 1.2s calc(.15s + var(--i) * .13s) var(--ease) backwards; }
+  @keyframes open { from { scale: .2; } }
+  .wait .hits use { opacity: .42; }
+  .play .hits use { animation: catch var(--slow) var(--t) var(--ease) backwards; }
+  @keyframes catch { from { opacity: .42; } }
+
+  /* ---- things you move yourself by scrolling. Browsers without this show the finished state */
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline: --hero; }
+    .view { view-timeline: --scene; }
+    .flow { view-timeline: --flow; }
+    .jobs { view-timeline: --jobs; view-timeline-inset: 60% 39.9%; }
+
+    .across, .down { animation: wipe-down linear both; animation-timeline: --scene; animation-range: entry 45% cover 62%; }
+    @keyframes wipe-down { from { clip-path: inset(0 -20px 100%); } to { clip-path: inset(0 -20px 0); } }
+    .tray li { animation: push linear both; animation-timeline: view(); animation-range: entry 0% entry 130%; }
+    @keyframes push { from { translate: var(--from, 18px) 0; } }
+    .tray li:nth-child(even) { --from: -14px; }
+
+    .lens { animation: scan linear both; animation-timeline: --scene; animation-range: cover 12% cover 46%; }
+    .lens svg { animation: scan-inside linear both; animation-timeline: --scene; animation-range: cover 12% cover 46%; }
+    @keyframes scan { 0% { translate: 166.2% 98.5%; } 12.5% { translate: 145.4% 125.1%; } 25% { translate: 123% 140.4%; } 37.5% { translate: 101.4% 145.4%; } 50% { translate: 82.5% 141.1%; } 62.5% { translate: 68.7% 128.6%; } 75% { translate: 62.2% 108.7%; } 87.5% { translate: 65% 82.6%; } 100% { translate: 79.4% 51.2%; } }
+    @keyframes scan-inside { 0% { translate: -65.4% -42.4%; } 12.5% { translate: -58.33% -51.44%; } 25% { translate: -50.74% -56.64%; } 37.5% { translate: -43.37% -58.34%; } 50% { translate: -36.97% -56.89%; } 62.5% { translate: -32.27% -52.62%; } 75% { translate: -30.04% -45.88%; } 87.5% { translate: -31% -36.99%; } 100% { translate: -35.9% -26.3%; } }
+    .dish { transform-origin: 50% 50%; animation: turn linear both; animation-timeline: --scene; animation-range: cover; }
+    @keyframes turn { from { rotate: -16deg; } to { rotate: 12deg; } }
+
+    .flow li:not(:last-child)::after { animation: fill-down linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; } /* one reading line at 60% of the screen, so the steps fill one after another */
+    @keyframes fill-down { from { scale: 1 0; } }
+    .jobs::after { animation: fill-down linear both; animation-timeline: --jobs; animation-range: cover; }
+
+    @media (min-width: 43.75em) {
+      .across { animation-name: wipe-across; }
+      @keyframes wipe-across { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0); } }
+      .tray li { animation-name: rise; animation-timeline: --scene; animation-range: entry calc(var(--i) * 9%) cover calc(38% + var(--i) * 4%); }
+      @keyframes rise { from { translate: 0 calc(48px + var(--i) * 30px); } }
+      .nigahban .screens picture { animation: drift linear both; animation-timeline: --scene; animation-range: cover; --by: 34px; }
+      .nigahban .screens picture:last-child { --by: 84px; }
+      @keyframes drift { from { translate: 0 var(--by); } to { translate: 0 calc(-1 * var(--by)); } }
+    }
+    @media (min-width: 56.25em) {
+      .me picture { animation: sink linear both; animation-timeline: --hero; animation-range: exit; }
+      @keyframes sink { to { translate: -50% 56px; } }
+      .flow li:not(:last-child)::after { animation-name: fill-across; animation-timeline: --flow; animation-range: cover calc(16% + var(--i) * 8%) cover calc(24% + var(--i) * 8%); }
+      @keyframes fill-across { from { scale: 0 1; } }
+    }
+  }
+}

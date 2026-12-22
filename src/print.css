@@ -1,0 +1,17 @@
+/* The home page on paper, or saved as a PDF: dark text on white, nothing floating, every answer open. */
+@page { margin: 10mm; }
+@media print {
+  :root { --paper: #fff; --sheet: #fff; --edge: .75rem; --s8: 2rem; --s9: 3rem; --clear: rgba(255, 255, 255, .94); }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11.5px; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .top, .acts, .lens, .lit > canvas, #contact > .lit { display: none !important; }
+  .hero { margin-top: 0; }
+  .me .lit { border-radius: var(--r-lit); }
+  .faq details::details-content { content-visibility: visible; block-size: auto; }
+  .faq summary { min-height: 0; color: var(--ink) !important; } .faq summary::after { display: none; }
+  #contact, footer { background: none; color: var(--ink); --cobalt: #2346C9; }
+  .glass.blue { background: none; box-shadow: inset 0 0 0 1px var(--line); color: inherit; }
+  address a[href^="https"]::after { content: ": " attr(href); }
+  h2, h3, h4, .stage { break-after: avoid; }
+  .btn, .tray, .scene, .eyes, .flow li, .jobs > li, .builds li, .papers li, .halves, .faq details, tr { break-inside: avoid; }
+}

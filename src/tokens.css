@@ -1,0 +1,112 @@
+/* Shared by every page: fonts, then the only place where colour, type, spacing, radius, glass and timing are set. */
+@font-face { font-family: "Newsreader Display"; font-weight: 500; font-display: swap; src: url(/fonts/newsreader-display.woff2) format("woff2"); }
+@font-face { font-family: Newsreader; font-weight: 500; font-display: swap; src: url(/fonts/newsreader-text.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-3-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-3-latin-600-normal.woff2) format("woff2"); }
+/* Stand-ins: system fonts stretched to the same width and height, so the page does not move when the real fonts arrive. */
+@font-face { font-family: "Display stand-in"; font-weight: 500; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 111.5%; ascent-override: 65.9%; descent-override: 23.8%; line-gap-override: 0%; }
+@font-face { font-family: "Serif stand-in"; font-weight: 500; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 103.8%; ascent-override: 70.8%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Sans stand-in"; font-weight: 400; src: local("Arial"), local("Liberation Sans"); size-adjust: 92.8%; ascent-override: 109.9%; descent-override: 43.1%; line-gap-override: 0%; }
+@font-face { font-family: "Sans stand-in"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 89.1%; ascent-override: 114.5%; descent-override: 44.9%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: only light; /* stops phones that darken every site from inverting the colours */
+
+  /* colour: cobalt is for things you can press, and for lines that draw themselves */
+  --paper: #EFE9DD;
+  --sheet: #E4E8F3;
+  --card: #FBF8F1;
+  --shade: #D2C8B3;
+  --ink: #141C2B;
+  --ink-2: #444D5E;
+  --cobalt: #2346C9;
+  --cobalt-deep: #1A3699;
+  --navy: #101B3B;
+  --sky: #BCC9F8;
+  --line: rgba(20, 28, 43, .17);
+
+  /* type: the display cut has finer strokes, for 28px and up; the text cut is for smaller serif */
+  --display: "Newsreader Display", "Display stand-in", Georgia, "Times New Roman", serif;
+  --serif: Newsreader, "Serif stand-in", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Sans stand-in", system-ui, sans-serif;
+  --h1: clamp(2.125rem, min(1.2rem + 3.9vw, 9.2vh), 4.75rem);
+  --h2: clamp(2.125rem, 1.5rem + 2.7vw, 3.75rem);
+  --h3: clamp(2rem, 1.5rem + 2vw, 3.125rem);
+  --first: clamp(1.25rem, 1.15rem + .45vw, 1.5625rem);
+  --body: 1.0625rem;
+  --small: .9375rem;
+  --text: 59ch; /* at most 75 characters on a line */
+
+  /* spacing */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem; --s10: 8.5rem;
+  --edge: 1.25rem;
+
+  /* radius: controls are pills, glass is thick and rounded, screens are rounder than paper, paper is square */
+  --r-lit: 28px;
+  --r-glass: 22px;
+  --r-screen: 14px;
+  --r-phone: 26px;
+  --r-full: 999px;
+
+  /* time: fast for a press, mid for small parts, slow for panels, grand once per page. All slow down at the end, none stop hard */
+  --fast: .16s; --mid: .28s; --slow: .5s; --grand: .95s;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: linear(0, .042, .143, .271, .406, .535, .65, .748, .827, .889, .936, .969, .992, 1.007, 1.015, 1.019, 1.02, 1.019, 1.017, 1.014, 1.012, 1.009, 1.007, 1.005, 1.003, 1.002, 1);
+
+  /* glass: a clear slide for bright places, a cobalt one for dark places. Light catches the top edge; the lower edge holds some blue */
+  --clear: linear-gradient(165deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .08) 46%, rgba(255, 255, 255, .22)), rgba(238, 243, 255, .62);
+  --clear-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 -14px 22px -16px rgba(63, 109, 255, .55), 0 1px 2px rgba(16, 27, 59, .1), 0 24px 48px -22px rgba(16, 27, 59, .5);
+  --bar-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 -12px 18px -16px rgba(63, 109, 255, .5), 0 1px 2px rgba(16, 27, 59, .08), 0 12px 28px -18px rgba(16, 27, 59, .45);
+  --blue: linear-gradient(165deg, rgba(188, 201, 248, .24), rgba(188, 201, 248, .03) 46%, rgba(188, 201, 248, .1)), rgba(16, 27, 59, .62);
+  --blue-edge: inset 0 1px 0 rgba(222, 230, 255, .7), inset 0 0 0 1px rgba(188, 201, 248, .24), inset 0 -14px 22px -16px rgba(126, 162, 255, .6), 0 24px 48px -22px rgba(4, 8, 26, .8);
+}
+/* very large text on a narrow screen: headings stop growing before a word is wider than the phone */
+@media (max-width: 19.99em) { :root { --edge: 5vw; --h1: clamp(1.5rem, 10.4vw, 2.125rem); --h2: var(--h1); --h3: clamp(1.4rem, 9.4vw, 2rem); } }
+@media (min-width: 56.25em) { :root { --body: 1.125rem; --edge: 2.5rem; } }
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; interpolate-size: allow-keywords; }
+body { background: var(--paper); color: var(--ink); font: 400 var(--body)/1.55 var(--sans); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+b, h4, dt { font-weight: 600; }
+a { color: var(--cobalt); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img, svg, canvas { display: block; max-width: 100%; }
+[role="list"] { list-style: none; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.nb { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* one button style per level: filled for the main action, clear for the second, underlined text for the third */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: var(--s2) 1.5rem; border-radius: var(--r-full); background: rgba(255, 255, 255, .46); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color var(--fast), color var(--fast), scale var(--mid) var(--spring), box-shadow var(--mid); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.go { background: linear-gradient(rgba(126, 162, 255, .5), rgba(126, 162, 255, 0) 60%) var(--cobalt); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 22px -10px rgba(35, 70, 201, .75); color: #fff; }
+.btn.go:hover { background-color: var(--cobalt-deep); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 14px 26px -10px rgba(35, 70, 201, .95); }
+.btn:active { scale: .97; transition-duration: .08s; }
+
+/* the glass itself. --x and --y follow the mouse (main.js): a soft highlight, only where there is a mouse */
+.glass { position: relative; border-radius: var(--r-glass); background: var(--clear); box-shadow: var(--clear-edge); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); }
+.glass.blue { background: var(--blue); box-shadow: var(--blue-edge); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(14rem circle at var(--x, 50%) var(--y, 0), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); opacity: 0; transition: opacity var(--slow); pointer-events: none; }
+  .glass.blue::after { background: radial-gradient(14rem circle at var(--x, 50%) var(--y, 0), rgba(126, 162, 255, .32), rgba(126, 162, 255, 0)); }
+  .glass:hover::after { opacity: 1; }
+}
+/* no blur in this browser: the glass is nearly solid, so nothing shows through the words */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --clear: linear-gradient(165deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 60%), rgba(233, 238, 251, .95); --blue: rgba(24, 40, 88, .95); }
+  .top::after { background: rgba(24, 40, 88, .95) !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --clear: #FBFAF6; --blue: #16234A; }
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) { :root { --ink-2: var(--ink); --line: var(--ink); --clear-edge: inset 0 0 0 2px var(--ink); --bar-edge: inset 0 0 0 2px var(--ink); --blue-edge: inset 0 0 0 2px #fff; } }
+
+/* moving between the home page and the résumé: a short cross-fade, and the name travels to its new place */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; }
+  ::view-transition-group(me) { animation-duration: var(--slow); animation-timing-function: var(--ease); }
+}

@@ -1,13 +1,13 @@
 {
   "name": "uzair-ahmad-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portfolio of Uzair Ahmad: pharmacist, pharma brand strategist and health-tech builder. Static site, no dependencies.",
+  "description": "Portfolio of Uzair Ahmad, a pharmacist who plans brands and ships the software behind them. Static site, no dependencies.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
-    "resume-pdf": "node scripts/build.mjs && node scripts/resume-pdf.mjs && node scripts/build.mjs"
+    "print": "node scripts/print.mjs"
   },
   "engines": {
     "node": ">=18"

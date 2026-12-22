@@ -1,465 +1,370 @@
 // Builds the static site: content/site.json + src/ + public/  ->  dist/
 // node scripts/build.mjs        (no dependencies; Node 18+)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DRAWING, THREAD, icon, ring, eyesGrid, gauge } from "./drawings.mjs";
+import { retina, plate } from "./specimens.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "dist");
-const C = JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8"));
+const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
+const C = JSON.parse(read("content/site.json"));
 const { site, person } = C;
-// The public address: SITE_URL if set, else Vercel's production domain (set automatically at build time), else site.url.
-// This keeps share previews (WhatsApp, LinkedIn, X) and the canonical link pointing at the real site.
-const URL_ = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : site.url)).replace(/\/$/, "");
-const HAS_PDF = existsSync(join(ROOT, "public", "uzair-ahmad-resume.pdf"));
 
-// text helpers: h() escapes; rich() also allows <em> for the italic accent phrase
-const h = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const rich = (s = "") => h(s).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
-const plain = (s = "") => String(s).replace(/<[^>]+>/g, "");
-const ext = (u) => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
-const btn = (b, kind) => `<a class="btn ${kind}" href="${h(b.href)}"${ext(b.href)}>${h(b.label)}</a>`;
-const label = (s) => `<p class="label">${h(s)}</p>`;
-const rows = (list) => list.map(([a, b, c]) => `<li class="row"><span class="row-k">${h(a)}</span><span class="row-d">${h(b)}</span><span class="row-v">${h(c)}</span></li>`).join("");
-const facts = (list) => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>`;
-const letters = (w) => [...w].map((c) => `<span>${c === " " ? "&nbsp;" : h(c)}</span>`).join("");
+// The public address: SITE_URL if set, else Vercel's own production domain, else site.url.
+// Share previews, the canonical link and the sitemap all use it.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const URL_ = (process.env.SITE_URL || (vercel ? `https://${vercel}` : site.url)).replace(/\/$/, "");
+const PDF = "/uzair-ahmad-resume.pdf";
+const HAS_PDF = existsSync(join(ROOT, "public", PDF));
 
-// outline icons (lucide geometry), drawn in currentColor
-const ICON = {
-  top: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
-  work: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
-  LinkedIn: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
-  GitHub: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
-  Instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
-  WhatsApp: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
-  Resume: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
-  SoundOn: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>',
-  SoundOff: '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
-  Email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+// ---------- counts: worked out here from the projects themselves, so no two places can disagree
+const builds = [...C.featured, ...C.more.items];
+const WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split(" ");
+const COUNT = { builds: builds.length, health: builds.filter((b) => b.health).length, more: C.more.items.length };
+const fill = (s) => String(s ?? "").replace(/\{(\w+)\}/g, (all, k) => {
+  const n = COUNT[k.toLowerCase()];
+  if (n === undefined) return all;
+  const word = WORDS[n] || String(n);
+  return /^[A-Z]/.test(k) ? word[0].toUpperCase() + word.slice(1) : n;
+});
+for (const b of builds) if (!C.stages[b.stage]) throw new Error(`${b.name}: "${b.stage}" is not one of ${Object.keys(C.stages).join(", ")}`);
+
+// ---------- text helpers
+const smart = (s) => s.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/'/g, "’");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const h = (s) => esc(smart(fill(s)));
+const rich = (s) => h(s)
+  .replace(/&lt;(\/?)em&gt;/g, "<$1em>")
+  .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}${NEW_TAB}</a>`);
+const plain = (s) => fill(s).replace(/<[^>]+>/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+const NEW_TAB = '<span class="sr"> (opens in a new tab)</span>';
+// "whatsapp" and "email" become real links. With a topic ("about a role"), the message starts with it, so you know at once what it is about
+const href = (u, topic = "") => u === "whatsapp" ? person.whatsapp + (topic && `?text=${encodeURIComponent(smart(`${C.contact.hello} ${topic}. `))}`)
+  : u === "email" ? `mailto:${person.email}` + (topic && `?subject=${encodeURIComponent(topic[0].toUpperCase() + topic.slice(1))}`) : u;
+const link = (label, url, cls = "", more = "") => {
+  const u = href(url, more.trim()), out = /^https?:/.test(u);
+  return `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}"${out ? ' target="_blank" rel="noopener"' : ""}${u.endsWith(".pdf") ? " download" : ""}>${h(label)}${more ? `<span class="sr">${h(more)}</span>` : ""}${out ? NEW_TAB : ""}</a>`;
 };
-const icon = (k, s = 22) => !ICON[k] ? "" : `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const CROSS = '<svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M24 8h16v16h16v16H40v16H24V40H8V24h16z" fill="currentColor"/></svg>';
+const list = (items) => `<ul>${items.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>`;
+// "a" and "I" never end a line of a heading
+const tie = (html) => html.replace(/(^|[\s>])(a|I) (?=[\w<])/g, "$1$2&nbsp;");
+// short words with a hyphen stay on one line: "full-time" never breaks after "full-"
+const whole = (html) => html.replace(/>[^<>]*\w-\w[^<>]*</g, (text) => text.replace(/[\w’]+(?:-[\w’]+)+/g, (w) => (w.length > 15 ? w : `<span class="nb">${w}</span>`)));
+// a panel of moving light. The canvas is filled by light.js; the still picture behind it is in the CSS
+const lit = (look, body = "") => `<div class="lit ${look}"><canvas data-light="${look}" width="1" height="1" aria-hidden="true"></canvas>${body}</div>`;
+// an institute's logo, or its initials when no clean logo file is to hand. The name is always written beside it
+const mark = (x, small = "") => `<span class="mark${x.logo ? "" : " letters"}" aria-hidden="true">${x.logo ? img(`logo-${x.logo}${small}`, "") : h(x.letters)}</span>`;
+const field = (title, body) => `<div class="field"><h4>${h(title)}</h4>${body}</div>`;
+const stage = (s, meaning = false) => `<p class="stage">${ring(s)}<b>${h(s)}</b>${meaning ? `<span>${h(C.stages[s])}</span>` : ""}</p>`;
 
-const NAV = [["About", "#about"], ["Work", "#work"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
-const nav = `
-<header class="nav" id="top">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="${h(person.name)}, back to top"><span class="pill-logo">${CROSS}</span><span class="brand-t">${h(person.name)}<i>.</i></span></a>
-    <nav class="pillnav" aria-label="Sections"><ul>${NAV.map(([t, u]) => `<li><a class="pill" href="${u}" data-sec="${u}"><span class="pill-c" aria-hidden="true"></span><span class="pill-s"><span class="pill-l">${t}</span><span class="pill-h" aria-hidden="true">${t}</span></span></a></li>`).join("")}</ul></nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" class="menu" aria-label="Main">
-      ${NAV.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}
-      <a class="btn solid sm" href="mailto:${h(person.email)}">Email me</a>
-    </nav>
-    <div class="nav-r"><button type="button" class="snd" aria-pressed="false" aria-label="Sound effects"><span class="snd-off">${icon("SoundOff", 16)}</span><span class="snd-on">${icon("SoundOn", 16)}</span><span class="snd-t">Sound</span></button>
-    <a class="btn solid sm nav-cta" href="mailto:${h(person.email)}">Email me</a></div>
-  </div>
-  <span class="progress" aria-hidden="true"></span>
+// ---------- pictures: the size comes from the file, so width and height are always right (no layout jump)
+const webp = (name) => {
+  const b = readFileSync(join(ROOT, "public/img", `${name}.webp`)), kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (kind === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+};
+const img = (name, alt, attrs = 'loading="lazy" decoding="async"') => {
+  const [w, ht] = webp(name);
+  return `<img src="/img/${name}.webp" width="${w}" height="${ht}" alt="${h(alt)}" ${attrs}>`;
+};
+// name-s.webp, when it exists, is the closer crop for phones
+const shot = (s) => {
+  const small = existsSync(join(ROOT, "public/img", `${s.img}-s.webp`)), [w, ht] = small ? webp(`${s.img}-s`) : [];
+  return `<picture>${small ? `<source media="(max-width: 43.74em)" srcset="/img/${s.img}-s.webp" width="${w}" height="${ht}">` : ""}${img(s.img, s.alt)}</picture>`;
+};
+
+// ---------- numbered steps: both tools and "How it goes" share this one list. --i says when its piece of the line draws
+const flow = (steps, label) => `<ol class="flow" role="list" aria-label="${h(label)}">${steps.map(([t, d], i) => `<li style="--i:${i}"><span class="dot" aria-hidden="true">${i + 1}</span><b>${h(t)}</b><span>${h(d)}</span></li>`).join("")}</ol>`;
+
+// ---------- sections
+const NAV = [["Work", "#work"], ["Services", "#services"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
+const MENU = [...NAV.slice(0, 3), ["More builds", "#more"], NAV[3], ["Questions", "#questions"], NAV[4], ["Résumé", "/resume"]];
+const header = `
+<header class="top">
+  <a class="name" href="#top">${h(person.name)}</a>
+  <nav class="links" aria-label="Main" data-links><ul role="list">${NAV.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav>
+  <button class="ask-open" type="button" aria-haspopup="dialog" data-ask>${img("ask-head", "", "")}<span>${h(C.ask.button)}</span></button>
+  <details class="menu" data-menu><summary>Menu</summary><nav class="glass" aria-label="Menu"><ul role="list">${MENU.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav></details>
 </header>`;
 
+const H = C.hero;
 const hero = `
 <section class="hero" aria-labelledby="hero-h">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="status"><span class="pulse" aria-hidden="true"></span>${h(C.hero.status)}</p>
-      ${label(C.hero.kicker)}
-      <h1 id="hero-h">${rich(C.hero.headline)}</h1>
-      <p class="lede">${h(C.hero.lede)}</p>
-      <div class="actions">${btn(C.hero.primary, "solid")}${btn(C.hero.secondary, "line")}</div>
-      <p class="readout"><span>Karachi</span><i aria-hidden="true"></i><span><time data-clock>PKT</time> local time</span><i aria-hidden="true"></i><span>UTC+5</span></p>
-    </div>
-    <ul class="specs">${C.hero.specs.map(([k, v]) => `<li><span>${h(k)}</span><b>${h(v)}</b></li>`).join("")}</ul>
-  </div>
-  <div class="wordmark hero-mark" aria-hidden="true">${letters(person.wordmark)}</div>
-</section>`;
-
-const tick = (C.ticker || []).map((t, i) => `<span class="${i % 2 ? "t-it" : "t-st"}">${h(t)}</span><span class="t-star">✦</span>`).join("");
-const ticker = `
-<div class="ticker" aria-hidden="true"><div class="t-lane"><div class="t-run">${tick}</div><div class="t-run">${tick}</div></div></div>`;
-
-const argument = `
-<section class="sec argument" id="about" aria-labelledby="arg-h">
-  <div class="wrap split">
-    <div class="split-a">
-      ${label(C.argument.label)}
-      <h2 id="arg-h">${rich(C.argument.heading)}</h2>
-      <p class="lede">${h(C.argument.lede)}</p>
-    </div>
-    <ul class="rows split-b" data-reveal>${rows(C.argument.rows)}</ul>
-  </div>
-</section>`;
-
-
-const featured = C.featured.map((p, i) => `
-  <article class="feat${i % 2 ? " flip" : ""}" id="${h(p.id)}" data-reveal>
-    <a class="shot" href="${h(p.url)}" target="_blank" rel="noopener" aria-label="Open ${h(p.name)}">
-      <img src="/img/${h(p.img)}.webp" srcset="/img/${h(p.img)}-sm.webp 800w, /img/${h(p.img)}.webp 1440w" sizes="(max-width: 900px) 100vw, 56vw" alt="${h(p.name)} home screen" width="1440" height="900" loading="lazy" decoding="async">
-    </a>
-    <div class="feat-copy">
-      <p class="label"><span class="num">0${i + 1}</span> ${h(p.kind)}</p>
-      <h3>${h(p.name)}</h3>
-      <p class="tagline">${h(p.line)}</p>
-      <p class="body">${h(p.body)}</p>
-      ${facts(p.facts)}
-      <a class="go" href="${h(p.url)}" target="_blank" rel="noopener">Open ${h(p.name)} <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>`).join("");
-
-const S = C.samjha;
-const samjha = `
-  <article class="feat samjha flip" id="samjha" data-reveal>
-    <figure class="tilt phone-tilt" data-tilt data-caption="Samjha Rx · live at samjha-rx.vercel.app"><div class="tilt-in"><div class="phone-shot"><img src="/img/samjha.webp" alt="Samjha Rx home screen with a handwritten slip being decoded" width="860" height="1864" loading="lazy" decoding="async"></div></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure>
-    <div class="feat-copy">
-      <p class="label"><span class="num">0${C.featured.length + 1}</span> ${h(S.kind)}</p>
-      <h3>${h(S.name)}</h3>
-      <p class="tagline">${h(S.line)}</p>
-      <p class="body">${h(S.body)}</p>
-      ${facts(S.facts)}
-      <a class="go" href="${h(S.url)}" target="_blank" rel="noopener">Open ${h(S.name)} <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>`;
-
-const work = `
-<section class="sec work" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="sec-head">
-      ${label("Selected work")}
-      <h2 id="work-h">Six clinical tools, <em>built end to end</em>.</h2>
+    <div class="say">
+      <h1 id="hero-h">${tie(rich(H.headline))}</h1>
+      <p>${h(H.lede)}</p>
+      <div class="acts">${link("See my work", "#work", "btn go")}${HAS_PDF ? link("Download résumé", PDF, "btn") : link("Read my résumé", "/resume", "btn")}<a class="txt" href="#services">${h(H.problem)}</a></div>
     </div>
-    ${featured}
-    ${samjha}
-  </div>
-</section>
-<section class="sec more" id="more" aria-labelledby="more-h">
-  <div class="wrap">
-    <div class="sec-head">
-      ${label("More builds")}
-      <h2 id="more-h">Wellness, education, hospitality and <em>AI tools</em>.</h2>
-    </div>
-    <ol class="plist" data-plist data-stagger>${C.more.map((m, i) => `
-      <li><a class="prow" href="${h(m.url)}" target="_blank" rel="noopener">
-        <span class="p-n">${String(i + 6).padStart(2, "0")}</span>
-        <span class="p-t"><b>${h(m.name)}</b><small>${h(m.kind)}</small></span>
-        <span class="p-d">${h(m.line)}</span>
-        <span class="p-img" aria-hidden="true"><img src="/img/${h(m.img)}-sm.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
-        <span class="p-go" aria-hidden="true">↗</span>
-      </a></li>`).join("")}
-    </ol>
-  </div>
-  <div class="view-dot" aria-hidden="true">View <span>↗</span></div>
-</section>`;
-
-
-const E = C.experience;
-const experience = `
-<section class="sec experience" id="experience" aria-labelledby="exp-h">
-  <div class="wrap">
-    <div class="exp-grid">
-    <div>
-    <div class="sec-head">${label(E.label)}<h2 id="exp-h">${rich(E.heading)}</h2></div>
-    <ol class="timeline" data-stagger>${E.items.map((x) => `
-      <li><span class="when">${h(x.when)}</span>
-        <div><h3>${h(x.role)}</h3><p class="org">${h(x.org)}</p><ul>${x.points.map((p) => `<li>${h(p)}</li>`).join("")}</ul></div></li>`).join("")}
-    </ol>
-    </div>
-    <aside class="exp-side"><figure class="tilt portrait-tilt" data-tilt data-caption="${h(person.name)} · ${h(person.city)}"><div class="tilt-in"><img src="/img/portrait.webp" alt="Portrait of ${h(person.name)}" width="900" height="900" loading="lazy" decoding="async"><span class="tilt-badge">Pharm.D · Karachi</span></div><figcaption class="tilt-tip" aria-hidden="true"></figcaption></figure></aside>
-    </div>
-    <div class="brand-proj">${label(C.brandProjects.label)}<ul class="rows">${rows(C.brandProjects.items)}</ul></div>
-  </div>
-</section>`;
-
-const W_ = C.wall;
-const wall = `
-<section class="sec wall" id="field" aria-labelledby="wall-h">
-  <div class="wrap">
-    <div class="sec-head">${label(W_.label)}<h2 id="wall-h">${rich(W_.heading)}</h2></div>
-    <div class="masonry" data-masonry>${W_.items.map((it, i) => `<${it.url ? `a href="${h(it.url)}" target="_blank" rel="noopener"` : "div"} class="m-item" data-h="${it.h}" style="--i:${i}"><img src="/img/${h(it.img)}.webp" alt="${h(it.title)}" loading="lazy" decoding="async"><span class="m-tint" aria-hidden="true"></span><span class="m-cap">${h(it.title)}</span></${it.url ? "a" : "div"}>`).join("")}</div>
-  </div>
-</section>`;
-
-const ED = C.education;
-const education = `
-<section class="sec education" id="education" aria-labelledby="edu-h">
-  <div class="wrap">
-    <div class="edu-head"><div class="sec-head">${label(ED.label)}<h2 id="edu-h">${rich(ED.heading)}</h2></div>
-    <div class="folders">${ED.folders.map((f) => `<button type="button" class="folder" style="--fc:${h(f.color)}" aria-expanded="false" aria-label="${h(f.label)}: ${f.papers.map(h).join(", ")}"><span class="f-back"><span class="f-tab"></span>${f.papers.map((pp, i) => `<span class="paper p${i}">${h(pp)}</span>`).join("")}<span class="flap fl"></span><span class="flap fr"><b>${h(f.label)}</b></span></span></button>`).join("")}</div></div>
-    <ul class="measures" data-stagger>${ED.rows.map(([a, b, fig, note]) => `<li><span class="m-t"><b>${h(a)}</b><small>${h(b)}</small></span><span class="m-n">${h(note)}</span><span class="m-f">${h(fig)}</span></li>`).join("")}</ul>
-  </div>
-</section>`;
-
-const PA = C.paths;
-const paths = `
-<section class="sec paths" id="paths" aria-labelledby="paths-h">
-  <div class="wrap">
-    <div class="sec-head">${label(PA.label)}<h2 id="paths-h">${rich(PA.heading)}</h2></div>
-    <div class="path-grid">${PA.cards.map((c, i) => `
-      <div class="path-par" data-par="${i ? -1 : 1}"><article class="path p${i}" data-reveal>
-        <div class="path-top"><span class="path-ic" aria-hidden="true">${i ? "↗" : "✚"}</span><span class="path-tag">${h(c.tag)}</span></div>
-        <div><h3>${h(c.title)}</h3><p>${h(c.body)}</p></div>
-        <div class="path-links">${c.links.filter(([, u]) => u !== "/uzair-ahmad-resume.pdf" || HAS_PDF).map(([l, u]) => `<a href="${h(u)}"${ext(u)}${u.endsWith(".pdf") ? " download" : ""}>${h(l)} <span aria-hidden="true">→</span></a>`).join("")}</div>
-      </article></div>`).join("")}
-    </div>
-  </div>
-</section>`;
-
-const AURORA = `<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span>
-  <svg class="face" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M58 74 C66 56 86 54 94 66"/><path d="M110 66 C118 54 138 56 146 74"/>
-    <circle cx="78" cy="92" r="4.6" fill="#fff" stroke="none"/><circle cx="126" cy="92" r="4.6" fill="#fff" stroke="none"/>
-    <path d="M104 84 L98 124 L112 124"/><path d="M86 146 L118 146"/></svg></div>`;
-const faq = `
-<section class="sec faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <div class="glow-card" data-glow>
-      <span class="gc-border" aria-hidden="true"></span><span class="gc-bg" aria-hidden="true"></span><span class="gc-glow" aria-hidden="true"></span>
-      <div class="gc-in split">
-        <div class="split-a">${AURORA}${label(C.faq.label)}<h2 id="faq-h">${rich(C.faq.heading)}</h2><p class="lede">${h(C.faq.assistant)}</p></div>
-        <div class="split-b acc">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}<span class="plus" aria-hidden="true"></span></summary><div class="acc-b"><p>${h(a)}</p></div></details>`).join("")}</div>
+    <div class="me">
+      ${lit("day", `<picture><source media="(min-width: 43.75em)" srcset="/img/uzair-cut-960.webp" width="960" height="960">${img("uzair-cut-640", `Portrait of ${person.name}`, 'fetchpriority="high"')}</picture>`)}
+      <div class="slide glass">
+        <p class="end"><b>${h(H.open)}</b> ${h(H.side)}${person.availableFrom ? ` Available from ${h(person.availableFrom)}.` : ""}</p>
+        <ul role="list">${H.slide.map((x) => `<li>${mark(x, "-s").replace('loading="lazy" ', "")}<span><b>${h(x.name)}</b><span>${h(x.org)}</span></span></li>`).join("")}</ul>
       </div>
     </div>
   </div>
+</section>
+<section class="proof" aria-label="In short"><dl class="wrap">${C.proof.map(([t, d]) => `<div><dt>${h(t)}</dt><dd>${h(d)}</dd></div>`).join("")}</dl></section>`;
+
+// the case study has its own file. Without content/case-study.json, the section and every link to it are left out
+const CASE = join(ROOT, "content/case-study.json"), K = existsSync(CASE) ? JSON.parse(readFileSync(CASE, "utf8")) : null;
+const caseStudy = !K ? "" : `
+<article class="case brand" id="${K.id}" aria-labelledby="${K.id}-h">
+  <div class="intro"><p class="stage"><b>${h(K.label)}</b></p><h3 id="${K.id}-h">${h(K.name)}</h3><p class="first">${h(K.line)}</p></div>
+  <div class="view">
+    ${lit("cobalt", THREAD)}
+    <ol class="tray" role="list" aria-label="How the evidence became material">${K.flow.map(([t, d, art], i) => `<li class="slide glass" style="--i:${i}"><p class="end"><span class="dot" aria-hidden="true">${i + 1}</span><b>${h(t)}</b></p><span class="art">${DRAWING[art]}</span><p>${h(d)}</p></li>`).join("")}</ol>
+  </div>
+  <div class="pair">${field("My role", `<p>${h(K.role)}</p><p class="quiet">${h(K.note)}</p>`)}${field("What I did", list(K.did))}</div>
+</article>`;
+
+// what stands behind the screens of each tool. The caption says it is a drawing
+const SCENE = {
+  nigahban: ["night", `<div class="eye">${retina()}<span class="lens"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#retina"/></svg></span></div>`],
+  amrshield: ["amber", plate()],
+};
+const tool = (p) => `
+<article class="case tool ${p.id}" id="${p.id}" aria-labelledby="${p.id}-h">
+  <div class="intro">${stage(p.stage, true)}<h3 id="${p.id}-h">${h(p.name)}</h3><p class="first">${h(p.line)}</p>
+    <div class="try">${link("Open the demo", p.url, "btn", ` of ${p.name}`)}<p>${h(C.demoWarning)}</p></div></div>
+  <div class="hold"><figure class="scene" data-play><div class="view">${lit(...SCENE[p.id])}<div class="screens">${p.shots.map(shot).join("")}</div></div><figcaption>${h(p.caption)}</figcaption></figure></div>
+  <div class="told">${field("The problem", `<p>${rich(p.problem)}</p>`)}${field("My role", `<p>${h(p.role)}</p>`)}${field("What it does", `<p>${h(p.does)}</p>`)}</div>
+  ${flow(p.flow, `How ${p.name} works`)}
+  <div class="pair">${field("Evidence", `<p>${h(p.evidence)}</p>`)}${field("Limits", `<p>${h(p.limits)}</p>`)}</div>
+  ${p.eyes ? `<figure class="eyes" data-play><figcaption>${h(p.eyes.title)}</figcaption>${eyesGrid(p.eyes.caught)}<ul role="list"><li>${icon("caught")}${h(p.eyes.caughtText)}</li><li>${icon("missed")}${h(p.eyes.missedText)}</li></ul><p>${h(p.eyes.note)}</p></figure>` : ""}
+</article>`;
+
+const work = `
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap"><h2 id="work-h">${h(K ? K.workHeading : C.work.heading)}</h2>${caseStudy}${C.featured.map(tool).join("")}</div>
 </section>`;
 
-const ASK = C.ask;
-const buddy = (open = true) => `
-<div class="buddy" data-buddy${open ? "" : ' data-static'}>
-  <div class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-h" hidden>
-    <div class="ask-top"><img src="/img/buddy-wave.webp" alt="" width="54" height="80"><div><p id="ask-h">Ask Uzair</p><small><span class="pulse" aria-hidden="true"></span>Answers from this site</small></div><button type="button" class="ask-x" aria-label="Close">×</button></div>
-    <div class="ask-log" aria-live="polite"><p class="msg in">${h(ASK.greeting)}</p></div>
-    <div class="ask-q">${ASK.items.map(([q], i) => `<button type="button" data-q="${i}">${h(q)}</button>`).join("")}</div>
-    <div class="ask-links">${person.links.map((l) => `<a href="${h(l.url)}"${ext(l.url)} aria-label="${h(l.label)}">${icon(l.label, 18)}</a>`).join("")}<a href="/resume/" aria-label="Résumé">${icon("Resume", 18)}</a></div>
-    <script type="application/json" id="ask-data">${JSON.stringify(ASK.items).replace(/</g, "\\u003c")}</script>
-  </div>
-  <button type="button" class="buddy-btn" aria-expanded="false" aria-controls="ask"><span class="buddy-say">Ask Uzair</span><img class="buddy-img" src="/img/buddy-master.webp" alt="" width="130" height="320"><span class="sr">Open Ask Uzair</span></button>
-</div>`;
-const close = `
-<footer class="close" id="contact">
+const S = C.services;
+const cell = (label, text) => `<td role="cell"><span class="label" aria-hidden="true">${h(label)}</span>${h(text)}</td>`;
+const services = `
+<section class="sec tint" id="services" aria-labelledby="services-h">
   <div class="wrap">
-    <div class="close-in">
-      <div><h2>${rich(C.close.heading)}</h2><p class="fine">${h(C.close.fine)}</p>
-        <a class="big-mail" href="mailto:${h(person.email)}">${h(person.email)}</a></div>
-      <div class="actions"><a class="beam" href="${h(C.close.primary.href)}"><span class="beam-ring" aria-hidden="true"></span><span class="beam-in" aria-hidden="true"></span><span class="beam-t">${h(C.close.primary.label)} <span aria-hidden="true">→</span></span></a>${btn(C.close.secondary, "line inv")}</div>
-    </div>
-    <div class="cv" id="resume">
-      <div class="cv-k">${icon("Resume", 26)}<div><b>Résumé</b><small>One page, ATS-friendly, always current with this site</small></div></div>
-      <div class="cv-a"><a class="btn line inv" href="/resume/">Read online</a>${HAS_PDF ? `<a class="btn solid inv" href="/uzair-ahmad-resume.pdf" download>Download PDF</a>` : ""}</div>
-    </div>
-    <ul class="contact-rows" data-stagger>${person.links.map((l) => `<li><a href="${h(l.url)}"${ext(l.url)}><span>${h(l.label)}</span><b>${h(l.handle)}</b><i aria-hidden="true">↗</i></a></li>`).join("")}</ul>
-    <div class="foot"><span class="status inv"><span class="pulse" aria-hidden="true"></span>${h(C.hero.status)}</span><span>© ${new Date().getFullYear()} ${h(person.name)} · ${h(person.city)}</span><a href="#top">Back to top ↑</a></div>
+    <div class="intro wide"><h2 id="services-h">${h(S.heading)}</h2><p class="first">${h(S.lede)}</p></div>
+    <div class="board" data-board><table role="table"><thead role="rowgroup"><tr role="row">${S.columns.map((c) => `<th role="columnheader" scope="col">${h(c)}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${S.rows.map(([a, b, c], i) => `<tr role="row"><th role="rowheader" scope="row">${i ? h(a) : `<span class="svc">${h(a)} <span class="lead">${h(S.lead)}</span></span>`}</th>${cell(S.columns[1], b)}${cell(S.columns[2], c)}</tr>`).join("")}</tbody></table></div>
+    <h3>${h(S.processHeading)}</h3>
+    ${flow(S.process, S.processHeading)}
+    ${S.startHere ? `<p class="start">${h(S.startHere)}</p>` : ""}
+    <div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a healthcare problem")}${link("Email me", "email", "btn", " about a healthcare problem")}</div>
   </div>
-  <div class="mega" aria-hidden="true"><div class="mega-lane"><span>${h(person.wordmark)}</span><span>${h(person.wordmark)}</span></div></div>
-</footer>`;
+</section>`;
 
-// structured data for search engines and AI answer engines
+const E = C.experience;
+const experience = `
+<section class="sec" id="experience" aria-labelledby="experience-h">
+  <div class="wrap side"><div><h2 id="experience-h">${h(E.heading)}</h2>${link("Read my résumé", "/resume", "btn")}</div>
+    <ol class="jobs" role="list">${E.items.map((x) => `<li><p class="when"><b>${h(x.when)}</b> ${h(x.org)}</p><h3>${h(x.role)}</h3>${list(x.points)}</li>`).join("")}</ol>
+  </div>
+</section>`;
+
+const M = C.more;
+const used = Object.keys(C.stages).filter((s) => builds.some((b) => b.stage === s));
+const card = (b) => `<li id="${b.id || b.img}"><div class="pic">${b.img ? `<picture><source media="(max-width: 43.74em)" srcset="/img/card-${b.img}-s.webp" width="330" height="220">${img(`card-${b.img}`, "")}</picture>` : `<span class="tile">${gauge}<small>${h(b.drawing)}</small></span>`}</div><div><h3>${b.url ? link(b.name, b.url) : h(b.name)}</h3>${stage(b.stage)}<p>${h(b.line)}</p></div></li>`;
+const more = `
+<section class="sec" id="more" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="intro wide"><h2 id="more-h">${h(M.heading)}</h2><div><p class="first">${h(M.lede)}</p>
+    <dl class="legend">${used.map((s) => `<div><dt>${ring(s)}${h(s)}</dt><dd>${h(C.stages[s])}</dd></div>`).join("")}</dl>
+    <p class="warn">${h(C.demoWarning)}</p></div></div>
+    <ul class="builds" role="list">${M.items.map(card).join("")}</ul>
+  </div>
+</section>`;
+
+const T = C.training;
+const when = (x) => [x.when, x.cgpa ? `CGPA ${x.cgpa}` : "", x.note].filter(Boolean);
+const paper = (x) => `<li>${mark(x)}<div><b>${h(x.name)}</b><span>${h(x.org)}, ${h(when(x)[0].replace(/^Graduated/, "graduated"))}</span>${when(x).slice(1).map((t) => `<span>${h(t)}</span>`).join("")}</div></li>`;
+const training = `
+<section class="sec tint" id="education" aria-labelledby="education-h">
+  <div class="wrap"><h2 id="education-h">${h(T.heading)}</h2>
+    <div class="papers">
+      <div><h3>Education</h3><ul role="list">${T.degrees.map(paper).join("")}</ul></div>
+      <div><h3>Certificates</h3><ul role="list">${T.certificates.map(paper).join("")}</ul></div>
+    </div>
+    <h3>Tools I use</h3><dl class="tools">${T.tools.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>
+  </div>
+</section>`;
+
+const questions = `
+<section class="sec" id="questions" aria-labelledby="questions-h">
+  <div class="wrap side"><h2 id="questions-h">${h(C.faq.heading)}</h2>
+    <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div>
+  </div>
+</section>`;
+
+const W = C.contact;
+const contact = `
+<section class="sec navy" id="contact" aria-labelledby="contact-h">
+  ${lit("navy")}
+  <div class="wrap">
+    <div class="intro"><h2 id="contact-h">${h(W.heading)}</h2><p class="first">${h(W.line)}</p></div>
+    <div class="halves">
+      <div class="glass blue"><h3>${h(W.hiring[0])}</h3><p>${h(W.hiring[1])}</p><div class="acts">${HAS_PDF ? link("Download résumé", PDF, "btn go") : link("Read my résumé", "/resume", "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
+      <div class="glass blue"><h3>${h(W.freelance[0])}</h3><p>${h(W.freelance[1])}</p><div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a project")}${link("Email me", "email", "btn", " about a project")}</div></div>
+    </div>
+    <address><span data-mail><a href="mailto:${esc(person.email)}">${h(person.email)}</a></span><span><a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a></span>${person.links.map((l) => link(l.label, l.url)).join("")}</address>
+  </div>
+</section>`;
+const footer = `
+<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/resume">Résumé</a><a href="#top">Back to top</a></p></div></footer>`;
+
+// Ask Uzair: opens from the top bar. Every answer is text that is already on the page.
+const answers = C.ask.items.map((x) => (K && x.q === K.ask.question ? { ...x, ...K.ask } : x)).map((x) => ({ q: smart(fill(x.q)), a: smart(fill(x.faq === undefined ? x.a : C.faq.items[x.faq][1])), pose: x.pose, links: (x.links || []).filter(([, u]) => u !== PDF || HAS_PDF).map(([t, u]) => [t, href(u)]) }));
+for (const x of answers) webp(`ask-${x.pose}`);   // fails the build if a pose is missing
+const ask = `
+<dialog class="ask" id="ask" aria-labelledby="ask-h">
+  <div class="ask-bar"><h2 id="ask-h">${h(C.ask.button)}</h2><button type="button" class="x" data-close>Close</button></div>
+  <div class="ask-now">${img("ask-wave", "", 'loading="lazy" data-pose')}<div class="bubble" aria-live="polite" data-bubble><p>${h(C.ask.greeting)}</p></div></div>
+  <ul class="ask-list" role="list">${answers.map((x, i) => `<li><button type="button" data-q="${i}">${esc(x.q)}</button></li>`).join("")}</ul>
+  <p class="ask-links">${link("WhatsApp", "whatsapp")}${link("Email", "email")}${link("LinkedIn", person.links[0].url)}</p>
+</dialog>
+<script type="application/json" id="ask-data">${JSON.stringify(answers).replace(/</g, "\\u003c")}</script>`;
+
+// ---------- structured data for search engines
+const thing = (type, name) => ({ "@type": type, name });
 const ld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: URL_, email: `mailto:${person.email}`, telephone: person.phone,
-      jobTitle: "Pharm.D candidate, pharma brand strategist and health-tech builder",
+    { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, honorificSuffix: "Pharm.D", url: `${URL_}/`, image: `${URL_}/img/uzair-cut-960.webp`,
+      email: `mailto:${person.email}`, telephone: person.phone.replace(/\s/g, ""), jobTitle: E.items[0].role, description: plain(site.description),
       address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
-      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Federal Urdu University of Arts, Science and Technology (FUUAST)" }, { "@type": "CollegeOrUniversity", name: "Institute of Business Administration (IBA) Karachi" }],
-      knowsAbout: ["Pharmaceutical marketing", "Brand planning", "Antimicrobial stewardship", "Digital health", "Clinical pharmacy", "Social media marketing", "Generative AI"],
-      sameAs: person.links.filter((l) => /^https/.test(l.url)).map((l) => l.url), image: `${URL_}/img/portrait.webp` },
+      alumniOf: T.degrees.slice(0, 2).map((g) => thing("CollegeOrUniversity", g.org)),
+      hasCredential: [...T.degrees.slice(0, 2), T.certificates[0]].map((g) => ({ "@type": "EducationalOccupationalCredential", name: g.name, recognizedBy: thing(g === T.certificates[0] ? "Organization" : "CollegeOrUniversity", g.org) })),
+      knowsAbout: ["Pharmaceutical marketing", "Brand planning", "Healthcare marketing", "Digital health", "Generative AI"],
+      sameAs: person.links.map((l) => l.url) },
     { "@type": "ProfilePage", "@id": `${URL_}/#profile`, url: `${URL_}/`, name: site.title, description: site.description, inLanguage: site.lang, dateModified: site.updated, mainEntity: { "@id": `${URL_}/#person` } },
-    { "@type": "FAQPage", "@id": `${URL_}/#faq`, mainEntity: C.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-    { "@type": "WebSite", "@id": `${URL_}/#site`, url: URL_, name: person.name, inLanguage: site.lang, publisher: { "@id": `${URL_}/#person` } },
-    { "@type": "ItemList", name: "Products by Uzair Ahmad", itemListElement: [...C.featured.map((p) => ({ name: p.name, url: p.url, d: p.line })), ...C.more.map((m) => ({ name: m.name, url: m.url, d: m.line }))]
-      .map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "SoftwareApplication", name: p.name, url: p.url, description: p.d, applicationCategory: "WebApplication", operatingSystem: "Web", author: { "@id": `${URL_}/#person` } } })) },
+    { "@type": "WebSite", "@id": `${URL_}/#site`, url: `${URL_}/`, name: person.name, inLanguage: site.lang, publisher: { "@id": `${URL_}/#person` } },
+    { "@type": "FAQPage", "@id": `${URL_}/#faq`, mainEntity: C.faq.items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
+    { "@type": "ItemList", name: `Builds by ${person.name}`, numberOfItems: builds.length, itemListElement: builds.map((b, i) => ({ "@type": "ListItem", position: i + 1,
+      item: { "@type": "CreativeWork", name: b.name, description: plain(b.line), creativeWorkStatus: b.stage, ...(b.url ? { url: b.url } : {}), creator: { "@id": `${URL_}/#person` } } })) },
   ],
 };
 
-const page = `<!doctype html>
-<html lang="${h(site.lang)}">
+// ---------- pages. CSS goes inside the page: one request less before the first screen shows
+const data = (all, name) => `url(data:image/webp;base64,${readFileSync(join(ROOT, "public/img", `${name}.webp`)).toString("base64")})`;
+const css = (...files) => files.map((f) => read("src", f)).join("\n").replace(/url\(\/img\/(light-\w+)\.webp\)/g, data).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};])\s*/g, "$1");
+const head = ({ title, description, path, type = "profile", index = true, styles }) => `<!doctype html>
+<html lang="${site.lang}" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${h(site.title)}</title>
-<meta name="description" content="${h(site.description)}">
-<link rel="canonical" href="${URL_}/">
-<meta name="theme-color" content="${h(site.themeColor)}">
-<meta name="author" content="${h(person.name)}">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="${h(site.title)}">
-<meta property="og:description" content="${h(site.description)}">
-<meta property="og:url" content="${URL_}/">
-<meta property="og:image" content="${URL_}/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>${h(title)}</title>
+${index ? `<meta name="description" content="${h(description)}">
+<link rel="canonical" href="${URL_}${path}">
+<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${h(person.name)}">
 <meta property="og:locale" content="en_GB">
+<meta property="og:title" content="${h(title)}">
+<meta property="og:description" content="${h(description)}">
+<meta property="og:url" content="${URL_}${path}">
+<meta property="og:image" content="${URL_}/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="${h(person.name)}: Pharm.D, pharma brand strategist and health-tech builder, Karachi">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${h(site.title)}">
-<meta name="twitter:description" content="${h(site.description)}">
-<meta name="twitter:image" content="${URL_}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${h(`${person.name}, a pharmacist who plans brands and ships the software behind them`)}">
+<meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
+<meta name="theme-color" content="${site.themeColor}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>${css(...styles)}</style>`;
+
+const home = `${head({ title: site.title, description: site.description, path: "/", styles: ["tokens.css", "site.css", "motion.css", "print.css"] })}
+<noscript><style>.ask-open{display:none}</style></noscript>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="gridlines" aria-hidden="true"><div class="wrap"><span></span></div></div>
-${nav}
-<img class="traveller" src="/img/mascot-master.webp" alt="" width="366" height="900" aria-hidden="true">
-<main id="main">
-${hero}
-${ticker}
-${argument}
-${work}
-${experience}
-${wall}
-${education}
-${paths}
-${faq}
-</main>
-${close}
-${buddy()}
-<nav class="dock" aria-label="Quick contact" data-dock>
-  <div class="dock-panel">
-    <a class="dock-i" href="#top" aria-label="Back to top">${icon("top")}<span class="dock-tip">Top</span></a>
-    <a class="dock-i" href="#work" aria-label="Work">${icon("work")}<span class="dock-tip">Work</span></a>
-    ${person.links.map((l) => `<a class="dock-i" href="${h(l.url)}"${ext(l.url)} aria-label="${h(l.label)}">${icon(l.label)}<span class="dock-tip">${h(l.label)}</span></a>`).join("")}
-  </div>
-</nav>
-<div class="grain" aria-hidden="true"></div>
-<script src="/main.js" defer></script>
-<script src="/components.js" defer></script>
+${header}
+<main id="main">${whole(hero + work + services + experience + more + training + questions + contact)}
+</main>${footer}${ask}
+<script src="/main.js" type="module"></script>
 </body>
 </html>
 `;
 
-
-// ---------- résumé: one ATS-friendly page built from the same content (single column, real text, standard headings)
-const RS = C.resume;
-const degrees = ED.rows.slice(0, 3), certs = ED.rows.slice(3);
-const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-const resumeHtml = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${h(person.name)} · Résumé · Pharm.D, Pharma Brand Strategist, Health-Tech Builder</title>
-<meta name="description" content="Résumé of ${h(person.name)}: final-year Pharm.D (FUUAST, CGPA 3.7), IBA Karachi brand management diploma, pharma brand planning, healthcare digital marketing and clinical software.">
-<link rel="canonical" href="${URL_}/resume/">
-<meta property="og:type" content="profile"><meta property="og:title" content="${h(person.name)} · Résumé"><meta property="og:description" content="Pharm.D (FUUAST, CGPA 3.7), IBA brand management diploma, pharma brand planning and clinical software.">
-<meta property="og:url" content="${URL_}/resume/"><meta property="og:image" content="${URL_}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="author" content="${h(person.name)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-:root { --ink: #141C2B; --ink2: #3d4657; --blue: #2346C9; --rule: #d9d3c7; --bg: #EFE9DD; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--ink); font: 400 14px/1.55 "Helvetica Neue", Arial, sans-serif; }
-.bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px max(16px, calc(50% - 420px)); background: rgba(239,233,221,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); font: 700 11px/1 "Courier New", monospace; letter-spacing: .14em; text-transform: uppercase; }
-.bar a { color: var(--ink); text-decoration: none; }
-.bar .acts { display: flex; gap: 8px; }
-.bar .b { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; letter-spacing: inherit; cursor: pointer; }
-.bar .b.solid { background: var(--ink); color: #fff; }
-.sheet { max-width: 840px; margin: 28px auto 80px; background: #fff; padding: 52px 56px; box-shadow: 0 30px 60px -40px rgba(20,28,43,.5); }
-h1 { font: 500 38px/1.05 "Newsreader", Georgia, serif; letter-spacing: -.01em; }
-.role { margin-top: 6px; font-weight: 700; color: var(--blue); }
-.contact { margin-top: 10px; color: var(--ink2); font-size: 13px; }
-.contact a { color: inherit; }
-h2 { margin-top: 24px; padding-bottom: 4px; border-bottom: 1.5px solid var(--ink); font: 700 13px/1.3 "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: uppercase; }
-h3 { font-size: 14.5px; font-weight: 700; }
-.item { margin-top: 12px; break-inside: avoid; }
-.meta { display: flex; justify-content: space-between; gap: 16px; color: var(--ink2); font-size: 13px; }
-.meta span:last-child { white-space: nowrap; }
-ul { margin: 5px 0 0 18px; } li { margin-top: 2px; }
-p.sum { margin-top: 10px; }
-.skills p { margin-top: 6px; }
-.skills b, .proj b { font-weight: 700; }
-a { color: var(--blue); }
-.back { position: fixed; right: 18px; bottom: 16px; display: flex; align-items: flex-end; gap: 6px; text-decoration: none; color: var(--ink); font: 700 11px/1 "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
-.back span { padding: 8px 10px; background: #fff; border: 1px solid var(--ink); margin-bottom: 30px; }
-.back img { height: 110px; width: auto; animation: bob 3s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-6px); } }
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vo .35s cubic-bezier(.16,1,.3,1) both; } ::view-transition-new(root) { animation: vi .55s cubic-bezier(.16,1,.3,1) both; }
-@keyframes vo { to { opacity: 0; transform: translateY(-12px); } } @keyframes vi { from { opacity: 0; transform: translateY(16px); } }
-@media (prefers-reduced-motion: reduce) { .back img { animation: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
-@media (max-width: 640px) { .sheet { margin: 0; padding: 28px 20px 120px; box-shadow: none; } .meta { flex-direction: column; gap: 0; } .bar .hide-s { display: none; } h1 { font-size: 32px; } .back img { height: 80px; } }
-@page { size: A4; margin: 11mm 13mm; }
-@media print { body { background: #fff; font-size: 9.6pt; line-height: 1.38; } h1 { font-size: 26pt; } h3 { font-size: 10pt; } .meta, .contact { font-size: 9pt; } ul { margin-top: 2px; } li { margin-top: 0; } .bar, .back { display: none; } .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; } a { color: inherit; text-decoration: none; } h2 { margin-top: 10px; font-size: 10pt; } .item { margin-top: 5px; } p.sum, .skills p { margin-top: 4px; } }
-</style>
+// résumé: one column, real text, standard headings, so hiring software can read it. Same data as the page above.
+const R = C.resume;
+const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").replace(".", "<wbr>."); // a long address breaks before its first dot
+const block = (title, body) => `<section><h2>${h(title)}</h2>${body}</section>`;
+const item = (title, right, sub, rest = "") => `<div class="item"><div class="line"><h3>${h(title)}</h3><p>${h(right)}</p></div>${sub ? `<p class="sub">${h(sub)}</p>` : ""}${rest}</div>`;
+const resume = `${head({ title: `${person.name}, Pharm.D: résumé`, description: R.headline + ". Karachi, open to full-time roles.", path: "/resume", styles: ["tokens.css", "resume.css"] })}
 </head>
 <body>
-<div class="bar"><a href="/">← Portfolio</a><div class="acts">${HAS_PDF ? `<a class="b solid" href="/uzair-ahmad-resume.pdf" download>Download PDF</a>` : ""}<button class="b hide-s" type="button" onclick="print()">Print</button></div></div>
-<main class="sheet">
-<header>
+<header class="bar"><a href="/">Back to the portfolio</a>${HAS_PDF ? link("Download PDF", PDF, "btn go") : ""}</header>
+<main class="sheet">${whole(`
 <h1>${h(person.name)}</h1>
-<p class="role">${h(RS.headline)}</p>
-<p class="contact">${h(person.city)} · <a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a> · <a href="mailto:${h(person.email)}">${h(person.email)}</a><br>
-<a href="https://www.linkedin.com/in/uzairahmad02">linkedin.com/in/uzairahmad02</a> · <a href="https://github.com/ua6546830-ai">github.com/ua6546830-ai</a> · <a href="${URL_}/">${host(URL_)}</a></p>
-</header>
-
-<section><h2>Summary</h2><p class="sum">${h(RS.summary)}</p></section>
-
-<section><h2>Experience</h2>${E.items.map((x) => `
-<div class="item"><div class="meta"><h3>${h(x.role)}</h3><span>${h(x.when)}</span></div><div class="meta"><span>${h(x.org)}</span></div>
-<ul>${x.points.map((pt) => `<li>${h(pt)}</li>`).join("")}</ul></div>`).join("")}
-</section>
-
-<section><h2>Products and Projects</h2><ul class="proj">${[...C.featured.map((pp) => `<li><b>${h(pp.name)}</b> (${h(pp.kind)}): ${h(pp.body.split(". ")[0].replace(/\.$/, ""))}. ${host(pp.url)}</li>`), `<li><b>${h(S.name)}</b> (${h(S.kind)}): ${h(S.body.split(". ")[0])}. ${host(S.url)}</li>`, ...C.more.map((m) => `<li><b>${h(m.name)}</b> (${h(m.kind)}): ${h(m.line)} ${host(m.url)}</li>`)].join("")}</ul></section>
-
-<section><h2>Brand Planning Projects</h2><ul>${C.brandProjects.items.map(([a, b, c]) => `<li><b>${h(a)}</b>: ${h(b)} (${h(c)})</li>`).join("")}</ul></section>
-
-<section><h2>Education</h2>${degrees.map(([a, b, f, n]) => `
-<div class="item"><div class="meta"><h3>${h(a)}</h3><span>${h(/^\d{4}$/.test(f) ? n : `CGPA ${f}`)}</span></div><div class="meta"><span>${h(b)}</span></div></div>`).join("")}
-</section>
-
-<section><h2>Certifications</h2><ul>${certs.map(([a, b, f, n]) => `<li>${h(a)}, ${h(b)} (${h(n === "Certificate" ? f : `${n}, ${f}`)})</li>`).join("")}</ul></section>
-
-<section class="skills"><h2>Skills</h2>${RS.skills.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join("")}</section>
+<p class="role">${h(R.headline)}</p>
+<ul class="reach" role="list"><li>${h(person.city)}</li><li><a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a></li><li><a href="mailto:${esc(person.email)}">${h(person.email)}</a></li><li><a href="${URL_}/">${host(URL_)}</a></li>${person.links.slice(0, 2).map((l) => `<li><a href="${l.url}">${host(l.url)}</a></li>`).join("")}</ul>
+<p class="now">${[H.open.replace(/\.$/, ""), R.registration, person.availableFrom && `Available from ${person.availableFrom}`, person.relocation].filter(Boolean).map((x) => `${h(x)}.`).join(" ")}</p>
+${block("Summary", `<p>${h(R.summary)}</p>`)}
+${block("Experience", E.items.map((x) => item(x.role, x.when, x.org, list(x.points))).join(""))}
+${block("Projects", `<ul>${builds.map((b) => `<li><b>${h(b.name)}</b> (${h(b.stage)}). ${h(b.line)}${b.url ? ` <a href="${b.url}">${host(b.url)}</a>` : ""}</li>`).join("")}</ul>`)}
+${block("Education", T.degrees.map((g) => item(g.name, g.when, [g.org, g.cgpa ? `CGPA ${g.cgpa}` : "", g.note].filter(Boolean).join(". "))).join(""))}
+${block("Certificates", `<ul>${T.certificates.map((c) => `<li>${h(c.name)} (${h(c.org)}, ${h(c.when)})</li>`).join("")}</ul>`)}
+${block("Skills", R.skills.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join(""))}
+${block("Tools", T.tools.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join(""))}`)}
 </main>
-<a class="back" href="/?ask=1"><span>Ask Uzair</span><img src="/img/buddy-wave.webp" alt="" width="130" height="320"></a>
 </body>
-</html>`;
+</html>
+`;
+
+const lost = `${head({ title: `Page not found: ${person.name}`, index: false, styles: ["tokens.css", "site.css"] })}
+</head>
+<body class="lost"><main class="wrap"><h1>That page is not here.</h1><p>The link may be old. Everything is on the home page.</p><div class="acts">${link("Go to the home page", "/", "btn go")}${link("Read my résumé", "/resume", "btn")}</div></main></body>
+</html>
+`;
 
 // ---------- write dist
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
-cpSync(join(ROOT, "public"), OUT, { recursive: true });
-for (const f of readdirSync(join(ROOT, "src"))) cpSync(join(ROOT, "src", f), join(OUT, f));
-writeFileSync(join(OUT, "index.html"), page);
 mkdirSync(join(OUT, "resume"), { recursive: true });
-writeFileSync(join(OUT, "resume", "index.html"), resumeHtml);
-
-writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod>
-${C.featured.map((p) => `    <image:image><image:loc>${URL_}/img/${p.img}.webp</image:loc></image:image>`).join("\n")}
-  </url>
-  <url><loc>${URL_}/resume/</loc><lastmod>${site.updated}</lastmod></url>
+cpSync(join(ROOT, "public"), OUT, { recursive: true });
+const write = (name, text) => writeFileSync(join(OUT, name), text);
+for (const f of ["main.js", "light.js"]) write(f, read("src", f));
+write("index.html", home);
+write("resume/index.html", resume);
+write("404.html", lost);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod></url>
+  <url><loc>${URL_}/resume</loc><lastmod>${site.updated}</lastmod></url>
 </urlset>
 `);
-writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
-writeFileSync(join(OUT, "llms.txt"), `# ${person.name}
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
+write("llms.txt", `# ${person.name}
 
 > ${plain(site.description)}
 
-${plain(C.argument.lede)}
+${plain(H.lede)}
 
-## Products
-${[...C.featured.map((p) => `- [${p.name}](${p.url}): ${p.kind}. ${p.line} ${p.body}`), `- [${S.name}](${S.url}): ${S.kind}. ${S.line} ${S.body}`, ...C.more.map((m) => `- [${m.name}](${m.url}): ${m.kind}. ${m.line}`)].join("\n")}
+## Work
+${K ? `- ${K.name} (${K.label}): ${plain(K.line)} ${K.note}\n` : ""}${builds.map((b) => `- ${b.name} (${b.stage}): ${plain(b.line)}${b.evidence ? ` Evidence: ${plain(b.evidence)} Limits: ${plain(b.limits)}` : ""}${b.url ? ` ${b.url}` : ""}`).join("\n")}
 
 ## Experience
 ${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")}`).join("\n")}
 
 ## Education
-${ED.rows.map(([a, b, f, n]) => `- ${a}, ${b} (${n}${/^\d/.test(f) && f !== n ? `, ${f}` : ""})`).join("\n")}
-
-## Résumé
-- ${URL_}/resume/${HAS_PDF ? ` (PDF: ${URL_}/uzair-ahmad-resume.pdf)` : ""}
+${T.degrees.map((g) => `- ${g.name}, ${g.org}. ${when(g).join(". ")}`).join("\n")}
+${T.certificates.map((c) => `- ${c.name} (${c.org}, ${c.when})`).join("\n")}
 
 ## Contact
+- Email: ${person.email}
 - Phone and WhatsApp: ${person.phone}
-${person.links.map((l) => `- ${l.label}: ${l.url.replace("mailto:", "")}`).join("\n")}
+${person.links.map((l) => `- ${l.label}: ${l.url}`).join("\n")}
+- Résumé: ${URL_}/resume
 `);
-writeFileSync(join(OUT, "site.webmanifest"), JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }] }, null, 2));
-writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · ${h(person.name)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"></head><body class="nf"><main class="wrap"><p class="label">404</p><h1>This page is <em>not on file</em>.</h1><p class="lede">The link may be old. Everything lives on the home page.</p><div class="actions"><a class="btn solid" href="/">Go to the home page</a><a class="btn line" href="/resume/">Read the résumé</a></div></main>${buddy(false)}<script src="/components.js" defer></script></body></html>`);
-console.log("built dist/ ·", (page.length / 1024).toFixed(1), "KB html");
+write("site.webmanifest", JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
+
+const left = [home, resume, lost].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
+if (left.length) throw new Error(`unfilled counts: ${left}`);
+console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB)`);
