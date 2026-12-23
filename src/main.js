@@ -159,6 +159,45 @@ for (const b of $$("[data-cue]")) {
     const { top, room, p } = at(), next = stops[n ? Math.max(1, seen(p)) : seen(p)];
     if (next) scrollTo({ top: top + room * next }); else sheet.nextElementSibling.scrollIntoView();
   });
+  if (!n) continue;
+  // swiping sideways: the strip follows the finger (or a dragged mouse), and one swipe moves one build, however hard the flick
+  const track = $(".track", sheet), list = $("ul", track), held = () => getComputedStyle(sheet).getPropertyValue("--pinned").trim() === "1";
+  let grab = null, ride = 0, rest = 0, dragged = -1e4;
+  const jump = (y) => scrollTo({ top: y, behavior: "instant" });
+  const settle = (y) => { // about a third of a second, easing out; a new touch or the wheel takes over at once
+    const from = scrollY, t0 = performance.now(); cancelAnimationFrame(ride);
+    const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 340)); jump(from + (y - from) * (1 - (1 - k) ** 3)); if (k < 1) ride = requestAnimationFrame(step); };
+    ride = requestAnimationFrame(step);
+  };
+  const go = (k) => { const { top, room } = at(); settle(top + room * stops[Math.min(n - 1, Math.max(0, k))]); };
+  const here = () => Math.max(1, seen(at().p)) - 1;
+  addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) cancelAnimationFrame(ride); }, { passive: true });
+  track.addEventListener("click", (e) => { if (performance.now() - dragged < 60) { e.preventDefault(); e.stopPropagation(); } }, true); // letting go of a drag is not a press
+  track.addEventListener("dragstart", (e) => { if (held()) e.preventDefault(); });
+  track.addEventListener("pointerdown", (e) => {
+    if (!held() || e.button || !e.isPrimary) return;
+    cancelAnimationFrame(ride); const { room } = at();
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, from: scrollY, k: here(), rate: room * .86 / Math.max(1, list.offsetWidth - track.clientWidth), card: list.firstElementChild.offsetWidth, on: false };
+  });
+  addEventListener("pointermove", (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const dx = e.clientX - grab.x;
+    if (!grab.on) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(e.clientY - grab.y)) return; grab.on = true; track.setPointerCapture(grab.id); track.classList.add("held"); }
+    jump(grab.from - Math.max(-grab.card, Math.min(grab.card, dx)) * grab.rate);
+  }, { passive: true });
+  const drop = (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const g = grab, dx = e.clientX - g.x, fast = Math.abs(dx) / Math.max(1, e.timeStamp - g.t) > .35; grab = null; track.classList.remove("held");
+    if (!g.on) return;
+    go(g.k + (e.type === "pointerup" && (fast || Math.abs(dx) > g.card * .22) ? -Math.sign(dx) : 0));
+    dragged = performance.now();
+  };
+  addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+  track.addEventListener("wheel", (e) => { // a sideways trackpad swipe: one build, then a short pause
+    if (!held() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); const busy = e.timeStamp - rest < 180; rest = e.timeStamp;
+    if (!busy && Math.abs(e.deltaX) > 3) go(here() + Math.sign(e.deltaX));
+  }, { passive: false });
 }
 
 // ---------- the 3D pieces: their pictures are fetched when you are about a screen away

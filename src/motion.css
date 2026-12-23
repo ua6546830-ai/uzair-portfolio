@@ -144,7 +144,7 @@
     @media (min-height: 36em) {
       .sheet.run { --pinned: 1; height: calc(100vh + var(--n) * var(--step, 24vh)); padding-block: 0 !important; view-timeline: --run, --sheet; view-timeline-inset: 0px; }
       .sheet.run > .inner { height: 100%; animation: none; } .run .hold { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; padding: 5rem 0 var(--low, 9rem); }
-      .run .track { overflow: clip; overflow-clip-margin: 20px; } .run .builds { animation: across linear both; animation-timeline: --run; animation-range: contain 4% contain 90%; }
+      .run .track { overflow: clip; overflow-clip-margin: 20px; } .run .track { touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; } .run .track.held, .run .track.held a { cursor: grabbing; } .run .builds { animation: across linear both; animation-timeline: --run; animation-range: contain 4% contain 90%; }
       @keyframes across { to { translate: calc(100vw - var(--gutter, 0px) - 100%); } }
       .run .cue:not([hidden]) { display: flex; } .run:has(.cue:not([hidden])) .dose { display: none; }
       .run .builds li { width: clamp(21.5rem, 31vw, 29rem); }
@@ -152,7 +152,7 @@
     /* short phones: the strip is lower, so the key to the three stages still fits */
     @media (max-width: 43.74em) and (min-height: 36em) and (max-height: 48em) {
       .run .hold { align-content: start; padding: 5.2rem 0 1rem; } .run .track { margin-top: var(--s3); } .run .builds li { width: min(62vw, 15.5rem) !important; }
-      .run .intro { gap: 0; } .run .builds { padding-bottom: 0; } .run .line { margin-top: var(--s2); } .run .foot { margin-top: var(--s4); } .run .legend { gap: 2px; line-height: 1.25; }
+      .run + .sheet > .peek { display: none; } .run .intro { gap: 0; } .run .builds { padding-bottom: 0; } .run .line { margin-top: var(--s2); } .run .foot { margin-top: var(--s4); } .run .legend { gap: 2px; line-height: 1.25; }
     }
     @media (min-height: 36em) {
       .dose i { animation: dose linear both; animation-timeline: --run; animation-range: contain 4% contain 90%; } @keyframes dose { to { scale: 1 1; } }
