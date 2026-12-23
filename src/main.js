@@ -1,6 +1,6 @@
 // The page works without this file. It adds the Ask Uzair panel, the Copy button and the bottom bar, closes the phone menu for you,
 // moves the highlights that follow you, and then loads the light (light.js) and the living mascot (guide.js) when everything else is done.
-import { play, scrolled, arrive, sound } from "./sound.js";
+import { play, mood, sound } from "./sound.js";
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -34,7 +34,7 @@ const spy = new IntersectionObserver((entries) => {
     const now = target.id && $(`a[href="/#${target.id}"]`, links);
     for (const a of $$("a", links)) if (a === now) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     if (now) place(here, now.offsetLeft, now.offsetWidth, "--w"); else here.classList.remove("on");
-    if (document.body.dataset.at !== undefined) { play("sheet"); arrive(sheets.indexOf(target), !target.dataset.seen); } target.dataset.seen = 1;
+    mood(target.matches(".navy, .last"));
     document.body.dataset.at = target.id;
     dispatchEvent(new CustomEvent("sheet", { detail: target }));
   }
@@ -49,7 +49,7 @@ $$(".sheet.navy").forEach((s) => nights.observe(s));
 let last = scrollY, turn = scrollY;
 const end = $(".sheet.last");
 const dockNow = () => {
-  const y = scrollY, up = y < last; scrolled(y, y - last);
+  const y = scrollY, up = y < last;
   if ((y > last) !== (last > turn)) turn = last;
   if (y < innerHeight * .6 || end.getBoundingClientRect().top < innerHeight * .8) dock.classList.remove("up");
   else if (up && turn - y > 12) dock.classList.add("up");
@@ -71,15 +71,13 @@ if (mouse && !calm) {
   const go = () => { if (!live) { live = true; requestAnimationFrame(step); } };
   dock.addEventListener("pointermove", (e) => { for (const i of icons) { const b = i.el.getBoundingClientRect(), d = Math.abs(e.clientX - (b.left + b.width / 2)); i.t = 1 + .42 * Math.max(0, 1 - d / 130) ** 1.4; } go(); });
   dock.addEventListener("pointerleave", () => { for (const i of icons) i.t = 1; go(); });
-  dock.addEventListener("pointerover", (e) => { const a = e.target.closest("a, button"); if (a && !a.contains(e.relatedTarget)) play("tick"); });
-}
+ }
 
 // ---------- sound: off until you switch it on, and remembered
 const speakers = $$("[data-sound]");
 const show = () => speakers.forEach((b) => b.setAttribute("aria-pressed", sound.on));
 show();
-for (const b of speakers) b.addEventListener("click", async () => { await sound.set(!sound.on); show(); if (sound.on) [0, 2, 4].forEach((n, i) => play("bell", { note: n - 3, later: i * .1, gain: .8 })); });
-document.addEventListener("pointerdown", (e) => { if (e.target.closest("a, button, summary") && !e.target.closest("[data-sound]")) play("tap"); }, { passive: true });
+for (const b of speakers) b.addEventListener("click", () => { sound.set(!sound.on); show(); });
 
 // ---------- cards: the picture you press travels to the top of its page. And the page is fetched as soon as you point at it
 const warm = (e) => {
@@ -102,7 +100,7 @@ if (track) {
     if (!pinned() || !e.target.matches("a:focus-visible")) return;
     track.scrollLeft = 0;
     const li = e.target.closest("li"), k = Math.min(1, (li.offsetLeft - list.firstElementChild.offsetLeft) / Math.max(1, list.offsetWidth - track.clientWidth));
-    requestAnimationFrame(() => scrollTo({ top: run.offsetTop + (run.offsetHeight - innerHeight) * (.04 + .92 * k), behavior: "instant" })); // the strip moves between 4% and 96% of its section (motion.css)
+    requestAnimationFrame(() => scrollTo({ top: run.offsetTop + (run.offsetHeight - innerHeight) * (.04 + .86 * k), behavior: "instant" })); // the strip moves between 4% and 90% of its section (motion.css)
   });
 }
 
@@ -136,9 +134,30 @@ if (navigator.clipboard && $("[data-mail]")) {
   mail.append(copy, said);
   copy.addEventListener("click", async () => {
     await navigator.clipboard.writeText($("a", mail).textContent);
-    word.data = "Copied"; play("pop");
+    word.data = "Copied";
     said.textContent = "Email address copied";
     setTimeout(() => { word.data = "Copy"; said.textContent = ""; }, 2400);
+  });
+}
+
+// ---------- the guide on the two scenes that hold still: what to do, how far you are, and one step on when pressed
+for (const b of $$("[data-cue]")) {
+  const sheet = b.closest(".sheet"), say = b.dataset.say.split("|"), n = $$(".builds li", sheet).length, words = $("b", b), count = $("span", b);
+  // where each step has arrived, as a share of the scene: two readings on the slip, or one stop for each build
+  const stops = n ? Array.from({ length: n }, (_, i) => .04 + .86 * i / (n - 1)) : [.28, .8];
+  const at = () => { const r = sheet.getBoundingClientRect(), room = Math.max(1, r.height - innerHeight); return { top: r.top + scrollY, room, p: -r.top / room }; };
+  const seen = (p) => stops.filter((s) => p >= s - (n ? .43 / (n - 1) : .06)).length;
+  const draw = () => {
+    const { p } = at(); if (p < -1 || p > 2) return;
+    const k = n ? Math.max(1, seen(p)) : seen(p), line = n ? say[+(k === n)] : say[k];
+    b.style.setProperty("--p", n ? k / n : Math.min(1, Math.max(0, p / stops[1])));
+    if (words.textContent !== line) words.textContent = line;
+    count.textContent = n && k < n ? `${k} of ${n}` : "";
+  };
+  b.hidden = false; draw(); addEventListener("scroll", draw, { passive: true }); addEventListener("resize", draw, { passive: true });
+  b.addEventListener("click", () => {
+    const { top, room, p } = at(), next = stops[n ? Math.max(1, seen(p)) : seen(p)];
+    if (next) scrollTo({ top: top + room * next }); else sheet.nextElementSibling.scrollIntoView();
   });
 }
 
@@ -152,7 +171,7 @@ if (pads) {
   const keys = $$("button", pads);
   const press = (b) => { for (const k of keys) k.setAttribute("aria-pressed", k === b); const why = b.nextElementSibling.cloneNode(true), title = make("h3", { textContent: $("b", b).textContent.replace("\u00AD", "") }); proof.replaceChildren($("svg", b).cloneNode(true), title, ...why.childNodes); };
   proof.hidden = false; press(keys[0]); proof.setAttribute("role", "status");
-  pads.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const i = keys.indexOf(b); play("up", { note: i - 4, gain: 1.6 }); play("chime", { note: i - 4, gain: .7 }); press(b); });
+  pads.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const i = keys.indexOf(b); play("chime", i - 6); press(b); });
 }
 
 // ---------- the chat: a native <dialog>, so focus, Escape and screen readers are handled by the browser. chat.js is fetched when it is first opened

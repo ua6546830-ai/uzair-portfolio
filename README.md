@@ -21,6 +21,7 @@ Everything you read on the site is in **`content/site.json`**. The home page, r�
 | The "Expectations?" prescription | `wants` |
 | Contact section, and how a WhatsApp message to you begins | `contact` |
 | Name and greeting of the chat | `ask` |
+| "Keep scrolling" buttons | `cue` |
 | Résumé headline, summary and skills | `resume` |
 
 Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the résumé already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
@@ -83,7 +84,7 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `src/guide.js`, `src/mascot.js`, `scripts/rig.mjs` | The living mascot: where he stands, how he moves, and his joints. He is your own drawing, bent and blinked in the browser |
 | `src/chat.js`, `scripts/knowledge.mjs` | The chat. It searches this site's own words in the browser and sends nothing anywhere. `knowledge.mjs` turns the words above into its notes, so it updates with them |
 | `public/img/turn-*.webp` | The 3D pieces: 24 pictures in a row, turned by scrolling |
-| `src/sound.js`, `public/sounds/` | Sounds. Off until the visitor switches them on. Recordings in the public domain (`CREDITS.txt`) |
+| `src/sound.js`, `public/sounds/` | Calm music that circles the listener, and three quiet touches for presses. Off until the visitor switches it on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |
 | `scripts/build.mjs` | Builds the pages |
 | `scripts/drawings.mjs` | The line drawings, stage rings, blood pressure dial and the 100-eyes chart |

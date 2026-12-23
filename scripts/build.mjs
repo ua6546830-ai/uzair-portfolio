@@ -139,6 +139,8 @@ const hero = `
 // ---------- the clear cross: a glass pharmacy cross slides over a handwritten prescription, and the words under it turn plain
 const HAND = JSON.parse(read("content/handwriting.json")), Z = C.scene;
 const ink = (k) => `<svg viewBox="0 0 ${HAND[k].w} ${HAND[k].h}" aria-hidden="true"><path d="${HAND[k].d}"/></svg>`;
+// the button on the two scenes that hold still while you scroll: it says to keep going, shows how far you are, and moves you one step
+const cue = (id) => `<button class="cue" type="button" hidden data-cue="${id}" data-say="${esc(C.cue[id].map((x) => smart(x)).join("|"))}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="far" cx="20" cy="20" r="17" pathLength="1"/><path d="M13.5 17l6.5 6.5 6.5-6.5"/></svg><b>${h(C.cue[id][0])}</b><span></span></button>`;
 const plainWords = `
 <section class="sheet navy rx" id="plain" aria-labelledby="plain-h" data-guide="plain">
   ${peek("plain")}<div class="inner"><div class="hold"><div class="wrap">
@@ -146,7 +148,8 @@ const plainWords = `
     <p class="sr">A handwritten prescription says ${h(Z.a[0])} and ${h(Z.b[0])}. Under the glass cross, the same marks read: ${h(Z.a.slice(1).join(" ").toLowerCase())}, ${h(Z.b.slice(1).join(" ").toLowerCase())}.</p>
     <div class="slip" aria-hidden="true"><div class="pen">${ink("a")}${ink("b")}</div>
       <div class="told"></div>${img("glass-cross", "")}<div class="plain"><p>${h(Z.a[1])}<br>${h(Z.a[2])}</p><p>${h(Z.b[1])}<br>${h(Z.b[2])}</p></div></div>
-  </div></div></div>
+  </div>${cue("plain")}
+  </div></div>
 </section>`;
 
 // ---------- the two tools. The same picture stands on the card and at the top of its page, and travels between them
@@ -200,7 +203,7 @@ const more = `
   ${peek("more")}<div class="inner"><div class="hold"><div class="wrap">
     <div class="intro row"><h2 id="more-h">${h(M.heading)}</h2><p>${h(C.demoWarning)}</p></div></div>
     <div class="track" data-track tabindex="0" role="region" aria-label="Builds, side by side"><ul class="builds" role="list">${M.items.map(strip).join("")}</ul></div>
-    <div class="wrap foot"><dl class="legend">${used.map((s) => `<div><dt>${ring(s)}${h(s)}</dt><dd>${h(C.stages[s])}</dd></div>`).join("")}</dl><i class="dose" aria-hidden="true"><i></i></i></div>
+    <div class="wrap foot"><dl class="legend">${used.map((s) => `<div><dt>${ring(s)}${h(s)}</dt><dd>${h(C.stages[s])}</dd></div>`).join("")}</dl><i class="dose" aria-hidden="true"><i></i></i>${cue("more")}</div>
   </div></div>
 </section>`;
 

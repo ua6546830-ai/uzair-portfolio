@@ -561,7 +561,7 @@
     ],
     "plain": [
       "pill",
-      "Let me read that for you."
+      "Keep scrolling. I'll read this for you."
     ],
     "work": [
       "tablet",
@@ -577,7 +577,7 @@
     ],
     "more": [
       "laptop",
-      "Nine more. Each one opens."
+      "Keep scrolling. Nine builds slide past."
     ],
     "education": [
       "ai",
@@ -738,6 +738,17 @@
         "free",
         "Freedom of choice"
       ]
+    ]
+  },
+  "cue": {
+    "plain": [
+      "Scroll to read it",
+      "Keep scrolling: how long?",
+      "Next: two tools I built"
+    ],
+    "more": [
+      "Keep scrolling",
+      "That's all nine. Next"
     ]
   }
 }

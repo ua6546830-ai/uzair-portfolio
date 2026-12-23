@@ -2,7 +2,6 @@
 // screens, or behind the glass in the contact section. He breathes, blinks and acts, and leans with your scrolling. The still picture
 // under him stays if this file, WebGL or motion is not available.
 import "./mascot.js";
-import { play } from "./sound.js";
 const { Stage, live, ss } = globalThis.Mascot;
 const $ = (q, r = document) => r.querySelector(q), make = (tag, p = {}) => Object.assign(document.createElement(tag), p);
 const [rig, lines] = await Promise.all(["/rig.json", "/guide.json"].map((u) => fetch(u).then((r) => r.json())));
@@ -29,7 +28,7 @@ async function stand(to, k, pose) {
     const w = canvas.clientWidth, h = canvas.clientHeight; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     watch.disconnect(); watch.observe(to);
   } else if (S && name && name !== pose) was = name;
-  name = pose; since = performance.now(); play(k === "contact" ? "bell" : "pop");
+  name = pose; since = performance.now();
   if (S) { frame(since, true); slot.classList.add("live"); wake(); }
 }
 function goTo(sheet) {
