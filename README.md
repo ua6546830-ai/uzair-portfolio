@@ -4,7 +4,7 @@ Plain HTML, CSS and a little JavaScript, built by one small Node script. No fram
 
 ## Change the words
 
-Everything you read on the site is in **`content/site.json`**. The home page, résumé, PDF, search data and "Ask Uzair" all use it, so one edit changes them all.
+Everything you read on the site is in **`content/site.json`**. The home page, résumé, PDF, search data and the chat all use it, so one edit changes them all.
 
 | To change | Edit |
 |---|---|
@@ -16,9 +16,11 @@ Everything you read on the site is in **`content/site.json`**. The home page, r�
 | Services and the five steps | `services` |
 | Jobs | `experience.items` (current first, then newest end date) |
 | Degrees, certificates, tools | `training` |
+| Strengths and their proof | `skills` |
 | Questions and answers | `faq` |
+| The "Expectations?" prescription | `wants` |
 | Contact section, and how a WhatsApp message to you begins | `contact` |
-| "Ask Uzair" | `ask` |
+| Name and greeting of the chat | `ask` |
 | Résumé headline, summary and skills | `resume` |
 
 Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the résumé already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
@@ -77,8 +79,10 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `src/site.css`, `src/home.css`, `src/case.css` | Layout: shared parts, the home page, the job and tool pages |
 | `src/resume.css`, `src/print.css` | The résumé, and the site on paper |
 | `src/motion.css` | Everything that moves. It switches off for people who ask their device for less motion |
-| `src/main.js` | The phone menu, the bottom bar, the Ask Uzair panel and the highlights that follow you. The page works without it |
+| `src/main.js` | The phone menu, the bottom bar, the strengths keys and the highlights that follow you. The page works without it |
 | `src/guide.js`, `src/mascot.js`, `scripts/rig.mjs` | The living mascot: where he stands, how he moves, and his joints. He is your own drawing, bent and blinked in the browser |
+| `src/chat.js`, `scripts/knowledge.mjs` | The chat. It searches this site's own words in the browser and sends nothing anywhere. `knowledge.mjs` turns the words above into its notes, so it updates with them |
+| `public/img/turn-*.webp` | The 3D pieces: 24 pictures in a row, turned by scrolling |
 | `src/sound.js`, `public/sounds/` | Sounds. Off until the visitor switches them on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |
 | `scripts/build.mjs` | Builds the pages |

@@ -1,5 +1,6 @@
 // Builds the static site: content/site.json + src/ + public/  ->  dist/
 // node scripts/build.mjs        (no dependencies; Node 18+)
+import { knowledge } from "./knowledge.mjs";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -86,8 +87,8 @@ const sheet = (id, cls, body, key = id) => `
 </section>`;
 
 // ---------- the bars: top, phone menu, and the glass bar at the bottom
-const NAV = [["Work", "/#work"], ["Services", "/#services"], ["Experience", "/#experience"], ["Education", "/#education"], ["Contact", "/#contact"]];
-const MENU = [...NAV.slice(0, 3), ["More builds", "/#more"], NAV[3], ["Questions", "/#questions"], NAV[4], ["Résumé", "/resume"]];
+const NAV = [["Work", "/#work"], ["Services", "/#services"], ["Strengths", "/#skills"], ["Experience", "/#experience"], ["Education", "/#education"], ["Contact", "/#contact"]];
+const MENU = [...NAV.slice(0, 4), ["More builds", "/#more"], NAV[4], ["Questions", "/#questions"], NAV[5], ["Résumé", "/resume"]];
 const SOUND = `${I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/>')}`;
 const header = `
 <header class="top">
@@ -124,6 +125,7 @@ const hero = `
     </div>
     <div class="me">
       ${lit("day", `<picture><source media="(min-width: 43.75em)" srcset="/img/uzair-cut-960.webp" width="960" height="960">${img("uzair-cut-640", `Portrait of ${person.name}`, 'fetchpriority="high"')}</picture>`)}
+      <button class="glass hear" type="button" aria-pressed="false" data-sound>${SOUND}<span>Sound</span></button>
       <div class="slide glass">
         <p class="end"><b>${h(H.open)}</b> ${h(H.side)}${person.availableFrom ? ` Available from ${h(person.availableFrom)}.` : ""}</p>
         <ul role="list">${H.slide.map((x) => `<li>${mark(x, "-s").replace('loading="lazy" ', "")}<span><b>${h(x.name)}</b><span>${h(x.org)}</span></span></li>`).join("")}</ul>
@@ -158,15 +160,30 @@ const duo = (p) => `
   <div class="slab glass">${stage(p.stage).replace(/<(\/?)p/g, "<$1div")}<h3 id="${p.id}-h">${h(p.name)}</h3><p>${h(p.short)}</p><p class="limit">${h(p.limit)}</p><span class="go-on" id="${p.id}-go">Read the case study</span></div></a>
   ${link("Try the demo", p.url, "txt", ` of ${p.name}`)}
 </article>`;
-const work = sheet("work", "", `<div class="wrap"><h2 id="work-h">${h(C.work.heading)}</h2><div class="duo">${C.featured.map(duo).join("")}</div></div>`);
+const turn = (name, where) => `<i class="turn ${name} ${where}" aria-hidden="true"></i>`; // a 3D piece that turns as you scroll: 24 pictures in one row (public/img/turn-NAME.webp)
+const work = sheet("work", "", `<div class="wrap">${turn("tablet", "far")}<h2 id="work-h">${h(C.work.heading)}</h2><div class="duo">${C.featured.map(duo).join("")}</div></div>`);
 
 const S = C.services;
-const services = sheet("services", "tint", `<div class="wrap">
+const services = sheet("services", "tint", `<div class="wrap">${turn("capsule", "far")}
     <div class="intro wide"><h2 id="services-h">${h(S.heading)}</h2><p class="first">${h(S.short)}</p></div>
     <dl class="offer">${S.rows.map(([a, , c]) => `<div><dt>${h(a)}</dt><dd>${h(c)}</dd></div>`).join("")}</dl>
     <h3 class="sr">${h(S.processHeading)}</h3>${flow(S.process.map(([t]) => [t]), S.processHeading)}
     <div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a healthcare problem")}${link("Email me", "email", "btn", " about a healthcare problem")}</div>
   </div>`);
+
+// ---------- strengths: twelve keys. Each shows one line of proof. Without JavaScript the proof sits under every name
+const GLYPH = {
+  flag: '<path d="M6 21V4M6 4.5c4-2 7 2 12 0v8.5c-5 2-8-2-12 0"/>', plan: '<path d="M4 6h9M8 12h9M12 18h8"/><circle cx="16.5" cy="6" r="1.6"/><circle cx="4.6" cy="12" r="1.6"/><circle cx="8.6" cy="18" r="1.6"/>',
+  pulse: '<path d="M3 12.5h4l2.4-6.5 4.2 12 2.6-7.5 1.3 2H21"/>', shift: '<path d="M4 8.5h13M13.5 4.5l4 4-4 4M20 15.5H7M10.5 11.5l-4 4 4 4"/>',
+  merge: '<path d="M4 5c5 0 5 7 10 7h6M4 19c5 0 5-7 10-7M4 12h9M17 8.5l3.5 3.5-3.5 3.5"/>', rings: '<circle cx="12" cy="8.5" r="4.7"/><circle cx="8.3" cy="15" r="4.7"/><circle cx="15.7" cy="15" r="4.7"/>',
+  lens: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 12.5l2.2-2.6 1.9 1.5 2.2-3"/>', key: '<circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L20 20M16.5 16.5l2.3-2.3M14 14l1.8-1.8"/>',
+  spark: '<path d="M11 4c.8 4.6 2.4 6.2 7 7-4.600.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7zM18.5 3.5v4M16.5 5.5h4"/>', talk: '<path d="M4 5.5h12v8.5H9l-3.5 3v-3H4zM19 9.5h1.5V17H19v2.5L16 17h-4.5"/>',
+  link: '<path d="M9.5 14.5l5-5M11 6.5l1.7-1.7a4.3 4.3 0 0 1 6.1 6.1L17 12.7M13 17.5l-1.7 1.7a4.3 4.3 0 0 1-6.1-6.1L7 11.3"/>', scale: '<path d="M12 4v16M7.5 20h9M5 7.5l7-1.5 7 1.5M5 7.5L2.5 14h5zM19 7.5L16.5 14h5z"/>',
+};
+const K = C.skills;
+const skills = sheet("skills", "navy keys", `<div class="wrap"><div class="intro row"><h2 id="skills-h">${h(K.heading)}</h2><p class="press">${h(K.lede)}</p></div>
+    <div class="board"><ul class="pads" role="list" data-pads>${K.items.map((x) => `<li><button type="button" aria-pressed="false">${I(GLYPH[x.icon])}<b>${h(x.name.replace("Interd", "Inter\u00ADd"))}</b></button><div class="why"><p>${h(x.proof)}</p>${link(x.link[0], x.link[1], "go-on")}</div></li>`).join("")}</ul>
+    <div class="glass proof-card" data-proof hidden></div></div></div>`);
 
 // ---------- jobs: equal cards that stack as you read
 const E = C.experience;
@@ -190,15 +207,21 @@ const more = `
 const T = C.training;
 const when = (x) => [x.when, x.cgpa ? `CGPA ${x.cgpa}` : "", x.note].filter(Boolean);
 const paper = (x) => `<li>${mark(x)}<div><b>${h(x.name)}</b><span>${h(x.org)}, ${h(when(x)[0].replace(/^Graduated/, "graduated"))}</span>${when(x).slice(1).map((t) => `<span>${h(t)}</span>`).join("")}</div></li>`;
-const training = sheet("education", "tint", `<div class="wrap"><h2 id="education-h">${h(T.heading)}</h2></div>
+const training = sheet("education", "tint", `<div class="wrap">${turn("molecule", "far")}<h2 id="education-h">${h(T.heading)}</h2></div>
     <div class="belts">${T.tools.map(([k, v]) => `<dl><dt class="sr">${h(k)}</dt><dd>${v.split(", ").map((t) => `<span>${h(t)}</span>`).join('<span class="sr">, </span>')}</dd></dl>`).join("")}</div>
     <div class="wrap"><div class="papers">
       <div><h3>Education</h3><ul role="list">${T.degrees.map(paper).join("")}</ul></div>
       <div><h3>Certificates</h3><ul role="list">${T.certificates.map(paper).join("")}</ul></div>
     </div></div>`);
 
-const questions = sheet("questions", "", `<div class="wrap side"><h2 id="questions-h">${h(C.faq.heading)}</h2>
-    <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div>`);
+// the fun part: what he would like at work, written as a prescription
+const WANT = {
+  cup: '<path d="M4.5 9h12v6.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5zM16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.5M8 3c-1 1.3 1 2 0 3.3M12.5 3c-1 1.3 1 2 0 3.3"/>'.replace(/00(?=\D)/g, ""), laptop: '<rect x="5" y="5" width="14" height="10" rx="1.6"/><path d="M2.5 18.5h19"/>', phones: '<path d="M4.5 16v-3.5a7.5 7.5 0 0 1 15 0V16"/><rect x="3.5" y="14" width="4" height="6" rx="1.8"/><rect x="16.5" y="14" width="4" height="6" rx="1.8"/>'.replace("16.5", "16.5"),
+  spark: GLYPH.spark, free: '<path d="M12 12c-2.5-7-9-6.5-9-2.5 0 3 3.5 4.5 9 2.5zM12 12c2.5-7 9-6.5 9-2.5 0 3-3.5 4.5-9 2.5zM12 12c-3 5-1 7.5 0 8 1-.5 3-3 0-8z"/>'.replace(/(\.\d)00/g, "$1"),
+};
+const wants = `<div class="wants"><div class="rx-slip"><h3>${h(C.wants.heading)}</h3><p class="hand" aria-hidden="true">${h(C.wants.hand)}</p><ul role="list">${C.wants.items.map(([g, t], i) => `<li style="--i:${i}">${I(WANT[g])}<span>${h(t)}</span></li>`).join("")}</ul></div>${img("pose-laptop", "")}</div>`;
+const questions = sheet("questions", "", `<div class="wrap side"><div><h2 id="questions-h">${h(C.faq.heading)}</h2>${turn("capsule", "under")}</div>
+    <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div><div class="wrap">${wants}</div>`);
 
 const W = C.contact;
 const contact = `
@@ -248,16 +271,14 @@ ${c.numbers || c.builds ? `<section class="sheet" aria-labelledby="out-h"><div c
 };
 
 // Ask Uzair: opens from the top bar or from the mascot. Every answer is text that is already on the site.
-const answers = C.ask.items.map((x) => ({ q: smart(fill(x.q)), a: smart(fill(x.faq === undefined ? x.a : C.faq.items[x.faq][1])), pose: x.pose, links: (x.links || []).filter(([, u]) => u !== PDF || HAS_PDF).map(([t, u]) => [t, href(u)]) }));
-for (const x of answers) webp(`ask-${x.pose}`);   // fails the build if a pose is missing
 const ask = `
 <dialog class="ask" id="ask" aria-labelledby="ask-h">
-  <div class="ask-bar"><h2 id="ask-h">${h(C.ask.button)}</h2><button type="button" class="x" data-close>Close</button></div>
-  <div class="ask-now">${img("ask-wave", "", 'loading="lazy" data-pose')}<div class="bubble" aria-live="polite" data-bubble><p>${h(C.ask.greeting)}</p></div></div>
-  <ul class="ask-list" role="list">${answers.map((x, i) => `<li><button type="button" data-q="${i}">${esc(x.q)}</button></li>`).join("")}</ul>
-  <p class="ask-links">${link("WhatsApp", "whatsapp")}${link("Email", "email")}${link("LinkedIn", person.links[0].url)}</p>
-</dialog>
-<script type="application/json" id="ask-data">${JSON.stringify(answers).replace(/</g, "\\u003c")}</script>`;
+  <header class="ask-bar"><button type="button" class="x" data-close aria-label="Close the chat">${I('<path d="M15 5l-7 7 7 7"/>')}</button><div class="who">${img("ask-head", "", "")}<h2 id="ask-h">${h(C.ask.name)}</h2><p>${h(C.ask.about)}</p></div></header>
+  <div class="log" data-log tabindex="0" role="region" aria-label="Messages"><p class="msg them">${h(C.ask.greeting)}</p></div>
+  <p class="sr" role="status" data-said></p>
+  <div class="ask-foot"><ul class="chips" role="list" aria-label="Questions you can ask" data-chips></ul>
+  <form data-form><label class="sr" for="ask-in">Your question</label><input id="ask-in" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about my work"><button type="submit" aria-label="Send">${I('<path d="M12 19V5.5M6 11l6-6 6 6"/>')}</button></form></div>
+</dialog>`;
 
 // ---------- structured data for search engines
 const thing = (type, name) => ({ "@type": type, name });
@@ -325,7 +346,7 @@ ${header}
 </html>
 `;
 const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
-const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + experience + more + training + questions + contact });
+const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + skills + experience + more + training + questions + contact });
 const cases = ORDER.map((slug) => { const c = casePage(slug); return [slug, page({ path: `/work/${slug}`, title: c.title, description: c.description, type: "article", styles: ["home.css", "case.css"], main: c.html,
   more: ldTag({ "@context": "https://schema.org", "@type": "CreativeWork", name: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } }) })]; });
 
@@ -366,9 +387,10 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "resume"), { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 const write = (name, text) => writeFileSync(join(OUT, name), text);
-for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js"]) write(f, read("src", f));
+for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js"]) write(f, read("src", f));
 const POSES = [...new Set(Object.values(G).map(([p]) => p))];
 write("rig.json", JSON.stringify(Object.fromEntries(POSES.map((p) => [p, toRig(p)]))));
+write("chat.json", JSON.stringify(knowledge(C, CASES, { plain, smart, href, count: { Builds: fill("{Builds}"), health: COUNT.health } })));
 write("guide.json", JSON.stringify(G));
 write("index.html", home);
 mkdirSync(join(OUT, "work"), { recursive: true });

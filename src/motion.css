@@ -42,7 +42,12 @@
   .ask[open], .ask[open]::backdrop { opacity: 1; transition-duration: var(--slow); transition-timing-function: var(--ease); }
   .ask[open] { translate: 0; scale: 1; }
   @starting-style { .ask[open], .ask[open]::backdrop { opacity: 0; } .ask[open] { translate: 0 28px; scale: .97; } }
-  .bubble > * { animation: say var(--mid) var(--ease); }
+  .msg { animation: bub .42s var(--spring); transform-origin: 0 100%; } .me-says { transform-origin: 100% 100%; }
+  @keyframes bub { from { opacity: 0; scale: .7; translate: 0 10px; } }
+  .dots i { animation: dot 1.1s infinite ease-in-out; } .dots i:nth-child(2) { animation-delay: .16s; } .dots i:nth-child(3) { animation-delay: .32s; }
+  @keyframes dot { 0%, 60%, 100% { translate: 0 0; opacity: .5; } 30% { translate: 0 -5px; opacity: 1; } }
+  .chips li { animation: say var(--mid) var(--ease); }
+  .pads button { transition: translate .16s var(--ease), box-shadow .16s, background-color var(--fast); } .pads button:active { translate: 0 5px; transition-duration: .05s; } .proof-card > * { animation: say var(--mid) var(--ease); }
   @keyframes say { from { opacity: 0; translate: 0 6px; } }
 
   /* ---- drawings that play once when they come into view. main.js sets .wait only while they are still below the screen */
@@ -98,6 +103,21 @@
 
     .flow li:not(:last-child)::after { animation: fill-down linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; } /* one reading line at 60% of the screen, so the steps fill one after another */
     @keyframes fill-down { from { scale: 1 0; } }
+    /* ---- the 3D pieces turn as you go down and turn back as you go up */
+    .turn { animation: spin steps(24, jump-none) both, drift linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes spin { from { background-position-x: 0; } to { background-position-x: 100%; } }
+    @keyframes drift { from { translate: 0 46px; } to { translate: 0 -46px; } }
+
+    /* ---- the two tools tip up towards you, and lean away again behind you */
+    .duo > * { animation: tip linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
+    @keyframes tip { from { transform: perspective(1100px) rotateX(16deg) scale(.9); } }
+    .pads li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 190%; } .pads li:nth-child(even) { --from: 26px; }
+    @keyframes rise { from { translate: 0 calc(34px + var(--from, 0px)); } }
+    .offer > div:nth-child(odd) { --x: -26px; } .offer > div, .faq details { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 170%; } .faq details:nth-child(even) { --x: -26px; }
+    @keyframes slide { from { translate: var(--x, 26px) 0; } }
+    .rx-slip { animation: hang linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; transform-origin: 50% 0; } @keyframes hang { from { rotate: 5deg; translate: 0 40px; } }
+    .halves > .glass { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+
     .tray li { animation: push linear both; animation-timeline: view(); animation-range: entry 0% entry 120%; }
     @keyframes push { from { translate: 0 calc(30px + var(--i, 0) * 16px); rotate: 1.2deg; } }
 
@@ -110,13 +130,28 @@
       .stack .whole { height: min(27rem, calc(100svh - 14rem)); } .stack .set { min-height: 0; }
     }
 
+    @media (max-width: 43.74em) and (min-height: 36em) {
+      .stack li { position: sticky; top: calc(4.6rem + var(--i) * 9px); view-timeline: --job; }
+      .stack .whole { grid-template-rows: auto minmax(0, 1fr); height: min(28rem, calc(100svh - 11.5rem)); transform-origin: 50% 0; animation: tuck linear both; animation-timeline: --job; animation-range: exit-crossing -14% exit-crossing 90%; }
+      @keyframes tuck { to { scale: calc(.92 + var(--i) * .012); } }
+      .stack li:last-child .whole { animation: none; } .stack .set { aspect-ratio: auto; min-height: 0; }
+    }
+
     /* ---- the strip of builds: scroll down, it moves across */
-    @media (min-width: 56.25em) and (min-height: 40em) {
-      .sheet.run { --pinned: 1; height: calc(100vh + var(--n) * 24vh); padding-block: 0 !important; view-timeline: --run, --sheet; view-timeline-inset: 0px; }
+    @media (max-width: 56.24em) and (min-height: 36em) { .sheet.run { --step: 38vh; } .run .builds li { width: min(76vw, 21.5rem) !important; } }
+    @media (min-height: 36em) {
+      .sheet.run { --pinned: 1; height: calc(100vh + var(--n) * var(--step, 24vh)); padding-block: 0 !important; view-timeline: --run, --sheet; view-timeline-inset: 0px; }
       .sheet.run > .inner { height: 100%; animation: none; } .run .hold { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; padding: 5rem 0 var(--low, 9rem); }
       .run .track { overflow: clip; overflow-clip-margin: 20px; } .run .builds { animation: across linear both; animation-timeline: --run; animation-range: contain 4% contain 96%; }
       @keyframes across { to { translate: calc(100vw - var(--gutter, 0px) - 100%); } }
       .run .builds li { width: clamp(21.5rem, 31vw, 29rem); }
+    }
+    /* short phones: the strip is lower, so the key to the three stages still fits */
+    @media (max-width: 43.74em) and (min-height: 36em) and (max-height: 48em) {
+      .run .hold { align-content: start; padding: 5.2rem 0 1rem; } .run .track { margin-top: var(--s3); } .run .builds li { width: min(62vw, 15.5rem) !important; }
+      .run .legend { gap: 2px; margin-top: var(--s3); line-height: 1.25; } .run .builds p { line-height: 1.3; }
+    }
+    @media (min-height: 36em) {
       .dose i { animation: dose linear both; animation-timeline: --run; animation-range: contain 4% contain 96%; } @keyframes dose { to { scale: 1 1; } }
     }
 

@@ -488,6 +488,10 @@
       [
         "Can I see the code?",
         "Some of it is public on my GitHub, including Nigahban. Ask me about any build and I will show you how it was made."
+      ],
+      [
+        "Any expectations from us?",
+        "Five. A latte with sugar and cream, a laptop, headphones, Claude (paid, obviously) and freedom of choice."
       ]
     ]
   },
@@ -506,90 +510,9 @@
   },
   "ask": {
     "button": "Ask Uzair",
-    "greeting": "Assalam o Alaikum! Pick a question, or reach me directly below.",
-    "items": [
-      {
-        "q": "Can I see your résumé?",
-        "a": "Yes. Read it on this site or download the PDF. Both match this page.",
-        "pose": "present",
-        "links": [
-          [
-            "Read the résumé",
-            "/resume"
-          ],
-          [
-            "Download PDF",
-            "/uzair-ahmad-resume.pdf"
-          ]
-        ]
-      },
-      {
-        "q": "What roles are you open to?",
-        "faq": 0,
-        "pose": "thumbs-up"
-      },
-      {
-        "q": "Which build should I look at first?",
-        "a": "Nigahban for health software. If you are hiring for a brand role, start with my PharmEvo internship.",
-        "pose": "tablet",
-        "links": [
-          [
-            "See Nigahban",
-            "/work/nigahban"
-          ],
-          [
-            "See the internship",
-            "/work/pharmevo-cardio"
-          ]
-        ]
-      },
-      {
-        "q": "Are you a registered pharmacist?",
-        "faq": 1,
-        "pose": "present"
-      },
-      {
-        "q": "Do the healthcare tools use real patient data?",
-        "faq": 2,
-        "pose": "idea"
-      },
-      {
-        "q": "What did AI do, and what did you do?",
-        "faq": 3,
-        "pose": "tablet"
-      },
-      {
-        "q": "Do you work remotely?",
-        "faq": 4,
-        "pose": "thumbs-up"
-      },
-      {
-        "q": "Can I see the code?",
-        "faq": 5,
-        "pose": "tablet",
-        "links": [
-          [
-            "GitHub",
-            "https://github.com/ua6546830-ai"
-          ]
-        ]
-      },
-      {
-        "q": "What's the fastest way to reach you?",
-        "a": "WhatsApp is fastest. Email works for anything with attachments.",
-        "pose": "wave",
-        "links": [
-          [
-            "WhatsApp",
-            "whatsapp"
-          ],
-          [
-            "Email",
-            "email"
-          ]
-        ]
-      }
-    ]
+    "name": "Uzair's guide",
+    "about": "Automatic answers from this site",
+    "greeting": "Assalam o Alaikum! Ask me about Uzair's work. I answer from what's on this site."
   },
   "resume": {
     "headline": "Pharm.D graduate for pharma brand management, healthcare marketing and digital-health product",
@@ -613,8 +536,8 @@
         "Medicine order checks (emergency, cancer), patient counselling, medical writing, GMP, quality control, UV and mass spectrometry, HPLC"
       ],
       [
-        "Leadership",
-        "Team leadership, event direction, project management (Google certificate)"
+        "Leadership and working style",
+        "Team leadership, project management (Google certificate), event direction, partnerships, problem solving, analytical thinking, evidence synthesis, adaptability"
       ]
     ]
   },
@@ -671,6 +594,150 @@
     "contact": [
       "wave",
       "Your turn. Say salam!"
+    ],
+    "skills": [
+      "celebrate",
+      "Press one. They play notes, too."
+    ]
+  },
+  "skills": {
+    "heading": "Twelve strengths, each with proof",
+    "lede": "Press one.",
+    "items": [
+      {
+        "icon": "flag",
+        "name": "Leadership",
+        "proof": "Restarted an inactive society. Led its cabinet, three committees and 60+ volunteers for two years.",
+        "link": [
+          "See the story",
+          "/work/fuuast-pharmacy-society"
+        ]
+      },
+      {
+        "icon": "plan",
+        "name": "Project management",
+        "proof": "Ran a free skills programme for 127+ students. Google Project Management certificate.",
+        "link": [
+          "See the story",
+          "/work/fuuast-pharmacy-society"
+        ]
+      },
+      {
+        "icon": "pulse",
+        "name": "High-stakes work",
+        "proof": "Verified emergency and cancer medicine orders in hospital.",
+        "link": [
+          "See the story",
+          "/work/hospital-pharmacy"
+        ]
+      },
+      {
+        "icon": "shift",
+        "name": "Adaptability",
+        "proof": "Two hospitals, a drug testing lab, a pharma company, a student society and a rental brand.",
+        "link": [
+          "See all five jobs",
+          "/#experience"
+        ]
+      },
+      {
+        "icon": "merge",
+        "name": "Synthesis",
+        "proof": "Turned lipid guidelines and heart trials into material doctors and field teams can use.",
+        "link": [
+          "See the story",
+          "/work/pharmevo-cardio"
+        ]
+      },
+      {
+        "icon": "rings",
+        "name": "Interdisciplinary",
+        "proof": "A Pharm.D, a brand management diploma and {builds} builds.",
+        "link": [
+          "See the training",
+          "/#education"
+        ]
+      },
+      {
+        "icon": "lens",
+        "name": "Analytical thinking",
+        "proof": "Studied market share and brand trends using IQVIA, and ran drug quality tests.",
+        "link": [
+          "See the story",
+          "/work/drug-testing-lab"
+        ]
+      },
+      {
+        "icon": "key",
+        "name": "Problem solving",
+        "proof": "I choose the problem, set the rules and check the results. {builds} builds so far.",
+        "link": [
+          "See the builds",
+          "/#more"
+        ]
+      },
+      {
+        "icon": "spark",
+        "name": "AI fluency",
+        "proof": "Builds with Claude, Gemini and Cursor. {health} of my {builds} builds are for health.",
+        "link": [
+          "See Nigahban",
+          "/work/nigahban"
+        ]
+      },
+      {
+        "icon": "talk",
+        "name": "Communication",
+        "proof": "Counselled patients, and moderated a cardiology exam review session.",
+        "link": [
+          "See the story",
+          "/work/pharmevo-cardio"
+        ]
+      },
+      {
+        "icon": "link",
+        "name": "Partnerships",
+        "proof": "Worked with the Pakistan Pharmacists Association (Sindh), Getz Pharma and Indus Hospital Blood Centre.",
+        "link": [
+          "See the story",
+          "/work/fuuast-pharmacy-society"
+        ]
+      },
+      {
+        "icon": "scale",
+        "name": "Honest judgement",
+        "proof": "I publish what my tools miss. In its test, Nigahban missed about 24 of every 100 eyes that need a specialist.",
+        "link": [
+          "See the test",
+          "/work/nigahban"
+        ]
+      }
+    ]
+  },
+  "wants": {
+    "heading": "Expectations?",
+    "hand": "Rx, for a happy Uzair",
+    "items": [
+      [
+        "cup",
+        "Latte, sugar and cream"
+      ],
+      [
+        "laptop",
+        "Laptop"
+      ],
+      [
+        "phones",
+        "Headphones"
+      ],
+      [
+        "spark",
+        "Claude, paid, obviously"
+      ],
+      [
+        "free",
+        "Freedom of choice"
+      ]
     ]
   }
 }

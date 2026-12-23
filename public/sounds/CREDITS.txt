@@ -1,8 +1,12 @@
-Every sound here is a recording released under CC0 (public domain). Shortened and levelled for this site.
+Every sound here is released under CC0 (public domain). Shortened and levelled for this site.
+down.wav   Plop, by Breviceps (Freesound 447910)
+up.wav     Glass, by Kenney (kenney.nl)
+chime.wav  Triangle, by cabled_mess (Freesound 349504)
+key.wav    One key from Keyboard typing, by Breviceps (Freesound 447909)
+send.wav   Quick woosh, by florianreichelt (Freesound 683101)
 tap.wav    Mouse Click 1, by Mediasaur
-pop.wav    Plop, by Breviceps
+pop.wav    Plop, by Breviceps (Freesound 447910)
 swish.wav  Broomstick whoosh, by Sadiquecat
-glass.wav  Ceramic clack, by SamsterBirdies
 bell.wav   Bell, by LegitCheese
 open.wav   Pop in, by Sadiquecat
 tick.wav   Soft UI click, by Jummit

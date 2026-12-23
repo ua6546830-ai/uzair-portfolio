@@ -1,6 +1,6 @@
 // The page works without this file. It adds the Ask Uzair panel, the Copy button and the bottom bar, closes the phone menu for you,
 // moves the highlights that follow you, and then loads the light (light.js) and the living mascot (guide.js) when everything else is done.
-import { play, sound } from "./sound.js";
+import { play, scrolled, arrive, sound } from "./sound.js";
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -34,7 +34,7 @@ const spy = new IntersectionObserver((entries) => {
     const now = target.id && $(`a[href="/#${target.id}"]`, links);
     for (const a of $$("a", links)) if (a === now) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     if (now) place(here, now.offsetLeft, now.offsetWidth, "--w"); else here.classList.remove("on");
-    if (document.body.dataset.at !== undefined) play("sheet");
+    if (document.body.dataset.at !== undefined) { play("sheet"); arrive(sheets.indexOf(target), !target.dataset.seen); } target.dataset.seen = 1;
     document.body.dataset.at = target.id;
     dispatchEvent(new CustomEvent("sheet", { detail: target }));
   }
@@ -49,7 +49,7 @@ $$(".sheet.navy").forEach((s) => nights.observe(s));
 let last = scrollY, turn = scrollY;
 const end = $(".sheet.last");
 const dockNow = () => {
-  const y = scrollY, up = y < last;
+  const y = scrollY, up = y < last; scrolled(y, y - last);
   if ((y > last) !== (last > turn)) turn = last;
   if (y < innerHeight * .6 || end.getBoundingClientRect().top < innerHeight * .8) dock.classList.remove("up");
   else if (up && turn - y > 12) dock.classList.add("up");
@@ -75,10 +75,10 @@ if (mouse && !calm) {
 }
 
 // ---------- sound: off until you switch it on, and remembered
-const speaker = $("[data-sound]");
-const show = () => speaker.setAttribute("aria-pressed", sound.on);
+const speakers = $$("[data-sound]");
+const show = () => speakers.forEach((b) => b.setAttribute("aria-pressed", sound.on));
 show();
-speaker.addEventListener("click", async () => { await sound.set(!sound.on); show(); if (sound.on) play("bell"); });
+for (const b of speakers) b.addEventListener("click", async () => { await sound.set(!sound.on); show(); if (sound.on) [0, 2, 4].forEach((n, i) => play("bell", { note: n - 3, later: i * .1, gain: .8 })); });
 document.addEventListener("pointerdown", (e) => { if (e.target.closest("a, button, summary") && !e.target.closest("[data-sound]")) play("tap"); }, { passive: true });
 
 // ---------- cards: the picture you press travels to the top of its page. And the page is fetched as soon as you point at it
@@ -142,26 +142,29 @@ if (navigator.clipboard && $("[data-mail]")) {
   });
 }
 
-// ---------- Ask Uzair: a native <dialog>, so focus, Escape and screen readers are handled by the browser
-const ask = $("#ask"), bubble = $("[data-bubble]", ask), pose = $("[data-pose]", ask);
-const answers = JSON.parse($("#ask-data").textContent);
-document.addEventListener("click", (e) => { if (e.target.closest("[data-ask]") && !ask.open) { shut(); ask.showModal(); play("open"); } });
-ask.addEventListener("click", (e) => {
-  if (e.target === ask && !inside(e) || e.target.closest("[data-close]")) return ask.close();
-  if (e.target.closest("a[href^='/'], a[href^='#']")) return ask.close();
-  const button = e.target.closest("[data-q]");
-  if (!button) return;
-  const { q, a, links: more, pose: p } = answers[button.dataset.q];
-  const row = make("p"), title = make("p");
-  title.append(make("b", { textContent: q }));
-  for (const [text, href] of more) row.append(make("a", { textContent: text, href, ...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : href.endsWith(".pdf") ? { download: "" } : {}) }));
-  play("pop");
-  bubble.replaceChildren(title, make("p", { textContent: a }), ...(more.length ? [row] : []));
-  for (const b of $$("[data-q]", ask)) b.setAttribute("aria-pressed", b === button);
-  const next = make("img", { src: `/img/ask-${p}.webp` });
-  next.decode().then(() => { pose.src = next.src; pose.width = next.width; pose.height = next.height; }).catch(() => {});
-  ask.scrollTop = 0;
-});
+// ---------- the 3D pieces: their pictures are fetched when you are about a screen away
+const soon = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { soon.unobserve(e.target); e.target.classList.add("near"); } }, { rootMargin: "100% 0px" });
+$$(".turn").forEach((t) => soon.observe(t));
+
+// ---------- strengths: each key plays its note and shows its proof
+const pads = $("[data-pads]"), proof = $("[data-proof]");
+if (pads) {
+  const keys = $$("button", pads);
+  const press = (b) => { for (const k of keys) k.setAttribute("aria-pressed", k === b); const why = b.nextElementSibling.cloneNode(true), title = make("h3", { textContent: $("b", b).textContent.replace("\u00AD", "") }); proof.replaceChildren($("svg", b).cloneNode(true), title, ...why.childNodes); };
+  proof.hidden = false; press(keys[0]); proof.setAttribute("role", "status");
+  pads.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const i = keys.indexOf(b); play("up", { note: i - 4, gain: 1.6 }); play("chime", { note: i - 4, gain: .7 }); press(b); });
+}
+
+// ---------- the chat: a native <dialog>, so focus, Escape and screen readers are handled by the browser. chat.js is fetched when it is first opened
+const ask = $("#ask");
+let chat;
+const chatReady = () => (chat ||= import("./chat.js").catch(() => {
+  chat = null;
+  $("[data-log]", ask).append(make("p", { className: "msg them", textContent: "I couldn't load my notes. Please check your connection, or message Uzair on WhatsApp from the Contact section." }));
+}));
+document.addEventListener("pointerover", (e) => { if (e.target.closest?.("[data-ask]")) chatReady(); }, { passive: true });
+document.addEventListener("click", (e) => { if (e.target.closest("[data-ask]") && !ask.open) { shut(); ask.showModal(); play("open"); chatReady(); } });
+ask.addEventListener("click", (e) => { if (e.target === ask && !inside(e) || e.target.closest("[data-close]") || e.target.closest("a[href^='/'], a[href^='#']")) ask.close(); });
 // a press on the dimmed page counts as a press on the dialog itself, so check where it landed
 function inside({ clientX: x, clientY: y }) {
   const { left, right, top, bottom } = ask.getBoundingClientRect();
