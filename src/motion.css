@@ -19,14 +19,18 @@
   .name, .links a, .ask-open, .menu summary { transition: color var(--mid), background-color var(--fast), scale var(--mid) var(--spring); }
   .here { transition: opacity var(--mid); }
   .here.on { transition: translate var(--slow) var(--spring), width var(--slow) var(--spring), opacity var(--mid); }
-  .glow { transition: opacity var(--mid); }
-  .glow.on { transition: translate var(--mid) var(--ease), height var(--mid) var(--ease), opacity var(--fast); }
-  .pic { transition: translate var(--slow) var(--ease), box-shadow var(--slow) var(--ease); }
-  .pic img { transition: scale .9s var(--ease); }
-  @media (hover: hover) and (min-width: 43.75em) {
-    .builds li:has(a):hover .pic { translate: 0 -4px; box-shadow: 0 0 0 1px var(--line), 0 28px 40px -26px rgba(16, 27, 59, .65); }
-    .builds li:has(a):hover .pic img { scale: 1.035; }
+  .set, .pic { transition: scale var(--slow) var(--ease); }
+  .pic img, .set > .slide, .poster, .screens span, .slab { transition: scale .9s var(--ease), translate .7s var(--ease), rotate .7s var(--ease); }
+  @media (hover: hover) {
+    .whole:hover .pic img { scale: 1.04; } .whole:hover .slide { translate: 0 -2.5%; rotate: -1deg; } .whole:hover .poster { rotate: -1deg; }
+    .whole:hover .screens span:first-child { translate: 0 -4%; } .whole:hover .screens span:last-child { translate: 0 4%; } .whole:hover .slab { translate: 0 -4px; }
   }
+  .whole:active :is(.set, .pic) { scale: .985; transition-duration: .1s; }
+
+  /* ---- the bars */
+  .dock { transition: translate var(--slow) var(--spring), visibility 0s; } .dock:not(.up) { transition: translate var(--mid) ease-in, visibility 0s var(--mid); }
+  .dock :is(a, button), .tip { transition: background-color var(--fast), color var(--fast), opacity var(--fast), translate var(--fast) var(--ease); }
+  .say-so { animation: say var(--slow) var(--ease); }
 
   /* ---- opening and closing */
   .menu[open] nav { transform-origin: 90% 0; animation: drop var(--mid) var(--ease); }
@@ -55,42 +59,82 @@
 
   /* ---- things you move yourself by scrolling. Browsers without this show the finished state */
   @supports (animation-timeline: view()) {
+    .read { animation: read linear both; animation-timeline: scroll(root); }
+    @keyframes read { from { scale: 0 1; } to { scale: 1 1; } }
+
+    /* ---- sheets. The one you leave sinks back and dims while the next slides over it; scroll up and it comes forward again */
+    .sheet:not(.last) { view-timeline: --sheet; view-timeline-inset: 0px; } /* the default inset is the page's scroll padding, which would shift every scene */
+    .sheet:not(.last) > .inner { animation: sink linear both; animation-timeline: --sheet; animation-range: exit; transform-origin: 50% 100%; }
+    @keyframes sink { to { translate: 0 var(--lag, 0px); scale: .95; } }
+    .sheet:not(.last)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--navy); opacity: 0; pointer-events: none; animation: dim linear both; animation-timeline: --sheet; animation-range: exit; }
+    @keyframes dim { 15% { opacity: 0; } to { opacity: .5; } }
+    .sheet:not(.first-sheet) > .inner { will-change: auto; }
+    
+    /* headings rise with the sheet that carries them */
+    .sheet:not(.first-sheet, .rx, .run) h2 { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 160%; }
+    @keyframes lift { from { translate: 0 1.1em; } }
+
     .hero { view-timeline: --hero; }
-    .view { view-timeline: --scene; }
+    .set { view-timeline: --set; }
     .flow { view-timeline: --flow; }
-    .jobs { view-timeline: --jobs; view-timeline-inset: 60% 39.9%; }
 
-    .across, .down { animation: wipe-down linear both; animation-timeline: --scene; animation-range: entry 45% cover 62%; }
-    @keyframes wipe-down { from { clip-path: inset(0 -20px 100%); } to { clip-path: inset(0 -20px 0); } }
-    .tray li { animation: push linear both; animation-timeline: view(); animation-range: entry 0% entry 130%; }
-    @keyframes push { from { translate: var(--from, 18px) 0; } }
-    .tray li:nth-child(even) { --from: -14px; }
+    /* ---- the clear cross. The scene holds still while the glass crosses it */
+    @media (min-height: 30em) {
+      .sheet.rx { height: 210vh; padding-block: 0 !important; view-timeline: --rx, --sheet; view-timeline-inset: 0px; }
+      .sheet.rx > .inner { height: 100%; animation: none; } .rx .hold { position: sticky; top: 0; display: grid; align-content: center; min-height: 100vh; min-height: 100svh; padding: 5rem 0 var(--low, 8.5rem); }
+      .slip { animation: cross linear both; animation-timeline: --rx; animation-range: contain 0% contain 92%; }
+      @keyframes cross { 0% { --cx: -24; } 22%, 40% { --cx: 26; } 72%, 100% { --cx: 74; } }
+    }
+    @media (min-height: 30em) and (max-width: 43.74em) { .sheet.rx { height: 190vh; } .slip { animation-name: cross-down; } @keyframes cross-down { 0% { --cx: -44; --cy: 26; } 22%, 40% { --cx: 50; --cy: 26; } 72%, 100% { --cx: 50; --cy: 73; } } }
 
-    .lens { animation: scan linear both; animation-timeline: --scene; animation-range: cover 12% cover 46%; }
-    .lens svg { animation: scan-inside linear both; animation-timeline: --scene; animation-range: cover 12% cover 46%; }
+    /* ---- pictures in the cards */
+    .lens { animation: scan linear both; animation-timeline: --set; animation-range: cover 12% cover 50%; }
+    .lens svg { animation: scan-inside linear both; animation-timeline: --set; animation-range: cover 12% cover 50%; }
     @keyframes scan { 0% { translate: 166.2% 98.5%; } 12.5% { translate: 145.4% 125.1%; } 25% { translate: 123% 140.4%; } 37.5% { translate: 101.4% 145.4%; } 50% { translate: 82.5% 141.1%; } 62.5% { translate: 68.7% 128.6%; } 75% { translate: 62.2% 108.7%; } 87.5% { translate: 65% 82.6%; } 100% { translate: 79.4% 51.2%; } }
     @keyframes scan-inside { 0% { translate: -65.4% -42.4%; } 12.5% { translate: -58.33% -51.44%; } 25% { translate: -50.74% -56.64%; } 37.5% { translate: -43.37% -58.34%; } 50% { translate: -36.97% -56.89%; } 62.5% { translate: -32.27% -52.62%; } 75% { translate: -30.04% -45.88%; } 87.5% { translate: -31% -36.99%; } 100% { translate: -35.9% -26.3%; } }
-    .dish { transform-origin: 50% 50%; animation: turn linear both; animation-timeline: --scene; animation-range: cover; }
+    .dish { transform-origin: 50% 50%; animation: turn linear both; animation-timeline: --set; animation-range: cover; }
     @keyframes turn { from { rotate: -16deg; } to { rotate: 12deg; } }
+    .art svg :is(.c, .t), .set > .slide svg .c { stroke-dasharray: none; }
 
     .flow li:not(:last-child)::after { animation: fill-down linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; } /* one reading line at 60% of the screen, so the steps fill one after another */
     @keyframes fill-down { from { scale: 1 0; } }
-    .jobs::after { animation: fill-down linear both; animation-timeline: --jobs; animation-range: cover; }
+    .tray li { animation: push linear both; animation-timeline: view(); animation-range: entry 0% entry 120%; }
+    @keyframes push { from { translate: 0 calc(30px + var(--i, 0) * 16px); rotate: 1.2deg; } }
 
+    /* ---- jobs stack: each card stops under the top bar and the next slides over it */
+    @media (min-width: 43.75em) and (min-height: 40em) {
+      .stack li { position: sticky; top: calc(5.75rem + var(--i) * 14px); view-timeline: --job; }
+      .stack .whole { transform-origin: 50% 0; animation: tuck linear both; animation-timeline: --job; animation-range: exit-crossing -10% exit-crossing 90%; }
+      @keyframes tuck { to { scale: calc(.92 + var(--i) * .012); } }
+      .stack li:last-child .whole { animation: none; }
+      .stack .whole { height: min(27rem, calc(100svh - 14rem)); } .stack .set { min-height: 0; }
+    }
+
+    /* ---- the strip of builds: scroll down, it moves across */
+    @media (min-width: 56.25em) and (min-height: 40em) {
+      .sheet.run { --pinned: 1; height: calc(100vh + var(--n) * 24vh); padding-block: 0 !important; view-timeline: --run, --sheet; view-timeline-inset: 0px; }
+      .sheet.run > .inner { height: 100%; animation: none; } .run .hold { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; padding: 5rem 0 var(--low, 9rem); }
+      .run .track { overflow: clip; overflow-clip-margin: 20px; } .run .builds { animation: across linear both; animation-timeline: --run; animation-range: contain 4% contain 96%; }
+      @keyframes across { to { translate: calc(100vw - var(--gutter, 0px) - 100%); } }
+      .run .builds li { width: clamp(21.5rem, 31vw, 29rem); }
+      .dose i { animation: dose linear both; animation-timeline: --run; animation-range: contain 4% contain 96%; } @keyframes dose { to { scale: 1 1; } }
+    }
+
+    /* ---- tools drift past each other */
     @media (min-width: 43.75em) {
-      .across { animation-name: wipe-across; }
-      @keyframes wipe-across { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0); } }
-      .tray li { animation-name: rise; animation-timeline: --scene; animation-range: entry calc(var(--i) * 9%) cover calc(38% + var(--i) * 4%); }
-      @keyframes rise { from { translate: 0 calc(48px + var(--i) * 30px); } }
-      .nigahban .screens picture { animation: drift linear both; animation-timeline: --scene; animation-range: cover; --by: 34px; }
-      .nigahban .screens picture:last-child { --by: 84px; }
-      @keyframes drift { from { translate: 0 var(--by); } to { translate: 0 calc(-1 * var(--by)); } }
+      .belts { overflow: clip; padding-inline: 0; } .belts dl { width: max-content; margin-inline: auto; animation: belt linear both; animation-timeline: view(); animation-range: cover; --by: 13vw; }
+      .belts dl:nth-child(even) { --by: -13vw; } .belts dd { flex-wrap: nowrap; }
+      @keyframes belt { from { translate: var(--by) 0; } to { translate: calc(-1 * var(--by)) 0; } }
     }
     @media (min-width: 56.25em) {
-      .me picture { animation: sink linear both; animation-timeline: --hero; animation-range: exit; }
-      @keyframes sink { to { translate: -50% 56px; } }
+      .me picture { animation: down linear both; animation-timeline: --hero; animation-range: exit; }
+      @keyframes down { to { translate: -50% 56px; } }
       .flow li:not(:last-child)::after { animation-name: fill-across; animation-timeline: --flow; animation-range: cover calc(16% + var(--i) * 8%) cover calc(24% + var(--i) * 8%); }
       @keyframes fill-across { from { scale: 0 1; } }
     }
   }
+  /* ---- between pages: the picture you pressed travels to its new place */
+  .open-pic .set { view-transition-name: shot; }
+  ::view-transition-group(shot) { animation-duration: .55s; animation-timing-function: var(--ease); }
+  ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
 }

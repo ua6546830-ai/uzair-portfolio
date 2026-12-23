@@ -13,13 +13,14 @@ build();
 let t;
 for (const d of ["content", "src", "public"]) watch(join(ROOT, d), { recursive: true }, () => { clearTimeout(t); t = setTimeout(build, 120); });
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".wav": "audio/wav", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json" };
 const port = Number(process.env.PORT) || 4173;
 createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (p.endsWith("/")) p += "index.html";
   let file = join(DIST, p);
   if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
+  if (!extname(file)) try { await stat(`${file}.html`); file += ".html"; } catch {}
   try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(await readFile(file)); }
   catch { res.writeHead(404, { "content-type": TYPES[".html"] }).end(await readFile(join(DIST, "404.html"))); }
 }).listen(port, () => console.log(`preview: http://localhost:${port}`));

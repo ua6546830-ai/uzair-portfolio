@@ -5,7 +5,7 @@
     "description": "Pharm.D graduate and IBA-trained marketer in Karachi. Plans pharma brands and builds AI-backed healthcare tools. Open to full-time and freelance work.",
     "lang": "en-GB",
     "themeColor": "#EFE9DD",
-    "updated": "2026-12-22"
+    "updated": "2026-12-23"
   },
   "person": {
     "name": "Uzair Ahmad",
@@ -57,7 +57,8 @@
         "name": "Cybersecurity",
         "org": "NED, in progress"
       }
-    ]
+    ],
+    "short": "I find problems in pharma and healthcare, then turn them into small working versions people can try."
   },
   "proof": [
     [
@@ -135,7 +136,10 @@
           "alt": "Nigahban's result for that eye: grade 3, see an eye specialist within 2 weeks, then an explanation in plain words"
         }
       ],
-      "caption": "The large eye is a drawing. The lens shows the kind of small marks diabetes can leave. The photo in the app is a sample from a public research data set."
+      "caption": "The large eye is a drawing. The lens shows the kind of small marks diabetes can leave. The photo in the app is a sample from a public research data set.",
+      "slug": "nigahban",
+      "short": "An eye check for people with diabetes, from one photo at the pharmacy counter.",
+      "limit": "Research prototype. Not a medical device."
     },
     {
       "id": "amrshield",
@@ -181,7 +185,10 @@
           "alt": "AMR-Shield PK's warning for the same made-up patient: be careful, ciprofloxacin is likely to fail"
         }
       ],
-      "caption": "The plate is a drawing. A clear ring means the antibiotic still works; no ring means the bacteria resist it. The patient is made up, and the risk figures have not been validated."
+      "caption": "The plate is a drawing. A clear ring means the antibiotic still works; no ring means the bacteria resist it. The patient is made up, and the risk figures have not been validated.",
+      "slug": "amr-shield-pk",
+      "short": "Shows a doctor which antibiotics a patient has already taken.",
+      "limit": "Made-up patients. The doctor always decides."
     }
   ],
   "services": {
@@ -238,10 +245,11 @@
         "I guide the developers and experts who finish it"
       ]
     ],
-    "startHere": ""
+    "startHere": "",
+    "short": "For pharma companies, health startups and NGOs. On bigger builds I bring in developers and specialists I've worked with before."
   },
   "experience": {
-    "heading": "Where I've done the work",
+    "heading": "Five jobs, five short stories",
     "items": [
       {
         "role": "Digital Marketing and Social Media Manager",
@@ -250,7 +258,8 @@
         "points": [
           "Run social media and content for a short-term rental brand in Karachi and Islamabad.",
           "Built a reusable carousel system and made 15 property carousels with it."
-        ]
+        ],
+        "slug": "zen-vacation-homes"
       },
       {
         "role": "Marketing Intern, Cardio Division",
@@ -260,7 +269,8 @@
           "Reviewed lipid guidelines and major cardiovascular trials, and studied market share and brand trends using IQVIA.",
           "Redesigned a detail aid for a lipid-lowering brand, and co-developed a campaign strategy and identity with the team.",
           "Prepared round-table and training materials, and moderated a cardiology exam review session."
-        ]
+        ],
+        "slug": "pharmevo-cardio"
       },
       {
         "role": "President (two-year tenure)",
@@ -273,7 +283,8 @@
           "Designed \"AI for Pharm-D Students\", a ChatGPT and Gemini class shaped by data from 44 registrants.",
           "Arranged CPR and first aid training, a World Heart Day session with Getz Pharma, a blood drive with Indus Hospital Blood Centre and a thalassaemia youth convention.",
           "Built partnerships: TechnoFest with two campus societies, a Pakistan Air Force career session, and a meeting with Aga Khan University Hospital's community health network."
-        ]
+        ],
+        "slug": "fuuast-pharmacy-society"
       },
       {
         "role": "Regulatory and Forensic Intern",
@@ -281,7 +292,8 @@
         "when": "Jul to Aug 2025",
         "points": [
           "Ran quality tests with UV and mass spectrometry under good manufacturing practice (GMP), and prepared batch release documents."
-        ]
+        ],
+        "slug": "drug-testing-lab"
       },
       {
         "role": "Clinical Pharmacist Intern",
@@ -289,7 +301,8 @@
         "when": "Nov 2023 to Feb 2025",
         "points": [
           "Verified emergency and cancer medicine orders and counselled patients."
-        ]
+        ],
+        "slug": "hospital-pharmacy"
       }
     ]
   },
@@ -303,7 +316,8 @@
         "health": true,
         "img": "divascura",
         "url": "https://divascura.vercel.app/",
-        "line": "One record for diabetes and high blood pressure, with views for the patient, caregiver and doctor. Simulated data. Not a medical device."
+        "line": "One record for diabetes and high blood pressure, with views for the patient, caregiver and doctor. Simulated data. Not a medical device.",
+        "short": "One record for diabetes and blood pressure. Simulated data, not a medical device."
       },
       {
         "name": "AMR Pulse",
@@ -311,17 +325,19 @@
         "health": true,
         "img": "amrpulse",
         "url": "https://amr-pulse-1e1l.vercel.app/",
-        "line": "Compares what a bacterium's genes predict with what the lab test shows, so researchers can study the cases that disagree. Made-up samples."
+        "line": "Compares what a bacterium's genes predict with what the lab test shows, so researchers can study the cases that disagree. Made-up samples.",
+        "short": "Compares what a bacterium's genes predict with the lab result. Made-up samples."
       },
       {
         "name": "BP Passport",
         "stage": "Concept",
         "health": true,
         "img": "",
-        "url": "",
+        "url": "https://bppassportmvp.lovable.app/",
         "line": "One blood pressure reading and four lifestyle answers become a heart score out of 100. It is not a validated medical test.",
         "id": "bppassport",
-        "drawing": "Drawing"
+        "drawing": "Drawing",
+        "short": "One reading and four answers become a heart score. Not a validated test."
       },
       {
         "name": "Samjha Rx",
@@ -329,7 +345,8 @@
         "health": true,
         "img": "samjha",
         "url": "https://samjha-rx.vercel.app/",
-        "line": "Turns a photographed or typed prescription into a plain plan in English, Urdu or Roman Urdu. Unclear doses go to a pharmacist. Missing ones are never guessed."
+        "line": "Turns a photographed or typed prescription into a plain plan in English, Urdu or Roman Urdu. Unclear doses go to a pharmacist. Missing ones are never guessed.",
+        "short": "Prescriptions in plain English or Urdu. Unclear doses go to a pharmacist."
       },
       {
         "name": "MindPause AI",
@@ -337,7 +354,8 @@
         "health": true,
         "img": "mindpause",
         "url": "https://mindpauseai.netlify.app/",
-        "line": "Mood check-ins and two-minute breaks for students. No account needed."
+        "line": "Mood check-ins and two-minute breaks for students. No account needed.",
+        "short": "Mood check-ins and two-minute breaks for students."
       },
       {
         "name": "Summer Skills Catalyst '26",
@@ -345,7 +363,8 @@
         "health": false,
         "img": "catalyst",
         "url": "https://fpssummerskillscatalyst.netlify.app/",
-        "line": "The website for the free skills programme I led, with five classes and certificates you can check online."
+        "line": "The website for the free skills programme I led, with five classes and certificates you can check online.",
+        "short": "The site for the free skills programme I led."
       },
       {
         "name": "Zen Vacation Homes",
@@ -353,7 +372,8 @@
         "health": false,
         "img": "zen",
         "url": "https://zenvacationhomes.netlify.app/",
-        "line": "A website for furnished short stays in Karachi, booked on WhatsApp."
+        "line": "A website for furnished short stays in Karachi, booked on WhatsApp.",
+        "short": "Furnished short stays in Karachi, booked on WhatsApp."
       },
       {
         "name": "Carousel Studio",
@@ -361,7 +381,8 @@
         "health": false,
         "img": "carousel",
         "url": "https://rentalscarouselenginebyuzairahmad.netlify.app/",
-        "line": "Turns messy property listings into Instagram carousels in five themes."
+        "line": "Turns messy property listings into Instagram carousels in five themes.",
+        "short": "Turns messy property listings into Instagram carousels."
       },
       {
         "name": "LinkedGhost",
@@ -369,7 +390,8 @@
         "health": false,
         "img": "linkedghost",
         "url": "https://linkedghost-ai-by-uzairahmad.ai.studio/",
-        "line": "Drafts LinkedIn posts and PDF carousels."
+        "line": "Drafts LinkedIn posts and PDF carousels.",
+        "short": "Drafts LinkedIn posts and PDF carousels."
       }
     ]
   },
@@ -513,11 +535,11 @@
         "links": [
           [
             "See Nigahban",
-            "#nigahban"
+            "/work/nigahban"
           ],
           [
-            "See my experience",
-            "#experience"
+            "See the internship",
+            "/work/pharmevo-cardio"
           ]
         ]
       },
@@ -594,6 +616,61 @@
         "Leadership",
         "Team leadership, event direction, project management (Google certificate)"
       ]
+    ]
+  },
+  "scene": {
+    "heading": "I turn clinical language into plain words.",
+    "a": [
+      "1 + 0 + 1",
+      "Morning",
+      "and night"
+    ],
+    "b": [
+      "× 5/7",
+      "For five",
+      "days"
+    ]
+  },
+  "guide": {
+    "hero": [
+      "wave",
+      "Assalam o Alaikum! Scroll down, I'll show you round."
+    ],
+    "plain": [
+      "pill",
+      "Let me read that for you."
+    ],
+    "work": [
+      "tablet",
+      "Two tools I built. Open one."
+    ],
+    "services": [
+      "idea",
+      "Got a problem? Start here."
+    ],
+    "experience": [
+      "thumbs-up",
+      "Every job has its own page."
+    ],
+    "more": [
+      "laptop",
+      "Nine more. Each one opens."
+    ],
+    "education": [
+      "ai",
+      "What I trained in and build with."
+    ],
+    "questions": [
+      "present",
+      "Something else? Press me and ask."
+    ],
+    "case": [
+      "point-right",
+      "Here's how it went."
+    ],
+    "contact": [
+      "wave",
+      "Your turn. Say salam!"
     ]
   }
 }

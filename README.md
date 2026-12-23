@@ -21,7 +21,9 @@ Everything you read on the site is in **`content/site.json`**. The home page, r�
 | "Ask Uzair" | `ask` |
 | Résumé headline, summary and skills | `resume` |
 
-The PharmEvo case study has its own file, `content/case-study.json`. While that file is missing, the site leaves the case study out, and every link to it too. To show it, rename `content/case-study.draft.json` to `content/case-study.json`. Do this only once you know your internship agreement allows it. The live repository is public, so do not put the draft there.
+Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the résumé already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
+
+The short lines on the home page are the `short` fields. The mascot's lines and poses are in `guide`.
 
 Never type a count such as "11 builds". Write `{builds}`, `{health}` or `{More}` and the script counts the projects.
 
@@ -68,12 +70,16 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 
 | File | What it does |
 |---|---|
-| `content/site.json` | All the words, except the case study |
-| `content/case-study.json` | The PharmEvo case study, when it is shown |
+| `content/site.json` | All the words, except the job pages |
+| `content/cases.json` | The page for each job |
+| `content/handwriting.json` | The handwriting under the glass cross |
 | `src/tokens.css` | Colours, fonts, sizes, spacing, glass and timing, each set once |
-| `src/site.css`, `src/resume.css`, `src/print.css` | Layout of the home page, of the résumé, and of the home page on paper |
+| `src/site.css`, `src/home.css`, `src/case.css` | Layout: shared parts, the home page, the job and tool pages |
+| `src/resume.css`, `src/print.css` | The résumé, and the site on paper |
 | `src/motion.css` | Everything that moves. It switches off for people who ask their device for less motion |
-| `src/main.js` | The phone menu, the Ask Uzair panel and the highlights that follow you. The page works without it |
+| `src/main.js` | The phone menu, the bottom bar, the Ask Uzair panel and the highlights that follow you. The page works without it |
+| `src/guide.js`, `src/mascot.js`, `scripts/rig.mjs` | The living mascot: where he stands, how he moves, and his joints. He is your own drawing, bent and blinked in the browser |
+| `src/sound.js`, `public/sounds/` | Sounds. Off until the visitor switches them on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |
 | `scripts/build.mjs` | Builds the pages |
 | `scripts/drawings.mjs` | The line drawings, stage rings, blood pressure dial and the 100-eyes chart |

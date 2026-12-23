@@ -1,0 +1,173 @@
+{
+  "zen-vacation-homes": {
+    "title": "One carousel system for every property",
+    "line": "Social media and content for a short-term rental brand in Karachi and Islamabad.",
+    "look": "day",
+    "art": "fan",
+    "problemTitle": "Every home needs its own post. All of them have to look like one brand.",
+    "didTitle": "What I did",
+    "did": [
+      [
+        "Run the feed",
+        "Social media and content, remotely.",
+        "phone"
+      ],
+      [
+        "Build the system",
+        "One reusable carousel layout for any property.",
+        "template"
+      ],
+      [
+        "Put it to work",
+        "15 property carousels made with it.",
+        "grid15"
+      ]
+    ],
+    "numbers": [
+      [
+        "15",
+        "property carousels from one system"
+      ],
+      [
+        "2",
+        "cities: Karachi and Islamabad"
+      ]
+    ],
+    "note": "I have no reach or booking figures I can publish here, so there are none.",
+    "builds": [
+      "Zen Vacation Homes",
+      "Carousel Studio"
+    ]
+  },
+  "pharmevo-cardio": {
+    "title": "From trial evidence to field campaign",
+    "line": "I turned cardiovascular evidence into material doctors and field teams can use.",
+    "look": "cobalt",
+    "art": "campaign",
+    "problemTitle": "A trial paper is long. A visit to a doctor is short.",
+    "didTitle": "What I did",
+    "did": [
+      [
+        "Read the evidence",
+        "Reviewed lipid guidelines and major cardiovascular trials.",
+        "evidence"
+      ],
+      [
+        "Studied the market",
+        "Market share and brand trends, using IQVIA.",
+        "market"
+      ],
+      [
+        "Redesigned a detail aid",
+        "For a lipid-lowering brand.",
+        "detailaid"
+      ],
+      [
+        "Shaped a campaign",
+        "Strategy and identity, developed with the team.",
+        "campaign"
+      ],
+      [
+        "Prepared the room",
+        "Round-table and training materials, and I moderated a cardiology exam review session.",
+        "roundtable"
+      ]
+    ],
+    "note": "The brand, artwork and figures belong to the company, so they are left out. These drawings are generic."
+  },
+  "fuuast-pharmacy-society": {
+    "title": "An inactive society, running again",
+    "line": "Two years as President of the FUUAST Pharmacy Society.",
+    "look": "amber",
+    "img": "fps-poster",
+    "alt": "Poster for the Summer Skills Catalyst '26 website: a green design saying the site is live",
+    "problemTitle": "The society had gone inactive. It needed a team before it could run anything.",
+    "didTitle": "What I led",
+    "did": [
+      [
+        "Rebuilt the team",
+        "A cabinet, three committees and 60+ student volunteers.",
+        "team"
+      ],
+      [
+        "Taught skills, free",
+        "127+ students in Canva, InShot, LinkedIn, CV writing, AI and corporate communication.",
+        "class"
+      ],
+      [
+        "Held the conferences",
+        "PharmaCon'25, and PHARMACON 2.0 with the Pakistan Pharmacists Association (Sindh).",
+        "podium"
+      ],
+      [
+        "Trained for emergencies",
+        "CPR and first aid, and a blood drive with Indus Hospital Blood Centre.",
+        "heart"
+      ]
+    ],
+    "numbers": [
+      [
+        "127+",
+        "students trained free"
+      ],
+      [
+        "60+",
+        "student volunteers"
+      ],
+      [
+        "100k+",
+        "reach on Facebook and Instagram"
+      ]
+    ],
+    "builds": [
+      "Summer Skills Catalyst '26"
+    ]
+  },
+  "drug-testing-lab": {
+    "title": "Is this medicine what the label says?",
+    "line": "Quality tests and batch release papers at a drug testing lab.",
+    "look": "night",
+    "art": "uv",
+    "problemTitle": "A tablet looks the same whether the dose inside is right or wrong. Someone has to test it.",
+    "didTitle": "What I did",
+    "did": [
+      [
+        "Measured how much",
+        "UV testing shows how much medicine is in the sample.",
+        "uv"
+      ],
+      [
+        "Checked which one",
+        "Mass spectrometry shows which molecule it is.",
+        "mass"
+      ],
+      [
+        "Prepared the papers",
+        "Batch release documents, under good manufacturing practice (GMP).",
+        "release"
+      ]
+    ],
+    "note": "The curves are drawings that show how each test works. They are not results."
+  },
+  "hospital-pharmacy": {
+    "title": "The last check before the patient",
+    "line": "Emergency and cancer medicine orders, checked on two hospital placements.",
+    "look": "day",
+    "art": "order",
+    "problemTitle": "Between the prescription and the patient there is one more pair of eyes: the pharmacist's.",
+    "didTitle": "What I did",
+    "did": [
+      [
+        "Verified the orders",
+        "Emergency and cancer medicines.",
+        "order"
+      ],
+      [
+        "Counselled patients",
+        "How to take the medicine, in words they use.",
+        "talk"
+      ]
+    ],
+    "note": "The order sheet is a drawing. No patient's details appear here."
+  }
+}

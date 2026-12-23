@@ -3,13 +3,14 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DRAWING, THREAD, icon, ring, eyesGrid, gauge } from "./drawings.mjs";
+import { DRAWING, icon, ring, eyesGrid, gauge } from "./drawings.mjs";
 import { retina, plate } from "./specimens.mjs";
+import { toRig } from "./rig.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "dist");
 const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
-const C = JSON.parse(read("content/site.json"));
+const C = JSON.parse(read("content/site.json")), CASES = JSON.parse(read("content/cases.json"));
 const { site, person } = C;
 
 // The public address: SITE_URL if set, else Vercel's own production domain, else site.url.
@@ -43,6 +44,8 @@ const NEW_TAB = '<span class="sr"> (opens in a new tab)</span>';
 // "whatsapp" and "email" become real links. With a topic ("about a role"), the message starts with it, so you know at once what it is about
 const href = (u, topic = "") => u === "whatsapp" ? person.whatsapp + (topic && `?text=${encodeURIComponent(smart(`${C.contact.hello} ${topic}. `))}`)
   : u === "email" ? `mailto:${person.email}` + (topic && `?subject=${encodeURIComponent(topic[0].toUpperCase() + topic.slice(1))}`) : u;
+// arrows and other small icons, drawn at 24 x 24
+const I = (d, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const link = (label, url, cls = "", more = "") => {
   const u = href(url, more.trim()), out = /^https?:/.test(u);
   return `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}"${out ? ' target="_blank" rel="noopener"' : ""}${u.endsWith(".pdf") ? " download" : ""}>${h(label)}${more ? `<span class="sr">${h(more)}</span>` : ""}${out ? NEW_TAB : ""}</a>`;
@@ -56,7 +59,6 @@ const whole = (html) => html.replace(/>[^<>]*\w-\w[^<>]*</g, (text) => text.repl
 const lit = (look, body = "") => `<div class="lit ${look}"><canvas data-light="${look}" width="1" height="1" aria-hidden="true"></canvas>${body}</div>`;
 // an institute's logo, or its initials when no clean logo file is to hand. The name is always written beside it
 const mark = (x, small = "") => `<span class="mark${x.logo ? "" : " letters"}" aria-hidden="true">${x.logo ? img(`logo-${x.logo}${small}`, "") : h(x.letters)}</span>`;
-const field = (title, body) => `<div class="field"><h4>${h(title)}</h4>${body}</div>`;
 const stage = (s, meaning = false) => `<p class="stage">${ring(s)}<b>${h(s)}</b>${meaning ? `<span>${h(C.stages[s])}</span>` : ""}</p>`;
 
 // ---------- pictures: the size comes from the file, so width and height are always right (no layout jump)
@@ -70,34 +72,55 @@ const img = (name, alt, attrs = 'loading="lazy" decoding="async"') => {
   const [w, ht] = webp(name);
   return `<img src="/img/${name}.webp" width="${w}" height="${ht}" alt="${h(alt)}" ${attrs}>`;
 };
-// name-s.webp, when it exists, is the closer crop for phones
-const shot = (s) => {
-  const small = existsSync(join(ROOT, "public/img", `${s.img}-s.webp`)), [w, ht] = small ? webp(`${s.img}-s`) : [];
-  return `<picture>${small ? `<source media="(max-width: 43.74em)" srcset="/img/${s.img}-s.webp" width="${w}" height="${ht}">` : ""}${img(s.img, s.alt)}</picture>`;
-};
 
-// ---------- numbered steps: both tools and "How it goes" share this one list. --i says when its piece of the line draws
-const flow = (steps, label) => `<ol class="flow" role="list" aria-label="${h(label)}">${steps.map(([t, d], i) => `<li style="--i:${i}"><span class="dot" aria-hidden="true">${i + 1}</span><b>${h(t)}</b><span>${h(d)}</span></li>`).join("")}</ol>`;
+// ---------- numbered steps. --i says when its piece of the line draws
+const flow = (steps, label) => `<ol class="flow" role="list" aria-label="${h(label)}">${steps.map(([t, d], i) => `<li style="--i:${i}"><span class="dot" aria-hidden="true">${i + 1}</span><b>${h(t)}</b>${d ? `<span>${h(d)}</span>` : ""}</li>`).join("")}</ol>`;
 
-// ---------- sections
-const NAV = [["Work", "#work"], ["Services", "#services"], ["Experience", "#experience"], ["Education", "#education"], ["Contact", "#contact"]];
-const MENU = [...NAV.slice(0, 3), ["More builds", "#more"], NAV[3], ["Questions", "#questions"], NAV[4], ["Résumé", "/resume"]];
+// ---------- the mascot. Every section has a place for him: he looks over its top edge with one short line. The still is there from the
+// start; guide.js puts the one moving picture in the place you are reading. On very wide screens he stands in the margin instead
+const G = C.guide;
+const peek = (key) => `<div class="peek" data-peek="${key}"><button type="button" data-ask aria-label="${h(G[key][1])} ${h(C.ask.button)}"><span class="say-so" aria-hidden="true">${h(G[key][1])}</span><span class="him">${img(`pose-${G[key][0]}`, "")}</span></button></div>`;
+const sheet = (id, cls, body, key = id) => `
+<section class="sheet ${cls}" id="${id}" aria-labelledby="${id}-h" data-guide="${key}">
+  ${G[key] && key !== "hero" && key !== "contact" ? peek(key) : ""}<div class="inner">${body}</div>
+</section>`;
+
+// ---------- the bars: top, phone menu, and the glass bar at the bottom
+const NAV = [["Work", "/#work"], ["Services", "/#services"], ["Experience", "/#experience"], ["Education", "/#education"], ["Contact", "/#contact"]];
+const MENU = [...NAV.slice(0, 3), ["More builds", "/#more"], NAV[3], ["Questions", "/#questions"], NAV[4], ["Résumé", "/resume"]];
+const SOUND = `${I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/>')}`;
 const header = `
 <header class="top">
-  <a class="name" href="#top">${h(person.name)}</a>
+  <a class="name" href="/#top">${h(person.name)}</a>
   <nav class="links" aria-label="Main" data-links><ul role="list">${NAV.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav>
   <button class="ask-open" type="button" aria-haspopup="dialog" data-ask>${img("ask-head", "", "")}<span>${h(C.ask.button)}</span></button>
   <details class="menu" data-menu><summary>Menu</summary><nav class="glass" aria-label="Menu"><ul role="list">${MENU.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav></details>
+  <i class="read" aria-hidden="true"></i>
 </header>`;
+const DOCK = [
+  ["LinkedIn", person.links[0].url, '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16.5M8 7.6v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.3.9 2.3 2.7v3.4"/>'],
+  ["GitHub", person.links[1].url, '<path d="M9.5 20.5v-3.2c-3 .7-4-1.2-4.6-2.3M14.5 20.5v-3.6c0-1 .1-1.5-.5-2.1 2.7-.3 5.3-1.3 5.3-5.5a4.4 4.4 0 0 0-1.2-3.1 4 4 0 0 0-.1-3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6 2.9 5 3.2 5 3.2a4 4 0 0 0-.1 3A4.4 4.4 0 0 0 3.7 9.3c0 4.2 2.6 5.2 5.3 5.5-.5.5-.6 1.1-.5 1.9"/>'],
+  ["Instagram", person.links[2].url, '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.9 7.1v.01"/>'],
+  ["WhatsApp", person.whatsapp, '<path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.3 19z"/><path d="M9 8.6c-.5 1.5.8 3.7 2.5 5s3.6 1.7 4.3.4c.3-.6-.2-1-1-1.4s-1.2-.2-1.7.4c-1.2-.5-2.2-1.4-2.8-2.6.6-.5.8-.9.5-1.7S9.4 7.5 9 8.6z"/>'],
+  ["Email", `mailto:${person.email}`, '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/>'],
+];
+const dock = `
+<nav class="dock" aria-label="Find me" data-dock><ul class="glass" role="list">
+${DOCK.map(([t, u, d]) => `<li><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${I(d)}<span class="tip">${t}</span>${u.startsWith("http") ? NEW_TAB : ""}</a></li>`).join("")}
+<li class="roomy"><a href="/resume">${I('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>')}<span class="tip">Résumé</span></a></li>
+<li class="cut"><button type="button" aria-pressed="false" data-sound>${SOUND}<span class="tip">Sound</span></button></li>
+<li><a href="#top" data-top>${I('<path d="M12 19V5.5M6 11l6-6 6 6"/>')}<span class="tip">Back to top</span></a></li>
+</ul></nav>`;
 
 const H = C.hero;
 const hero = `
+<div class="sheet first-sheet" data-guide="hero"><div class="inner">
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <div class="say">
       <h1 id="hero-h">${tie(rich(H.headline))}</h1>
-      <p>${h(H.lede)}</p>
-      <div class="acts">${link("See my work", "#work", "btn go")}${HAS_PDF ? link("Download résumé", PDF, "btn") : link("Read my résumé", "/resume", "btn")}<a class="txt" href="#services">${h(H.problem)}</a></div>
+      <p>${h(H.short)}</p>
+      <div class="acts">${link("See my work", "/#work", "btn go")}${HAS_PDF ? link("Download résumé", PDF, "btn") : link("Read my résumé", "/resume", "btn")}<a class="txt" href="/#services">${h(H.problem)}</a></div>
     </div>
     <div class="me">
       ${lit("day", `<picture><source media="(min-width: 43.75em)" srcset="/img/uzair-cut-960.webp" width="960" height="960">${img("uzair-cut-640", `Portrait of ${person.name}`, 'fetchpriority="high"')}</picture>`)}
@@ -108,104 +131,82 @@ const hero = `
     </div>
   </div>
 </section>
-<section class="proof" aria-label="In short"><dl class="wrap">${C.proof.map(([t, d]) => `<div><dt>${h(t)}</dt><dd>${h(d)}</dd></div>`).join("")}</dl></section>`;
+<section class="proof" aria-label="In short"><dl class="wrap">${C.proof.map(([t, d]) => `<div><dt>${h(t)}</dt><dd>${h(d)}</dd></div>`).join("")}</dl></section>
+</div></div>`;
 
-// the case study has its own file. Without content/case-study.json, the section and every link to it are left out
-const CASE = join(ROOT, "content/case-study.json"), K = existsSync(CASE) ? JSON.parse(readFileSync(CASE, "utf8")) : null;
-const caseStudy = !K ? "" : `
-<article class="case brand" id="${K.id}" aria-labelledby="${K.id}-h">
-  <div class="intro"><p class="stage"><b>${h(K.label)}</b></p><h3 id="${K.id}-h">${h(K.name)}</h3><p class="first">${h(K.line)}</p></div>
-  <div class="view">
-    ${lit("cobalt", THREAD)}
-    <ol class="tray" role="list" aria-label="How the evidence became material">${K.flow.map(([t, d, art], i) => `<li class="slide glass" style="--i:${i}"><p class="end"><span class="dot" aria-hidden="true">${i + 1}</span><b>${h(t)}</b></p><span class="art">${DRAWING[art]}</span><p>${h(d)}</p></li>`).join("")}</ol>
-  </div>
-  <div class="pair">${field("My role", `<p>${h(K.role)}</p><p class="quiet">${h(K.note)}</p>`)}${field("What I did", list(K.did))}</div>
-</article>`;
+// ---------- the clear cross: a glass pharmacy cross slides over a handwritten prescription, and the words under it turn plain
+const HAND = JSON.parse(read("content/handwriting.json")), Z = C.scene;
+const ink = (k) => `<svg viewBox="0 0 ${HAND[k].w} ${HAND[k].h}" aria-hidden="true"><path d="${HAND[k].d}"/></svg>`;
+const plainWords = `
+<section class="sheet navy rx" id="plain" aria-labelledby="plain-h" data-guide="plain">
+  ${peek("plain")}<div class="inner"><div class="hold"><div class="wrap">
+    <h2 id="plain-h">${h(Z.heading)}</h2>
+    <p class="sr">A handwritten prescription says ${h(Z.a[0])} and ${h(Z.b[0])}. Under the glass cross, the same marks read: ${h(Z.a.slice(1).join(" ").toLowerCase())}, ${h(Z.b.slice(1).join(" ").toLowerCase())}.</p>
+    <div class="slip" aria-hidden="true"><div class="pen">${ink("a")}${ink("b")}</div>
+      <div class="told"></div>${img("glass-cross", "")}<div class="plain"><p>${h(Z.a[1])}<br>${h(Z.a[2])}</p><p>${h(Z.b[1])}<br>${h(Z.b[2])}</p></div></div>
+  </div></div></div>
+</section>`;
 
-// what stands behind the screens of each tool. The caption says it is a drawing
+// ---------- the two tools. The same picture stands on the card and at the top of its page, and travels between them
 const SCENE = {
-  nigahban: ["night", `<div class="eye">${retina()}<span class="lens"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#retina"/></svg></span></div>`],
+  nigahban: ["night", `<div class="eye">${retina()}<span class="lens"><svg viewBox="0 0 1000 1000"><use href="#retina"/></svg></span></div>`],
   amrshield: ["amber", plate()],
 };
-const tool = (p) => `
-<article class="case tool ${p.id}" id="${p.id}" aria-labelledby="${p.id}-h">
-  <div class="intro">${stage(p.stage, true)}<h3 id="${p.id}-h">${h(p.name)}</h3><p class="first">${h(p.line)}</p>
-    <div class="try">${link("Open the demo", p.url, "btn", ` of ${p.name}`)}<p>${h(C.demoWarning)}</p></div></div>
-  <div class="hold"><figure class="scene" data-play><div class="view">${lit(...SCENE[p.id])}<div class="screens">${p.shots.map(shot).join("")}</div></div><figcaption>${h(p.caption)}</figcaption></figure></div>
-  <div class="told">${field("The problem", `<p>${rich(p.problem)}</p>`)}${field("My role", `<p>${h(p.role)}</p>`)}${field("What it does", `<p>${h(p.does)}</p>`)}</div>
-  ${flow(p.flow, `How ${p.name} works`)}
-  <div class="pair">${field("Evidence", `<p>${h(p.evidence)}</p>`)}${field("Limits", `<p>${h(p.limits)}</p>`)}</div>
-  ${p.eyes ? `<figure class="eyes" data-play><figcaption>${h(p.eyes.title)}</figcaption>${eyesGrid(p.eyes.caught)}<ul role="list"><li>${icon("caught")}${h(p.eyes.caughtText)}</li><li>${icon("missed")}${h(p.eyes.missedText)}</li></ul><p>${h(p.eyes.note)}</p></figure>` : ""}
+const set = (p, alt = false) => `<div class="set ${p.id}">${lit(...SCENE[p.id])}<div class="screens">${p.shots.map((s) => `<span>${img(s.img, alt ? s.alt : "")}</span>`).join("")}</div></div>`;
+const duo = (p) => `
+<article class="card" id="${p.id}"><a class="whole" href="/work/${p.slug}" data-morph>${set(p)}
+  <div class="slab glass">${stage(p.stage).replace(/<(\/?)p/g, "<$1div")}<h3 id="${p.id}-h">${h(p.name)}</h3><p>${h(p.short)}</p><p class="limit">${h(p.limit)}</p><span class="go-on" id="${p.id}-go">Read the case study</span></div></a>
+  ${link("Try the demo", p.url, "txt", ` of ${p.name}`)}
 </article>`;
-
-const work = `
-<section class="sec" id="work" aria-labelledby="work-h">
-  <div class="wrap"><h2 id="work-h">${h(K ? K.workHeading : C.work.heading)}</h2>${caseStudy}${C.featured.map(tool).join("")}</div>
-</section>`;
+const work = sheet("work", "", `<div class="wrap"><h2 id="work-h">${h(C.work.heading)}</h2><div class="duo">${C.featured.map(duo).join("")}</div></div>`);
 
 const S = C.services;
-const cell = (label, text) => `<td role="cell"><span class="label" aria-hidden="true">${h(label)}</span>${h(text)}</td>`;
-const services = `
-<section class="sec tint" id="services" aria-labelledby="services-h">
-  <div class="wrap">
-    <div class="intro wide"><h2 id="services-h">${h(S.heading)}</h2><p class="first">${h(S.lede)}</p></div>
-    <div class="board" data-board><table role="table"><thead role="rowgroup"><tr role="row">${S.columns.map((c) => `<th role="columnheader" scope="col">${h(c)}</th>`).join("")}</tr></thead>
-    <tbody role="rowgroup">${S.rows.map(([a, b, c], i) => `<tr role="row"><th role="rowheader" scope="row">${i ? h(a) : `<span class="svc">${h(a)} <span class="lead">${h(S.lead)}</span></span>`}</th>${cell(S.columns[1], b)}${cell(S.columns[2], c)}</tr>`).join("")}</tbody></table></div>
-    <h3>${h(S.processHeading)}</h3>
-    ${flow(S.process, S.processHeading)}
-    ${S.startHere ? `<p class="start">${h(S.startHere)}</p>` : ""}
+const services = sheet("services", "tint", `<div class="wrap">
+    <div class="intro wide"><h2 id="services-h">${h(S.heading)}</h2><p class="first">${h(S.short)}</p></div>
+    <dl class="offer">${S.rows.map(([a, , c]) => `<div><dt>${h(a)}</dt><dd>${h(c)}</dd></div>`).join("")}</dl>
+    <h3 class="sr">${h(S.processHeading)}</h3>${flow(S.process.map(([t]) => [t]), S.processHeading)}
     <div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a healthcare problem")}${link("Email me", "email", "btn", " about a healthcare problem")}</div>
-  </div>
-</section>`;
+  </div>`);
 
+// ---------- jobs: equal cards that stack as you read
 const E = C.experience;
-const experience = `
-<section class="sec" id="experience" aria-labelledby="experience-h">
-  <div class="wrap side"><div><h2 id="experience-h">${h(E.heading)}</h2>${link("Read my résumé", "/resume", "btn")}</div>
-    <ol class="jobs" role="list">${E.items.map((x) => `<li><p class="when"><b>${h(x.when)}</b> ${h(x.org)}</p><h3>${h(x.role)}</h3>${list(x.points)}</li>`).join("")}</ol>
-  </div>
-</section>`;
+const art = (c) => (c.img ? `<div class="set pic-set">${lit(c.look)}<span class="poster">${img(c.img, "")}</span></div>` : `<div class="set">${lit(c.look)}<span class="slide glass">${DRAWING[c.art]}</span></div>`);
+const job = (x, i) => { const c = CASES[x.slug]; return `<li style="--i:${i}"><a class="whole" href="/work/${x.slug}" data-morph><div class="words"><p class="when"><b>${h(x.when)}</b> ${h(x.org)}</p><p class="role" id="j${i}-r">${h(x.role)}</p><h3 id="j${i}-t">${h(c.title)}</h3><span class="go-on" id="j${i}-go">Read the story</span></div>${art(c)}</a></li>`; };
+const experience = sheet("experience", "", `<div class="wrap"><div class="intro row"><h2 id="experience-h">${h(E.heading)}</h2>${link("Read my résumé", "/resume", "btn")}</div><ol class="stack" role="list">${E.items.map(job).join("")}</ol></div>`);
 
+// ---------- more builds: a strip that moves sideways as you scroll down; on phones you swipe it
 const M = C.more;
 const used = Object.keys(C.stages).filter((s) => builds.some((b) => b.stage === s));
-const card = (b) => `<li id="${b.id || b.img}"><div class="pic">${b.img ? `<picture><source media="(max-width: 43.74em)" srcset="/img/card-${b.img}-s.webp" width="330" height="220">${img(`card-${b.img}`, "")}</picture>` : `<span class="tile">${gauge}<small>${h(b.drawing)}</small></span>`}</div><div><h3>${b.url ? link(b.name, b.url) : h(b.name)}</h3>${stage(b.stage)}<p>${h(b.line)}</p></div></li>`;
+const strip = (b) => `<li id="${b.id || b.img}"><a class="whole" href="${b.url}" target="_blank" rel="noopener"><span class="pic">${b.img ? img(`card-${b.img}`, "") : `<span class="tile">${gauge}<small>${h(b.drawing)}</small></span>`}</span><span class="line"><b>${h(b.name)}</b><span class="stage">${ring(b.stage)}${h(b.stage)}</span></span><span class="about">${h(b.short)}</span>${NEW_TAB}</a></li>`;
 const more = `
-<section class="sec" id="more" aria-labelledby="more-h">
-  <div class="wrap">
-    <div class="intro wide"><h2 id="more-h">${h(M.heading)}</h2><div><p class="first">${h(M.lede)}</p>
-    <dl class="legend">${used.map((s) => `<div><dt>${ring(s)}${h(s)}</dt><dd>${h(C.stages[s])}</dd></div>`).join("")}</dl>
-    <p class="warn">${h(C.demoWarning)}</p></div></div>
-    <ul class="builds" role="list">${M.items.map(card).join("")}</ul>
-  </div>
+<section class="sheet navy run" id="more" aria-labelledby="more-h" data-guide="more" style="--n:${M.items.length}">
+  ${peek("more")}<div class="inner"><div class="hold"><div class="wrap">
+    <div class="intro row"><h2 id="more-h">${h(M.heading)}</h2><p>${h(C.demoWarning)}</p></div></div>
+    <div class="track" data-track tabindex="0" role="region" aria-label="Builds, side by side"><ul class="builds" role="list">${M.items.map(strip).join("")}</ul></div>
+    <div class="wrap foot"><dl class="legend">${used.map((s) => `<div><dt>${ring(s)}${h(s)}</dt><dd>${h(C.stages[s])}</dd></div>`).join("")}</dl><i class="dose" aria-hidden="true"><i></i></i></div>
+  </div></div>
 </section>`;
 
 const T = C.training;
 const when = (x) => [x.when, x.cgpa ? `CGPA ${x.cgpa}` : "", x.note].filter(Boolean);
 const paper = (x) => `<li>${mark(x)}<div><b>${h(x.name)}</b><span>${h(x.org)}, ${h(when(x)[0].replace(/^Graduated/, "graduated"))}</span>${when(x).slice(1).map((t) => `<span>${h(t)}</span>`).join("")}</div></li>`;
-const training = `
-<section class="sec tint" id="education" aria-labelledby="education-h">
-  <div class="wrap"><h2 id="education-h">${h(T.heading)}</h2>
-    <div class="papers">
+const training = sheet("education", "tint", `<div class="wrap"><h2 id="education-h">${h(T.heading)}</h2></div>
+    <div class="belts">${T.tools.map(([k, v]) => `<dl><dt class="sr">${h(k)}</dt><dd>${v.split(", ").map((t) => `<span>${h(t)}</span>`).join('<span class="sr">, </span>')}</dd></dl>`).join("")}</div>
+    <div class="wrap"><div class="papers">
       <div><h3>Education</h3><ul role="list">${T.degrees.map(paper).join("")}</ul></div>
       <div><h3>Certificates</h3><ul role="list">${T.certificates.map(paper).join("")}</ul></div>
-    </div>
-    <h3>Tools I use</h3><dl class="tools">${T.tools.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>
-  </div>
-</section>`;
+    </div></div>`);
 
-const questions = `
-<section class="sec" id="questions" aria-labelledby="questions-h">
-  <div class="wrap side"><h2 id="questions-h">${h(C.faq.heading)}</h2>
-    <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div>
-  </div>
-</section>`;
+const questions = sheet("questions", "", `<div class="wrap side"><h2 id="questions-h">${h(C.faq.heading)}</h2>
+    <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div>`);
 
 const W = C.contact;
 const contact = `
-<section class="sec navy" id="contact" aria-labelledby="contact-h">
+<section class="sheet navy last" id="contact" aria-labelledby="contact-h" data-guide="contact">
   ${lit("navy")}
   <div class="wrap">
     <div class="intro"><h2 id="contact-h">${h(W.heading)}</h2><p class="first">${h(W.line)}</p></div>
+    <div class="host" data-host aria-hidden="true">${img("pose-wave-l", "")}</div>
     <div class="halves">
       <div class="glass blue"><h3>${h(W.hiring[0])}</h3><p>${h(W.hiring[1])}</p><div class="acts">${HAS_PDF ? link("Download résumé", PDF, "btn go") : link("Read my résumé", "/resume", "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
       <div class="glass blue"><h3>${h(W.freelance[0])}</h3><p>${h(W.freelance[1])}</p><div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a project")}${link("Email me", "email", "btn", " about a project")}</div></div>
@@ -216,8 +217,38 @@ const contact = `
 const footer = `
 <footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/resume">Résumé</a><a href="#top">Back to top</a></p></div></footer>`;
 
-// Ask Uzair: opens from the top bar. Every answer is text that is already on the page.
-const answers = C.ask.items.map((x) => (K && x.q === K.ask.question ? { ...x, ...K.ask } : x)).map((x) => ({ q: smart(fill(x.q)), a: smart(fill(x.faq === undefined ? x.a : C.faq.items[x.faq][1])), pose: x.pose, links: (x.links || []).filter(([, u]) => u !== PDF || HAS_PDF).map(([t, u]) => [t, href(u)]) }));
+// ---------- case pages, one for each tool and each job
+const field = (title, body) => `<div class="field"><h3>${h(title)}</h3>${body}</div>`;
+const slides = (items) => `<ol class="tray n${items.length}" role="list">${items.map(([t, d, a], i) => `<li class="slide glass" style="--i:${i}"><p class="end"><b>${h(t)}</b></p><span class="art">${DRAWING[a]}</span><p>${h(d)}</p></li>`).join("")}</ol>`;
+const ORDER = [...C.featured.map((p) => p.slug), ...E.items.map((x) => x.slug)];
+const nameOf = (slug) => { const p = C.featured.find((f) => f.slug === slug), x = E.items.find((j) => j.slug === slug); return p ? { title: p.name, small: p.short, pic: set(p) } : { title: CASES[slug].title, small: x.org, pic: art(CASES[slug]) }; };
+const facts = (rows) => `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+const byName = (n) => { const b = builds.find((x) => x.name === n); if (!b) throw new Error(`no build called ${n}`); return b; };
+const casePage = (slug) => {
+  const p = C.featured.find((f) => f.slug === slug), x = E.items.find((j) => j.slug === slug), c = CASES[slug], next = ORDER[(ORDER.indexOf(slug) + 1) % ORDER.length], n = nameOf(next);
+  const openers = p
+    ? [`<h1 id="case-h">${h(p.name)}</h1><p class="first">${h(p.line)}</p>`, facts([["Stage", `${ring(p.stage)}${h(p.stage)}`], ["My role", h(p.role)]]), `<div class="acts">${link("Try the demo", p.url, "btn go", ` of ${p.name}`)}<p class="limit">${h(C.demoWarning)}</p></div>`, set(p, true), h(p.caption)]
+    : [`<h1 id="case-h">${tie(h(c.title))}</h1><p class="first">${h(c.line)}</p>`, facts([["Role", h(x.role)], ["Where", h(x.org)], ["When", h(x.when)]]), "", art(c).replace('alt=""', `alt="${h(c.alt || "")}"`), ""];
+  const body = p ? `
+<section class="sheet navy big" aria-label="The problem"><div class="inner"><div class="wrap"><h2 class="sr">The problem</h2><p class="loud">${rich(p.problem)}</p></div></div></section>
+<section class="sheet tint" aria-labelledby="how-h"><div class="inner"><div class="wrap"><div class="intro wide"><h2 id="how-h">How it works</h2><p class="first">${h(p.does)}</p></div>${flow(p.flow, `How ${p.name} works`)}</div></div></section>
+<section class="sheet" aria-labelledby="proof-h"><div class="inner"><div class="wrap"><h2 id="proof-h">What it has shown, and what it hasn't</h2><div class="pair">${field("Evidence", `<p>${h(p.evidence)}</p>`)}${field("Limits", `<p>${h(p.limits)}</p>`)}</div>
+  ${p.eyes ? `<figure class="eyes" data-play><figcaption>${h(p.eyes.title)}</figcaption>${eyesGrid(p.eyes.caught)}<ul role="list"><li>${icon("caught")}${h(p.eyes.caughtText)}</li><li>${icon("missed")}${h(p.eyes.missedText)}</li></ul><p>${h(p.eyes.note)}</p></figure>` : ""}</div></div></section>` : `
+<section class="sheet navy big" aria-label="The problem"><div class="inner"><div class="wrap"><h2 class="sr">The problem</h2><p class="loud">${h(c.problemTitle)}</p></div></div></section>
+<section class="sheet tint" aria-labelledby="did-h"><div class="inner"><div class="wrap"><h2 id="did-h">${h(c.didTitle)}</h2>${slides(c.did)}${c.note ? `<p class="quiet">${h(c.note)}</p>` : ""}</div></div></section>
+${c.numbers || c.builds ? `<section class="sheet" aria-labelledby="out-h"><div class="inner"><div class="wrap"><h2 id="out-h">${c.numbers ? "In numbers" : "Built along the way"}</h2>${c.numbers ? `<dl class="sums">${c.numbers.map(([a, b]) => `<div><dt>${h(a)}</dt><dd>${h(b)}</dd></div>`).join("")}</dl>` : ""}
+  ${c.builds ? `${c.numbers ? '<h3 class="made">Built along the way</h3>' : ""}<ul class="builds still" role="list">${c.builds.map((b) => strip(byName(b)).replace(/<li id="[^"]*"/, "<li")).join("")}</ul>` : ""}</div></div></section>` : ""}`;
+  return { title: p ? `${p.name}: case study by ${person.name}` : `${c.title}: ${person.name}`, description: p ? `${p.short} ${p.limit}` : `${c.line} ${x.role}, ${x.org.replace(/, Karachi$/, "")}.`, html: `
+<section class="sheet first-sheet opener" aria-labelledby="case-h" data-guide="case"><div class="inner"><div class="wrap">
+  <p class="back"><a href="/#${p ? "work" : "experience"}">${p ? "All work" : "All experience"}</a></p>
+  <div class="open-say">${openers[0]}${openers[1]}${openers[2]}</div><div class="open-pic">${openers[3]}${openers[4] ? `<p class="cap">${openers[4]}</p>` : ""}</div>
+</div></div></section>${body}
+<section class="sheet navy last next" id="next" aria-labelledby="next-h"><div class="wrap"><a class="whole" href="/work/${next}" data-morph><div><p>Next</p><h2 id="next-h">${h(n.title)}</h2><p>${h(n.small)}</p></div>${n.pic}</a>
+  <div class="acts"><a class="btn go" href="/#contact">Get in touch</a>${link("Read my résumé", "/resume", "btn")}</div></div></section>` };
+};
+
+// Ask Uzair: opens from the top bar or from the mascot. Every answer is text that is already on the site.
+const answers = C.ask.items.map((x) => ({ q: smart(fill(x.q)), a: smart(fill(x.faq === undefined ? x.a : C.faq.items[x.faq][1])), pose: x.pose, links: (x.links || []).filter(([, u]) => u !== PDF || HAS_PDF).map(([t, u]) => [t, href(u)]) }));
 for (const x of answers) webp(`ask-${x.pose}`);   // fails the build if a pose is missing
 const ask = `
 <dialog class="ask" id="ask" aria-labelledby="ask-h">
@@ -279,19 +310,24 @@ ${index ? `<meta name="description" content="${h(description)}">
 <link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css(...styles)}</style>`;
 
-const home = `${head({ title: site.title, description: site.description, path: "/", styles: ["tokens.css", "site.css", "motion.css", "print.css"] })}
-<noscript><style>.ask-open{display:none}</style></noscript>
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+const page = ({ path, title, description, type, styles, main, more: extra = "" }) => `${head({ title, description, path, type, styles: ["tokens.css", "site.css", ...styles, "motion.css", "print.css"] })}
+<noscript><style>.ask-open, .dock { display: none; }</style></noscript>
+${extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${header}
-<main id="main">${whole(hero + work + services + experience + more + training + questions + contact)}
-</main>${footer}${ask}
+<main id="main">${whole(main)}
+</main>${footer}${dock}
+<aside class="guide" data-follow aria-label="Guide"></aside>${ask}
 <script src="/main.js" type="module"></script>
 </body>
 </html>
 `;
+const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
+const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + experience + more + training + questions + contact });
+const cases = ORDER.map((slug) => { const c = casePage(slug); return [slug, page({ path: `/work/${slug}`, title: c.title, description: c.description, type: "article", styles: ["home.css", "case.css"], main: c.html,
+  more: ldTag({ "@context": "https://schema.org", "@type": "CreativeWork", name: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } }) })]; });
 
 // résumé: one column, real text, standard headings, so hiring software can read it. Same data as the page above.
 const R = C.resume;
@@ -330,14 +366,19 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "resume"), { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 const write = (name, text) => writeFileSync(join(OUT, name), text);
-for (const f of ["main.js", "light.js"]) write(f, read("src", f));
+for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js"]) write(f, read("src", f));
+const POSES = [...new Set(Object.values(G).map(([p]) => p))];
+write("rig.json", JSON.stringify(Object.fromEntries(POSES.map((p) => [p, toRig(p)]))));
+write("guide.json", JSON.stringify(G));
 write("index.html", home);
+mkdirSync(join(OUT, "work"), { recursive: true });
+for (const [slug, html] of cases) write(`work/${slug}.html`, html);
 write("resume/index.html", resume);
 write("404.html", lost);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod></url>
-  <url><loc>${URL_}/resume</loc><lastmod>${site.updated}</lastmod></url>
+${["/resume", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
@@ -348,10 +389,10 @@ write("llms.txt", `# ${person.name}
 ${plain(H.lede)}
 
 ## Work
-${K ? `- ${K.name} (${K.label}): ${plain(K.line)} ${K.note}\n` : ""}${builds.map((b) => `- ${b.name} (${b.stage}): ${plain(b.line)}${b.evidence ? ` Evidence: ${plain(b.evidence)} Limits: ${plain(b.limits)}` : ""}${b.url ? ` ${b.url}` : ""}`).join("\n")}
+${builds.map((b) => `- ${b.name} (${b.stage}): ${plain(b.line)}${b.evidence ? ` Evidence: ${plain(b.evidence)} Limits: ${plain(b.limits)}` : ""}${b.url ? ` ${b.url}` : ""}`).join("\n")}
 
 ## Experience
-${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")}`).join("\n")}
+${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")} Story: ${URL_}/work/${x.slug}`).join("\n")}
 
 ## Education
 ${T.degrees.map((g) => `- ${g.name}, ${g.org}. ${when(g).join(". ")}`).join("\n")}
@@ -365,6 +406,6 @@ ${person.links.map((l) => `- ${l.label}: ${l.url}`).join("\n")}
 `);
 write("site.webmanifest", JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
 
-const left = [home, resume, lost].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
+const left = [home, resume, lost, ...cases.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
 if (left.length) throw new Error(`unfilled counts: ${left}`);
-console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB)`);
+console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB; ${cases.length} case pages)`);

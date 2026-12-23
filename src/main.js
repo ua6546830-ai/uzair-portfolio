@@ -1,5 +1,6 @@
-// The page works without this file. It adds the Ask Uzair panel and the Copy button, closes the phone menu for you, moves
-// the highlights that follow you, plays each drawing once, and then loads the moving light (light.js) when everything else is done.
+// The page works without this file. It adds the Ask Uzair panel, the Copy button and the bottom bar, closes the phone menu for you,
+// moves the highlights that follow you, and then loads the light (light.js) and the living mascot (guide.js) when everything else is done.
+import { play, sound } from "./sound.js";
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -12,6 +13,7 @@ const place = (node, at, size, name) => {
   show();
 };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // ---------- phone menu: a native <details>, so it opens on its own
@@ -25,20 +27,86 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.ope
 // ---------- top bar: a lighter pill of glass marks the section you are in
 const links = $("[data-links]"), here = make("i", { className: "here" });
 links.append(here);
+const bar = $(".top"), dock = $("[data-dock]"), sheets = $$(".sheet");
 const spy = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
-    const now = target.id && $(`a[href="#${target.id}"]`, links);
+    const now = target.id && $(`a[href="/#${target.id}"]`, links);
     for (const a of $$("a", links)) if (a === now) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     if (now) place(here, now.offsetLeft, now.offsetWidth, "--w"); else here.classList.remove("on");
+    if (document.body.dataset.at !== undefined) play("sheet");
+    document.body.dataset.at = target.id;
+    dispatchEvent(new CustomEvent("sheet", { detail: target }));
   }
-}, { rootMargin: "-40% 0px -55%" });
-$$("main > section").forEach((s) => spy.observe(s));
-// and over the navy section the bar itself turns dark, as real glass would
-const bar = $(".top");
-new IntersectionObserver(([navy]) => bar.classList.toggle("night", navy.isIntersecting), { rootMargin: "-40px 0px -99%" }).observe($("#contact"));
+}, { rootMargin: "-45% 0px -54%" });
+sheets.forEach((s) => spy.observe(s));
+// over the navy sheets the bar itself turns dark, as real glass would
+const dark = new Set();
+const nights = new IntersectionObserver((list) => { for (const e of list) dark[e.isIntersecting ? "add" : "delete"](e.target); bar.classList.toggle("night", dark.size > 0); }, { rootMargin: "-40px 0px -99%" });
+$$(".sheet.navy").forEach((s) => nights.observe(s));
 
-// ---------- with a mouse: light follows it across the glass, and one highlight slides between the services
+// ---------- the bottom bar: up when you scroll up, away when you read on. Not over the first screen or the contact section, which has the same links
+let last = scrollY, turn = scrollY;
+const end = $(".sheet.last");
+const dockNow = () => {
+  const y = scrollY, up = y < last;
+  if ((y > last) !== (last > turn)) turn = last;
+  if (y < innerHeight * .6 || end.getBoundingClientRect().top < innerHeight * .8) dock.classList.remove("up");
+  else if (up && turn - y > 12) dock.classList.add("up");
+  else if (!up && y - turn > 24 && !dock.contains(document.activeElement)) dock.classList.remove("up");
+  last = y;
+};
+addEventListener("scroll", dockNow, { passive: true });
+document.addEventListener("focusin", (e) => { if (dock.contains(e.target)) dock.classList.add("up"); });
+$("[data-top]").addEventListener("click", () => setTimeout(() => $(".name").focus({ preventScroll: true }), 0));
+// with a mouse the icons swell as it passes, on small springs
+if (mouse && !calm) {
+  const icons = $$("a, button", dock).map((el) => ({ el, v: 1, s: 0, t: 1 }));
+  let live = false;
+  const step = () => {
+    let busy = false;
+    for (const i of icons) { i.s = (i.s + (i.t - i.v) * .14) * .7; i.v += i.s; if (Math.abs(i.s) + Math.abs(i.t - i.v) > .002) busy = true; else i.v = i.t; i.el.style.setProperty("--k", i.v.toFixed(3)); }
+    live = busy; if (busy) requestAnimationFrame(step);
+  };
+  const go = () => { if (!live) { live = true; requestAnimationFrame(step); } };
+  dock.addEventListener("pointermove", (e) => { for (const i of icons) { const b = i.el.getBoundingClientRect(), d = Math.abs(e.clientX - (b.left + b.width / 2)); i.t = 1 + .42 * Math.max(0, 1 - d / 130) ** 1.4; } go(); });
+  dock.addEventListener("pointerleave", () => { for (const i of icons) i.t = 1; go(); });
+  dock.addEventListener("pointerover", (e) => { const a = e.target.closest("a, button"); if (a && !a.contains(e.relatedTarget)) play("tick"); });
+}
+
+// ---------- sound: off until you switch it on, and remembered
+const speaker = $("[data-sound]");
+const show = () => speaker.setAttribute("aria-pressed", sound.on);
+show();
+speaker.addEventListener("click", async () => { await sound.set(!sound.on); show(); if (sound.on) play("bell"); });
+document.addEventListener("pointerdown", (e) => { if (e.target.closest("a, button, summary") && !e.target.closest("[data-sound]")) play("tap"); }, { passive: true });
+
+// ---------- cards: the picture you press travels to the top of its page. And the page is fetched as soon as you point at it
+const warm = (e) => {
+  const a = e.target.closest?.("a[data-morph]");
+  if (a && !a.dataset.warm) { a.dataset.warm = 1; document.head.append(make("link", { rel: "prefetch", href: a.href })); }
+};
+document.addEventListener("pointerover", warm, { passive: true });
+document.addEventListener("focusin", warm);
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-morph]"); if (a) { for (const old of $$("[data-shot]")) old.style.viewTransitionName = ""; const set = $(".set", a); set.dataset.shot = ""; set.style.viewTransitionName = "shot"; const top = $(".open-pic .set"); if (top) top.style.viewTransitionName = "none"; } });
+addEventListener("pageshow", (e) => { if (e.persisted) { const top = $(".open-pic .set"); if (top) top.style.viewTransitionName = ""; } });
+
+// ---------- the strip of builds: tabbing to a card brings it into view, whichever way the strip moves
+const track = $("[data-track]");
+if (track) {
+  const run = $(".run"), list = $("ul", track), dose = $(".dose i"), pinned = () => getComputedStyle(run).getPropertyValue("--pinned").trim() === "1";
+  const fill = () => { if (!pinned()) dose.style.scale = `${Math.max(1 / 9, (track.scrollLeft + track.clientWidth) / track.scrollWidth)} 1`; else dose.style.scale = ""; };
+  track.addEventListener("scroll", fill, { passive: true }); addEventListener("resize", fill, { passive: true }); fill();
+  const tab = () => { track.tabIndex = pinned() ? -1 : 0; }; tab(); addEventListener("resize", tab, { passive: true });
+  track.addEventListener("focusin", (e) => {
+    if (!pinned() || !e.target.matches("a:focus-visible")) return;
+    track.scrollLeft = 0;
+    const li = e.target.closest("li"), k = Math.min(1, (li.offsetLeft - list.firstElementChild.offsetLeft) / Math.max(1, list.offsetWidth - track.clientWidth));
+    requestAnimationFrame(() => scrollTo({ top: run.offsetTop + (run.offsetHeight - innerHeight) * (.04 + .92 * k), behavior: "instant" })); // the strip moves between 4% and 96% of its section (motion.css)
+  });
+}
+
+// ---------- with a mouse: light follows it across the glass
 if (mouse) {
   addEventListener("pointermove", (e) => {
     const pane = e.target.closest?.(".glass");
@@ -47,12 +115,6 @@ if (mouse) {
     pane.style.setProperty("--x", `${e.clientX - box.left}px`);
     pane.style.setProperty("--y", `${e.clientY - box.top}px`);
   }, { passive: true });
-  const board = $("[data-board]"), glow = make("i", { className: "glow" });
-  board.prepend(glow);
-  board.addEventListener("pointerover", (e) => {
-    const row = e.target.closest("tbody tr");
-    if (row) place(glow, row.offsetTop, row.offsetHeight, "--h");
-  });
 }
 
 // ---------- drawings that play once, when about a third of the screen has reached them. Ones already on screen stay as drawn
@@ -67,14 +129,14 @@ if (!calm) {
 }
 
 // ---------- a Copy button beside the email address, for computers with no mail app set up
-if (navigator.clipboard) {
+if (navigator.clipboard && $("[data-mail]")) {
   const mail = $("[data-mail]"), copy = make("button", { type: "button", className: "copy" }), word = new Text("Copy"), said = make("span", { className: "sr" });
   copy.append(word, make("span", { className: "sr", textContent: " email address" }));
   said.setAttribute("role", "status");
   mail.append(copy, said);
   copy.addEventListener("click", async () => {
     await navigator.clipboard.writeText($("a", mail).textContent);
-    word.data = "Copied";
+    word.data = "Copied"; play("pop");
     said.textContent = "Email address copied";
     setTimeout(() => { word.data = "Copy"; said.textContent = ""; }, 2400);
   });
@@ -83,16 +145,17 @@ if (navigator.clipboard) {
 // ---------- Ask Uzair: a native <dialog>, so focus, Escape and screen readers are handled by the browser
 const ask = $("#ask"), bubble = $("[data-bubble]", ask), pose = $("[data-pose]", ask);
 const answers = JSON.parse($("#ask-data").textContent);
-$("[data-ask]").addEventListener("click", () => { shut(); ask.showModal(); });
+document.addEventListener("click", (e) => { if (e.target.closest("[data-ask]") && !ask.open) { shut(); ask.showModal(); play("open"); } });
 ask.addEventListener("click", (e) => {
   if (e.target === ask && !inside(e) || e.target.closest("[data-close]")) return ask.close();
-  if (e.target.closest("a[href^='#']")) return ask.close();
+  if (e.target.closest("a[href^='/'], a[href^='#']")) return ask.close();
   const button = e.target.closest("[data-q]");
   if (!button) return;
   const { q, a, links: more, pose: p } = answers[button.dataset.q];
   const row = make("p"), title = make("p");
   title.append(make("b", { textContent: q }));
   for (const [text, href] of more) row.append(make("a", { textContent: text, href, ...(/^https?:/.test(href) ? { target: "_blank", rel: "noopener" } : href.endsWith(".pdf") ? { download: "" } : {}) }));
+  play("pop");
   bubble.replaceChildren(title, make("p", { textContent: a }), ...(more.length ? [row] : []));
   for (const b of $$("[data-q]", ask)) b.setAttribute("aria-pressed", b === button);
   const next = make("img", { src: `/img/ask-${p}.webp` });
@@ -107,6 +170,6 @@ function inside({ clientX: x, clientY: y }) {
 
 // ---------- the moving light comes last. Not for people who prefer less motion or are saving data
 if (!calm && !navigator.connection?.saveData) {
-  const begin = () => (window.requestIdleCallback || setTimeout)(() => import("./light.js").then((m) => m.start()));
+  const begin = () => (window.requestIdleCallback || setTimeout)(() => { import("./light.js").then((m) => m.start()); import("./guide.js"); });
   if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
 }
