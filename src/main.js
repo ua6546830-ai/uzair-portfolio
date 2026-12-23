@@ -51,7 +51,7 @@ const end = $(".sheet.last");
 const dockNow = () => {
   const y = scrollY, up = y < last;
   if ((y > last) !== (last > turn)) turn = last;
-  if (y < innerHeight * .6 || end.getBoundingClientRect().top < innerHeight * .8) dock.classList.remove("up");
+  if (y < innerHeight * .6 || end?.getBoundingClientRect().top < innerHeight * .8) dock.classList.remove("up");
   else if (up && turn - y > 12) dock.classList.add("up");
   else if (!up && y - turn > 24 && !dock.contains(document.activeElement)) dock.classList.remove("up");
   last = y;
@@ -231,6 +231,9 @@ function inside({ clientX: x, clientY: y }) {
 
 // ---------- the moving light comes last. Not for people who prefer less motion or are saving data
 if (!calm && !navigator.connection?.saveData) {
-  const begin = () => (window.requestIdleCallback || setTimeout)(() => { import("./light.js").then((m) => m.start()); import("./guide.js"); });
+  const begin = () => (window.requestIdleCallback || setTimeout)(() => { if (!end) return; import("./light.js").then((m) => m.start()); import("./guide.js"); });
   if (document.readyState === "complete") begin(); else addEventListener("load", begin, { once: true });
 }
+
+// ---------- the order builder, the form, the rating and Share
+import("./end.js");

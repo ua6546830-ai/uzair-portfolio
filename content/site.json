@@ -490,6 +490,10 @@
         "Some of it is public on my GitHub, including Nigahban. Ask me about any build and I will show you how it was made."
       ],
       [
+        "Can I order a website like this one?",
+        "Yes. Pick the parts you want in the order section near the end of the home page, and send the message to me on WhatsApp or by email. Ask for a plan and a price."
+      ],
+      [
         "Any expectations from us?",
         "Five. A latte with sugar and cream, a laptop, headphones, Claude (paid, obviously) and freedom of choice."
       ]
@@ -598,6 +602,10 @@
     "skills": [
       "celebrate",
       "Press one. They play notes, too."
+    ],
+    "order": [
+      "celebrate",
+      "Like it? Order one."
     ]
   },
   "skills": {
@@ -749,6 +757,103 @@
     "more": [
       "Scroll or swipe",
       "That's all nine. Next"
+    ]
+  },
+  "order": {
+    "heading": "Want a site like this one?",
+    "line": "Pick the parts. I'll write the message for you to send.",
+    "ask": [
+      [
+        "for",
+        "It is for",
+        "radio",
+        [
+          "Myself",
+          "A pharmacy or clinic",
+          "A health product",
+          "Something else"
+        ]
+      ],
+      [
+        "parts",
+        "I'd like",
+        "checkbox",
+        [
+          "A living character",
+          "A chat that answers from my own words",
+          "Music and sound",
+          "Stories of my work",
+          "A form that reaches my inbox"
+        ]
+      ],
+      [
+        "when",
+        "When",
+        "radio",
+        [
+          "This month",
+          "In 1 to 3 months",
+          "Just asking for now"
+        ]
+      ]
+    ],
+    "open": "I saw your portfolio and I'd like a website like it.",
+    "close": "Could you send me a plan and a price?",
+    "yours": "Your message"
+  },
+  "form": {
+    "heading": "Write to me",
+    "name": "Your name",
+    "reach": "Your email or phone",
+    "text": "Your message",
+    "send": "Send message",
+    "note": "I use this only to reply to you.",
+    "sent": "Sent. Thank you, I'll reply to you directly.",
+    "missing": "Please fill in all three boxes.",
+    "ready": "Your message is ready. One press sends it.",
+    "failed": "That didn't go through. Your message is safe here. Send it another way:"
+  },
+  "rate": {
+    "heading": "How is this website?",
+    "note": "Only I see your rating.",
+    "names": [
+      "Needs work",
+      "Fair",
+      "Good",
+      "Very good",
+      "Excellent"
+    ],
+    "send": "Send my rating",
+    "sent": "Thank you. I have your rating."
+  },
+  "privacy": {
+    "heading": "Privacy",
+    "line": "This site has no cookies, no adverts and no visitor tracking.",
+    "items": [
+      [
+        "When you write to me",
+        "The form sends your name, your email or phone and your message to my inbox. It travels through Vercel, which hosts this site, and Resend, an email service. I use it only to reply. If you pick WhatsApp or email, their own rules apply."
+      ],
+      [
+        "What stays on your device",
+        "Whether you switched the sound on, where the song was, your star rating, and that you have seen the opening screen. Clearing your browser data removes all of it."
+      ],
+      [
+        "The chat",
+        "Ask Uzair answers inside your browser, from my own words. Your questions are not sent anywhere."
+      ],
+      [
+        "Server records",
+        "Vercel keeps short technical records of requests, such as an IP address, as any web host does."
+      ],
+      [
+        "Links and demos",
+        "The tools I link to are separate sites. Please do not enter real patient details in any demo."
+      ],
+      [
+        "Remove your message",
+        "Email me and I will delete what you sent."
+      ]
     ]
   }
 }

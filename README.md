@@ -22,6 +22,7 @@ Everything you read on the site is in **`content/site.json`**. The home page, r�
 | Contact section, and how a WhatsApp message to you begins | `contact` |
 | Name and greeting of the chat | `ask` |
 | "Keep scrolling" buttons | `cue` |
+| Order builder, contact form, rating, privacy page | `order`, `form`, `rate`, `privacy` |
 | Résumé headline, summary and skills | `resume` |
 
 Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the résumé already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
@@ -84,6 +85,8 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `src/guide.js`, `src/mascot.js`, `scripts/rig.mjs` | The living mascot: where he stands, how he moves, and his joints. He is your own drawing, bent and blinked in the browser |
 | `src/chat.js`, `scripts/knowledge.mjs` | The chat. It searches this site's own words in the browser and sends nothing anywhere. `knowledge.mjs` turns the words above into its notes, so it updates with them |
 | `public/img/turn-*.webp` | The 3D pieces: 24 pictures in a row, turned by scrolling |
+| `src/end.js`, `api/message.js` | The order builder, the contact form, the rating and Share. The function emails the form and the rating to the owner once `RESEND_API_KEY` is set on Vercel. Until then the page hands the same words to WhatsApp or email |
+| `src/boot.js` | The opening screen: home page only, once per visit, never with reduced motion |
 | `src/sound.js`, `public/sounds/` | Sunny music that circles the listener, and short touches for taps, typing, replies and stories. Off until the visitor switches it on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |
 | `scripts/build.mjs` | Builds the pages |

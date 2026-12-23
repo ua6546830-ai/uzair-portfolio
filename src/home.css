@@ -224,3 +224,31 @@
 }
 @media (max-width: 22.4em) { .pads { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 43.74em) { .foot .cue { margin: var(--s4) auto 0; } }
+
+/* order one like this */
+.order { display: grid; gap: var(--s6); margin-top: var(--s6); } .order fieldset, .rate fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .order fieldset + fieldset { margin-top: var(--s5); }
+.order legend { padding: 0; margin-bottom: var(--s3); font: 500 1.375rem/1.2 var(--serif); }
+.pick { position: relative; display: inline-flex; margin: 0 8px 8px 0; } .pick input, .stars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 18px; border-radius: var(--r-full); background: rgba(255, 255, 255, .66); box-shadow: inset 0 0 0 1.5px rgba(35, 70, 201, .28); font-weight: 600; line-height: 1.2; }
+.pick input:checked + span { background: var(--cobalt); box-shadow: 0 10px 20px -12px rgba(35, 70, 201, .9); color: #fff; } .pick input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.note-out { align-self: start; padding: var(--s5); border-radius: 28px; background: var(--card); box-shadow: 0 24px 48px -30px rgba(16, 27, 59, .6), inset 0 0 0 1px rgba(255, 255, 255, .8); } .note-out .tag { margin: 0 0 var(--s3); text-align: center; font-size: var(--small); color: var(--ink-2); }
+.note-out .msg { max-width: 100%; margin: 0 0 var(--s5) auto; } .note-out .btn { padding-inline: 1.25rem; }
+@media (min-width: 56.25em) { .order { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s7); } }
+
+/* write to me */
+.write { margin-top: var(--s4); padding: var(--s5); } .write h3 { font-size: 1.875rem; } .boxes { display: grid; gap: var(--s4); margin: var(--s4) 0 var(--s5); }
+.boxes label { display: grid; gap: 6px; font-weight: 600; } .boxes :is(input, textarea) { width: 100%; min-height: 50px; padding: 12px 16px; border: 0; border-radius: 14px; background: rgba(239, 233, 221, .96); color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); box-shadow: inset 0 0 0 1.5px transparent; resize: vertical; }
+.boxes :is(input, textarea):focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; } .boxes [aria-invalid] { box-shadow: inset 0 0 0 3px #E0A9A0; } .boxes .trap { position: absolute; left: -9999px; }
+.write .acts p { margin: 0; } .write .acts a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; } .write .said:empty { display: none; } .write .said { margin: var(--s4) 0; font-weight: 600; } .write button:disabled { opacity: .6; }
+@media (min-width: 43.75em) { .boxes { grid-template-columns: 1fr 1fr; } .boxes .long { grid-column: 1 / -1; } .write { padding: var(--s6); } }
+
+/* rate the site */
+.rate { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid rgba(188, 201, 248, .28); } .rate legend { padding: 0; font: 500 1.5rem/1.2 var(--serif); } .stars { display: flex; margin: var(--s2) 0 0 -8px; }
+.stars label { position: relative; display: grid; place-items: center; width: 50px; height: 50px; color: var(--sky); } .stars .i { width: 34px; height: 34px; stroke-width: 1.4; } .stars .lit { color: #F2C14E; } .stars .lit .i { fill: currentColor; } .stars label:has(:focus-visible) { outline: 3px solid var(--sky); border-radius: 12px; }
+.rate .said { margin: 0; align-self: end; min-height: 50px; display: flex; align-items: center; } .rate .btn { flex: none; } [data-rate] [hidden], [data-write] [hidden], .rate[hidden], .write[hidden] { display: none; }
+.priv { max-width: 46rem; } .priv h2 { margin: var(--s6) 0 var(--s2); font-size: 1.625rem; }
+
+/* the opening screen */
+.veil { display: none; } .boot .veil { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: var(--navy); color: var(--paper); pointer-events: none; } .veil p { margin: var(--s4) 0 0; font: 500 1.75rem/1 var(--display); text-align: center; }
+.cap { position: relative; display: block; width: 11rem; height: 3.25rem; margin: auto; border-radius: 99px; overflow: hidden; background: rgba(188, 201, 248, .16); box-shadow: inset 0 0 0 1.5px rgba(188, 201, 248, .5), inset 0 10px 14px -8px rgba(255, 255, 255, .5); }
+.cap i { position: absolute; inset: 0; background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, #3F6DFF 50%, var(--paper) 50%); transform-origin: 0 50%; }

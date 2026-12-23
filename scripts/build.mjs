@@ -226,6 +226,13 @@ const wants = `<div class="wants"><div class="rx-slip"><h3>${h(C.wants.heading)}
 const questions = sheet("questions", "", `<div class="wrap side"><div><h2 id="questions-h">${h(C.faq.heading)}</h2>${turn("capsule", "under")}</div>
     <div class="faq">${C.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div></div><div class="wrap">${wants}</div>`);
 
+// ---------- order one: the visitor picks, the page writes the message (end.js), WhatsApp or email sends it
+const O = C.order, FORM = C.form, RATE = C.rate;
+const order = sheet("order", "tint", `<div class="wrap"><div class="intro wide"><h2 id="order-h">${h(O.heading)}</h2><p class="first">${h(O.line)}</p></div>
+  <form class="order" data-order data-open="${h(O.open)}" data-close-line="${h(O.close)}"><div class="picks">${O.ask.map(([key, label, type, items]) => `<fieldset><legend>${h(label)}</legend>${items.map((t, i) => `<label class="pick"><input type="${type}" name="${key}" value="${h(t)}"${type === "radio" && !i || type === "checkbox" && i < 2 ? " checked" : ""}><span>${h(t)}</span></label>`).join("")}</fieldset>`).join("")}</div>
+  <div class="note-out"><p class="tag" id="yours">${h(O.yours)}</p><p class="msg me-says" data-out aria-live="polite" aria-labelledby="yours">${h(O.open)} ${h(O.close)}</p>
+  <div class="acts"><a class="btn go" data-by="wa" href="${esc(person.whatsapp)}?text=${encodeURIComponent(smart(`${O.open} ${O.close}`))}" target="_blank" rel="noopener">Send on WhatsApp${NEW_TAB}</a><a class="btn" data-by="mail" href="mailto:${person.email}?subject=${encodeURIComponent("A website like yours")}&amp;body=${encodeURIComponent(smart(`${O.open} ${O.close}`))}">Send by email</a></div></div></form></div>`);
+
 const W = C.contact;
 const contact = `
 <section class="sheet navy last" id="contact" aria-labelledby="contact-h" data-guide="contact">
@@ -237,11 +244,18 @@ const contact = `
       <div class="glass blue"><h3>${h(W.hiring[0])}</h3><p>${h(W.hiring[1])}</p><div class="acts">${HAS_PDF ? link("Download résumé", PDF, "btn go") : link("Read my résumé", "/resume", "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
       <div class="glass blue"><h3>${h(W.freelance[0])}</h3><p>${h(W.freelance[1])}</p><div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a project")}${link("Email me", "email", "btn", " about a project")}</div></div>
     </div>
-    <address><span data-mail><a href="mailto:${esc(person.email)}">${h(person.email)}</a></span><span><a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a></span>${person.links.map((l) => link(l.label, l.url)).join("")}</address>
+    <form class="glass blue write" data-write hidden data-words="${esc(JSON.stringify(Object.fromEntries(["sent", "missing", "ready", "failed"].map((k) => [k, smart(FORM[k])]))))}"><h3>${h(FORM.heading)}</h3>
+      <div class="boxes"><label>${h(FORM.name)}<input name="name" type="text" autocomplete="name" maxlength="80" required></label><label>${h(FORM.reach)}<input name="reach" type="text" autocomplete="email" maxlength="120" required></label>
+      <label class="long">${h(FORM.text)}<textarea name="text" rows="4" maxlength="2000" required></textarea></label><label class="trap" aria-hidden="true">Leave this empty<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="acts"><button class="btn go" type="submit">${h(FORM.send)}</button><p>${h(FORM.note)} <a href="/privacy">Privacy</a></p></div><p class="said" data-said role="status"></p>
+      <div class="acts" data-other hidden><a class="btn go" data-by="wa" href="${esc(person.whatsapp)}" target="_blank" rel="noopener">Send on WhatsApp${NEW_TAB}</a><a class="btn" data-by="mail" href="mailto:${person.email}">Send by email</a></div></form>
+    <address><span data-mail><a href="mailto:${esc(person.email)}">${h(person.email)}</a></span><span><a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a></span>${person.links.map((l) => link(l.label, l.url)).join("")}<a href="/uzair-ahmad.vcf" download>Save my contact</a></address>
+    <form class="rate" data-rate hidden data-names="${h(RATE.names.join("|"))}" data-sent="${h(RATE.sent)}"><fieldset><legend>${h(RATE.heading)}</legend><div class="stars">${RATE.names.map((t, i) => `<label><input type="radio" name="stars" value="${i + 1}"><span class="sr">${i + 1} of 5, ${h(t)}</span>${I('<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/>')}</label>`).join("")}</div></fieldset>
+      <p class="said" data-said role="status">${h(RATE.note)}</p><button class="btn" type="submit" hidden>${h(RATE.send)}</button><a class="btn" data-by="wa" href="${esc(person.whatsapp)}" target="_blank" rel="noopener" hidden>${h(RATE.send)}${NEW_TAB}</a></form>
   </div>
 </section>`;
 const footer = `
-<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/resume">Résumé</a><a href="#top">Back to top</a></p></div></footer>`;
+<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/resume">Résumé</a><a href="/privacy">Privacy</a><button type="button" data-share hidden>Share</button><a href="#top">Back to top</a></p></div></footer>`;
 
 // ---------- case pages, one for each tool and each job
 const field = (title, body) => `<div class="field"><h3>${h(title)}</h3>${body}</div>`;
@@ -334,12 +348,16 @@ ${index ? `<meta name="description" content="${h(description)}">
 <link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css(...styles)}</style>`;
 
+// the opening screen: a capsule that fills while the page settles. Once per visit, under a second and a half, and never with reduced motion (boot.js)
+const veil = `<div class="veil" aria-hidden="true"><div><i class="cap"><i></i></i><p>${h(person.name)}</p></div></div>
+`;
 const page = ({ path, title, description, type, styles, main, more: extra = "" }) => `${head({ title, description, path, type, styles: ["tokens.css", "site.css", ...styles, "motion.css", "print.css"] })}
 <noscript><style>.ask-open, .dock { display: none; }</style></noscript>
 ${extra}
+${path === "/" ? '<script src="/boot.js"></script>' : ""}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+${path === "/" ? veil : ""}<a class="skip" href="#main">Skip to content</a>
 ${header}
 <main id="main">${whole(main)}
 </main>${footer}${dock}
@@ -349,7 +367,7 @@ ${header}
 </html>
 `;
 const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
-const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + skills + experience + more + training + questions + contact });
+const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + skills + experience + more + training + questions + order + contact });
 const cases = ORDER.map((slug) => { const c = casePage(slug); return [slug, page({ path: `/work/${slug}`, title: c.title, description: c.description, type: "article", styles: ["home.css", "case.css"], main: c.html,
   more: ldTag({ "@context": "https://schema.org", "@type": "CreativeWork", name: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } }) })]; });
 
@@ -380,6 +398,8 @@ ${block("Tools", T.tools.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join(
 </html>
 `;
 
+const privacy = page({ path: "/privacy", title: `Privacy: ${person.name}`, description: C.privacy.line, type: "website", styles: ["home.css", "case.css"], main: `
+<section class="sheet first-sheet" aria-labelledby="privacy-h"><div class="inner"><div class="wrap priv"><p class="back"><a href="/">Home</a></p><h1 id="privacy-h">${h(C.privacy.heading)}</h1><p class="first">${h(C.privacy.line)}</p>${C.privacy.items.map(([a, b]) => `<h2>${h(a)}</h2><p>${h(b)}</p>`).join("")}</div></div></section>` });
 const lost = `${head({ title: `Page not found: ${person.name}`, index: false, styles: ["tokens.css", "site.css"] })}
 </head>
 <body class="lost"><main class="wrap"><h1>That page is not here.</h1><p>The link may be old. Everything is on the home page.</p><div class="acts">${link("Go to the home page", "/", "btn go")}${link("Read my résumé", "/resume", "btn")}</div></main></body>
@@ -391,7 +411,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "resume"), { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 const write = (name, text) => writeFileSync(join(OUT, name), text);
-for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js"]) write(f, read("src", f));
+for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js", "end.js", "boot.js"]) write(f, read("src", f));
 const POSES = [...new Set(Object.values(G).map(([p]) => p))];
 write("rig.json", JSON.stringify(Object.fromEntries(POSES.map((p) => [p, toRig(p)]))));
 write("chat.json", JSON.stringify(knowledge(C, CASES, { plain, smart, href, count: { Builds: fill("{Builds}"), health: COUNT.health } })));
@@ -400,11 +420,13 @@ write("index.html", home);
 mkdirSync(join(OUT, "work"), { recursive: true });
 for (const [slug, html] of cases) write(`work/${slug}.html`, html);
 write("resume/index.html", resume);
+write("privacy.html", privacy);
+write("uzair-ahmad.vcf", ["BEGIN:VCARD", "VERSION:3.0", `N:${person.name.split(" ").reverse().join(";")};;;`, `FN:${person.name}`, "TITLE:Pharm.D", `EMAIL;TYPE=INTERNET:${person.email}`, `TEL;TYPE=CELL:${person.phone.replace(/\s/g, "")}`, `URL:${URL_}`, `URL:${person.links[0].url}`, "ADR;TYPE=WORK:;;;Karachi;;;Pakistan", "END:VCARD", ""].join("\r\n"));
 write("404.html", lost);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod></url>
-${["/resume", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
+${["/resume", "/privacy", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
