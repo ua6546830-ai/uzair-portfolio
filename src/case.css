@@ -1,6 +1,7 @@
 /* One page for each tool and each job: the title, the problem on navy, what was done, what it showed, and the next one. */
 .opener .inner { padding: 7rem 0 0; margin-top: -70px; }
 .opener { padding-bottom: clamp(5rem, 12vw, 7.5rem); }
+.back { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); } .back .hear { position: static; }
 .back a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .opener .wrap { display: grid; gap: var(--s4) var(--s8); }
 .opener h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); }

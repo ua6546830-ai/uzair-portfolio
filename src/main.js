@@ -169,7 +169,7 @@ for (const b of $$("[data-cue]")) {
     const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 340)); jump(from + (y - from) * (1 - (1 - k) ** 3)); if (k < 1) ride = requestAnimationFrame(step); };
     ride = requestAnimationFrame(step);
   };
-  const go = (k) => { const { top, room } = at(); settle(top + room * stops[Math.min(n - 1, Math.max(0, k))]); };
+  const go = (k) => { if (k !== here()) play("tick"); const { top, room } = at(); settle(top + room * stops[Math.min(n - 1, Math.max(0, k))]); };
   const here = () => Math.max(1, seen(at().p)) - 1;
   addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) cancelAnimationFrame(ride); }, { passive: true });
   track.addEventListener("click", (e) => { if (performance.now() - dragged < 60) { e.preventDefault(); e.stopPropagation(); } }, true); // letting go of a drag is not a press

@@ -58,9 +58,10 @@ const offer = (list) => { chips.replaceChildren(...list.map((q) => make("li", {}
 async function write(text, mine) {
   const b = put("them");
   if (calm) { b.textContent = text; return; }
+  let n = 0;
   for (const w of text.split(/(?<=\s)/)) {
     if (mine !== turn) { b.textContent = text; return; } // you asked something else: finish this one at once
-    b.append(w);
+    b.append(w); if (n++ % 2 === 0) play("keys", "soft");
     if (log.scrollHeight - log.scrollTop - log.clientHeight < 160) log.scrollTop = log.scrollHeight;
     await wait(/[.!?:]\s*$/.test(w) ? 190 : 34 + Math.random() * 44);
   }
@@ -73,7 +74,7 @@ export async function say(text) {
   put("me-says", text); play("send"); offer([]);
   said.textContent = "";
   if (!calm) { await wait(320); if (mine !== turn) return; const d = dots(); log.append(d); down(); await wait(620 + Math.min(700, r.a.join(" ").length * 3)); d.remove(); if (mine !== turn) return; }
-  for (const [i, a] of r.a.entries()) { if (i && !calm) { await wait(260); } if (mine !== turn) return; await write(a, mine); if (mine !== turn) return; }
+  for (const [i, a] of r.a.entries()) { if (i && !calm) { await wait(260); } if (mine !== turn) return; if (!i) play("ding"); else play("pop"); await write(a, mine); if (mine !== turn) return; }
   if (r.l?.length) log.append(make("p", { className: "acts-in" }, ...r.l.map(anchor)));
   if (r.h) log.append(make("p", { className: "from" }, "Found in ", anchor(r.h)));
   down(); offer(r.n || []);
@@ -81,7 +82,7 @@ export async function say(text) {
 }
 form.addEventListener("submit", (e) => { e.preventDefault(); const t = input.value; input.value = ""; ready(); say(t); });
 chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const next = b.textContent; (mouse ? input : log).focus({ preventScroll: true }); say(next); });
-const ready = () => { send.disabled = !input.value.trim(); }; input.addEventListener("input", ready); ready();
+const ready = () => { send.disabled = !input.value.trim(); }; input.addEventListener("input", () => { ready(); play("keys"); }); ready();
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 offer(starters);
 if (mouse) input.focus();

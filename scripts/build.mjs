@@ -266,7 +266,7 @@ ${c.numbers || c.builds ? `<section class="sheet" aria-labelledby="out-h"><div c
   ${c.builds ? `${c.numbers ? '<h3 class="made">Built along the way</h3>' : ""}<ul class="builds still" role="list">${c.builds.map((b) => strip(byName(b)).replace(/<li id="[^"]*"/, "<li")).join("")}</ul>` : ""}</div></div></section>` : ""}`;
   return { title: p ? `${p.name}: case study by ${person.name}` : `${c.title}: ${person.name}`, description: p ? `${p.short} ${p.limit}` : `${c.line} ${x.role}, ${x.org.replace(/, Karachi$/, "")}.`, html: `
 <section class="sheet first-sheet opener" aria-labelledby="case-h" data-guide="case"><div class="inner"><div class="wrap">
-  <p class="back"><a href="/#${p ? "work" : "experience"}">${p ? "All work" : "All experience"}</a></p>
+  <p class="back"><a href="/#${p ? "work" : "experience"}">${p ? "All work" : "All experience"}</a><button class="glass hear" type="button" aria-pressed="false" data-sound>${SOUND}<span>Sound</span></button></p>
   <div class="open-say">${openers[0]}${openers[1]}${openers[2]}</div><div class="open-pic">${openers[3]}${openers[4] ? `<p class="cap">${openers[4]}</p>` : ""}</div>
 </div></div></section>${body}
 <section class="sheet navy last next" id="next" aria-labelledby="next-h"><div class="wrap"><a class="whole" href="/work/${next}" data-morph><div><p>Next</p><h2 id="next-h">${h(n.title)}</h2><p>${h(n.small)}</p></div>${n.pic}</a>
@@ -375,6 +375,7 @@ ${block("Certificates", `<ul>${T.certificates.map((c) => `<li>${h(c.name)} (${h(
 ${block("Skills", R.skills.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join(""))}
 ${block("Tools", T.tools.map(([k, v]) => `<p><b>${h(k)}:</b> ${h(v)}</p>`).join(""))}`)}
 </main>
+<script src="/sound.js" type="module"></script>
 </body>
 </html>
 `;
