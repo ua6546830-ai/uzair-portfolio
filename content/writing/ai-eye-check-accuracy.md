@@ -18,6 +18,8 @@ To use a test you have to choose a cut-off. At the cut-off I plan to use, this i
 - Of every 100 eyes that need a specialist, about 76 are caught and about 24 are missed.
 - Of every 10 eyes that do not need a specialist, about 1 is flagged anyway.
 
+![Chart of 100 eyes that need a specialist: 76 caught and 24 missed](/og/ai-eye-check-accuracy.jpg 1200x630)
+
 ## What would that look like at a pharmacy counter?
 
 Here is a worked example. The 10% is my assumption, to keep the sums simple.

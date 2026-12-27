@@ -8,3 +8,4 @@
 @media (max-width: 43.74em) { .prose thead { display: none; } .prose tr { display: block; padding: var(--s3) 0; border-bottom: 1px solid var(--line); } .prose td { display: block; padding: 2px 0; border: 0; } .prose td:first-child { font-weight: 600; } }
 @media (min-width: 43.75em) { .reads a { grid-template-columns: 10rem 1fr; } .reads .kind { grid-row: span 2; padding-top: .3em; } }
 .first-sheet:has(.art-top) .wrap { padding-bottom: var(--s9); } .art-top .by { position: relative; } .back + .art-top { margin-top: var(--s4); }
+.prose figure { margin-top: var(--s6); } .prose figure img { width: 100%; height: auto; border-radius: 14px; } .prose figure + h2 { margin-top: var(--s6); }

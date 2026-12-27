@@ -3,7 +3,7 @@
 import { articles, markdown } from "./writing.mjs";
 import { knowledge } from "./knowledge.mjs";
 import { web, paper as cvPaper } from "./cv.mjs";
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DRAWING, icon, ring, eyesGrid, gauge } from "./drawings.mjs";
@@ -329,7 +329,7 @@ const data = (all, name) => `url(data:image/webp;base64,${readFileSync(join(ROOT
 const css = (...files) => files.map((f) => read("src", f)).join("\n").replace(/url\(\/img\/(light-\w+)\.webp\)/g, data).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};])\s*/g, "$1")
   // move.js reads these copies in browsers that drop the originals
   .replace(/(?<![(\w-])(animation-timeline|animation-range|view-timeline):\s*([^;}]+)/g, (all, k, v) => `${all};${{ "animation-timeline": "--tl", "animation-range": "--rg", "view-timeline": "--vt" }[k]}:${v}`);
-const head = ({ title, description, path, type = "profile", index = true, styles }) => `<!doctype html>
+const head = ({ title, description, path, type = "profile", index = true, styles, share, say }) => `<!doctype html>
 <html lang="${site.lang}" id="top">
 <head>
 <meta charset="utf-8">
@@ -343,11 +343,11 @@ ${index ? `<meta name="description" content="${h(description)}">
 <meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(description)}">
 <meta property="og:url" content="${URL_}${path}">
-<meta property="og:image" content="${URL_}/og.jpg">
+<meta property="og:image" content="${URL_}${share || "/og.jpg"}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${h(`${person.name}, a pharmacist who plans brands and ships the software behind them`)}">
+<meta property="og:image:alt" content="${h(say || `${person.name}, a pharmacist who plans brands and ships the software behind them`)}">
 <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="${site.themeColor}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -360,7 +360,7 @@ ${index ? `<meta name="description" content="${h(description)}">
 // the opening screen: a capsule that fills while the page settles. Once per visit, under a second and a half, and never with reduced motion (boot.js)
 const veil = `<div class="veil" aria-hidden="true"><div><i class="cap"><i></i></i><p>${h(person.name)}</p></div></div>
 `;
-const page = ({ path, title, description, type, styles, main, more: extra = "" }) => `${head({ title, description, path, type, styles: ["tokens.css", "site.css", ...styles, "motion.css", "print.css"] })}
+const page = ({ path, title, description, type, styles, main, more: extra = "", share, say }) => `${head({ title, description, path, type, share, say, styles: ["tokens.css", "site.css", ...styles, "motion.css", "print.css"] })}
 <noscript><style>.ask-open, .dock { display: none; }</style></noscript>
 ${extra}
 <script src="/move.js"></script>${path === "/" ? '<script src="/boot.js"></script>' : ""}
@@ -392,8 +392,9 @@ const READS = articles(join(ROOT, "content/writing")), day = (d) => new Date(d).
 const author = { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/`, sameAs: person.links.map((l) => l.url) };
 const crumbs = (...list) => ({ "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...list].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${URL_}${u}` })) });
 const titleOf = (u) => { const a = READS.find((x) => u === `/writing/${x.slug}`); if (a) return a.title; if (u === "/portfolio") return "All my work and services"; const s = u.replace("/work/", ""); if (!ORDER.includes(s)) throw new Error(`writing: nothing at ${u}`); return `${nameOf(s).title}: case study`; };
-const reads = READS.map((a) => [a.slug, page({ path: `/writing/${a.slug}`, title: a.search, description: a.short, type: "article", styles: ["home.css", "case.css", "writing.css"],
-  more: ldTag({ "@context": "https://schema.org", "@graph": [{ "@type": "Article", "@id": `${URL_}/writing/${a.slug}#article`, headline: a.title, description: a.short, articleSection: a.topic, wordCount: a.words, inLanguage: site.lang, datePublished: a.date, dateModified: a.updated || a.date, image: `${URL_}/og.jpg`, mainEntityOfPage: `${URL_}/writing/${a.slug}`, author, publisher: author }, crumbs(["Writing", "/writing"], [a.title, `/writing/${a.slug}`])] }),
+const cardOf = (a) => (existsSync(join(ROOT, `public/og/${a.slug}.jpg`)) ? `/og/${a.slug}.jpg` : "/og.jpg"); // scripts/cards.mjs makes them
+const reads = READS.map((a) => [a.slug, page({ share: cardOf(a), say: a.title, path: `/writing/${a.slug}`, title: a.search, description: a.short, type: "article", styles: ["home.css", "case.css", "writing.css"],
+  more: ldTag({ "@context": "https://schema.org", "@graph": [{ "@type": "Article", "@id": `${URL_}/writing/${a.slug}#article`, headline: a.title, description: a.short, articleSection: a.topic, wordCount: a.words, inLanguage: site.lang, datePublished: a.date, dateModified: a.updated || a.date, image: URL_ + cardOf(a), mainEntityOfPage: `${URL_}/writing/${a.slug}`, author, publisher: author }, crumbs(["Writing", "/writing"], [a.title, `/writing/${a.slug}`])] }),
   main: `
 <section class="sheet first-sheet" aria-labelledby="art-h" data-guide="article"><div class="inner"><div class="wrap"><p class="back"><a href="/writing">All writing</a></p><div class="art-top"><h1 id="art-h">${tie(h(a.title))}</h1><p class="first">${h(a.short)}</p><p class="by">By <a href="/">${h(person.name)}</a>, Pharm.D. <time datetime="${a.date}">${day(a.date)}</time>. ${Math.max(2, Math.round(a.words / 220))} minute read.</p></div></div></div></section>
 <section class="sheet tint" aria-label="Article"><div class="inner"><div class="wrap"><article class="prose">${markdown(a.body, h)}</article></div></div></section>
@@ -471,3 +472,10 @@ write("site.webmanifest", JSON.stringify({ name: person.name, short_name: "Uzair
 const left = [home, cv, lost, shelf, ...cases.map((c) => c[1]), ...reads.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
 if (left.length) throw new Error(`unfilled counts: ${left}`);
 console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB; ${cases.length} case pages)`);
+
+// ---------- tell Bing and the search engines that share its list (IndexNow) that the pages changed. Only when Vercel publishes the real site
+if (process.env.VERCEL_ENV === "production") {
+  const key = readdirSync(join(ROOT, "public")).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))?.slice(0, -4), urlList = readFileSync(join(OUT, "sitemap.xml"), "utf8").match(/(?<=<loc>)[^<]+/g);
+  let said; try { said = (await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: new URL(URL_).host, key, keyLocation: `${URL_}/${key}.txt`, urlList }), signal: AbortSignal.timeout(8000) })).status; } catch (e) { said = e.name; }
+  write("indexnow.txt", `${new Date().toISOString()} sent ${urlList.length} pages, answer ${said}\n`); // 200 or 202 means accepted
+}

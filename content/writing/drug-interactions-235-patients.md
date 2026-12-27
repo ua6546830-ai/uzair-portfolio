@@ -17,6 +17,8 @@ I was one of eight authors on a study that counted them. We looked at 235 patien
 - The more medicines a patient was prescribed, the more likely an interaction was (p < 0.001).
 - Patients aged 65 or over, and patients with several conditions, had more interactions and more severe ones.
 
+![Chart of 235 patients as dots: 184 had a possible drug interaction](/og/drug-interactions-235-patients.jpg 1200x630)
+
 ## Does that mean 78% of patients were harmed?
 
 No, and this is the part people get wrong. We counted potential interactions. That means a checker flagged the combination on paper. We did not measure how many patients were hurt.

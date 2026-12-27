@@ -21,6 +21,8 @@ Look for five things: who was studied, what they were given, what it was compare
 
 "30% lower risk" can mean a fall from 10% to 7%, or from 1% to 0.7%. Those are very different for a patient. Show the real rates next to the relative number. A doctor will check, and trust lost there does not come back.
 
+![Two bar pairs: 10% falling to 7%, and 1% falling to 0.7%. Both are 30% lower risk](/og/how-to-build-a-detail-aid.jpg 1200x630)
+
 ## 4. Give each page one job
 
 One page for the patient type. One for the evidence. One for the dose. One for safety. When a page tries to do two jobs, the representative skips it.

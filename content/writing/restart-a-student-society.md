@@ -31,6 +31,8 @@ We ran CPR and first aid training. I had qualified as a CPR Master Trainer, so I
 
 Students trained, volunteers, registrants, online reach (100k+ across Facebook and Instagram). If you do not count at the time, you will be guessing when you write the report, and the next team will have nothing to build on.
 
+![Uzair Ahmad receiving the gold medal on stage at the Federal Urdu University Alumni Dinner 2026](/img/gold-day.webp 1120x698)
+
 The university gave me a gold medal for extracurricular activities in 2026. It has one name on it. The work had more than sixty.
 
 The full story is here: [read the case study](/work/fuuast-pharmacy-society)

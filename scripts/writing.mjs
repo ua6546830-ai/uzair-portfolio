@@ -11,6 +11,7 @@ export function markdown(text, h) {
     if (b.startsWith("## ")) return `<h2 id="${slugOf(b.slice(3))}">${inline(b.slice(3), h)}</h2>`;
     if (/^- /.test(b)) return `<ul>${li(/^- /)}</ul>`;
     if (/^\d+\. /.test(b)) return `<ol>${li(/^\d+\. /)}</ol>`;
+    const im = b.match(/^!\[(.+?)\]\((\S+) (\d+)x(\d+)\)$/); if (im) return `<figure><img src="${im[2]}" alt="${h(im[1])}" width="${im[3]}" height="${im[4]}" loading="lazy"></figure>`;
     if (b.startsWith("|")) { const [top, , ...rows] = L.map(cells); return `<table><thead><tr>${top.map((c) => `<th scope="col">${inline(c, h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${h(top[i])}">${inline(c, h)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
     return `<p>${inline(L.join(" "), h)}</p>`;
   }).join("\n");
