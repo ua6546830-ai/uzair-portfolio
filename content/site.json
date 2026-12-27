@@ -1,7 +1,7 @@
 {
   "site": {
     "url": "https://uzair-portfolio-murex.vercel.app",
-    "title": "Uzair Ahmad, Pharm.D: pharma brands and health software",
+    "title": "Uzair Ahmad, Pharm.D, Karachi: pharma marketing and health tools",
     "description": "Pharm.D graduate and IBA-trained marketer in Karachi. Plans pharma brands and builds AI-backed healthcare tools. Open to full-time and freelance work.",
     "lang": "en-GB",
     "themeColor": "#EFE9DD",
@@ -601,6 +601,14 @@
     "questions": [
       "present",
       "Something else? Press me and ask."
+    ],
+    "writing": [
+      "tablet",
+      "Short reads. The first one has the proof."
+    ],
+    "article": [
+      "tablet",
+      "Settle in. It takes a few minutes."
     ],
     "case": [
       "point-right",

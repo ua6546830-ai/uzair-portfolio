@@ -88,6 +88,7 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `public/img/turn-*.webp` | The 3D pieces: 24 pictures in a row, turned by scrolling |
 | `src/end.js`, `api/message.js` | The order builder, the contact form, the rating and Share. The function emails the form and the rating to the owner once `RESEND_API_KEY` is set on Vercel. Until then the page hands the same words to WhatsApp or email |
 | `src/move.js` | Runs first on every page. Remembers the Motion button, and makes the scroll scenes work in browsers that lack scroll-driven animations |
+| `content/writing/*.md`, `scripts/writing.mjs`, `src/writing.css` | Articles at `/writing`. Add a file with the same first lines and it gets a page, a place in the list, the sitemap, `llms.txt` and article data for search engines |
 | `src/boot.js` | The opening screen: first page only, once per visit, never with reduced motion |
 | `src/sound.js`, `public/sounds/` | Sunny music that circles the listener, and short touches for taps, typing, replies and stories. Off until the visitor switches it on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |

@@ -97,6 +97,7 @@ function engine(report) {
 export function start() {
   const canvases = [...document.querySelectorAll("canvas[data-light]")], given = new Set();
   const report = (id, shown) => canvases[id].classList.toggle("on", shown);
+  if (!canvases.length) return; // some pages have no light
   const apart = "Worker" in window && "transferControlToOffscreen" in canvases[0];
   let order;
   if (apart) {

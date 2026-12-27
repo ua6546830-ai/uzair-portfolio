@@ -1,5 +1,6 @@
 // Builds the static site: content/site.json + src/ + public/  ->  dist/
 // node scripts/build.mjs        (no dependencies; Node 18+)
+import { articles, markdown } from "./writing.mjs";
 import { knowledge } from "./knowledge.mjs";
 import { web, paper as cvPaper } from "./cv.mjs";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
@@ -89,7 +90,7 @@ const sheet = (id, cls, body, key = id) => `
 
 // ---------- the bars: top, phone menu, and the glass bar at the bottom
 const NAV = [["Work", "/portfolio#work"], ["Services", "/portfolio#services"], ["Strengths", "/portfolio#skills"], ["Experience", "/portfolio#experience"], ["Education", "/portfolio#education"], ["Contact", "/portfolio#contact"]];
-const MENU = [...NAV.slice(0, 4), ["More builds", "/portfolio#more"], NAV[4], ["Questions", "/portfolio#questions"], NAV[5], ["CV", "/"]];
+const MENU = [...NAV.slice(0, 4), ["More builds", "/portfolio#more"], NAV[4], ["Questions", "/portfolio#questions"], NAV[5], ["Writing", "/writing"], ["CV", "/"]];
 const SOUND = `${I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/>')}`;
 // on the CV, Experience and Education point to its own sections
 const here = (path, u) => (path === "/" ? u.replace("/portfolio#experience", "#cv-work").replace("/portfolio#education", "#cv-learn") : u);
@@ -259,7 +260,7 @@ const contact = `
   </div>
 </section>`;
 const footer = `
-<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/">CV</a><a href="/privacy">Privacy</a><button type="button" data-share hidden>Share</button><a href="#top">Back to top</a></p></div></footer>`;
+<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/">CV</a><a href="/writing">Writing</a><a href="/privacy">Privacy</a><button type="button" data-share hidden>Share</button><a href="#top">Back to top</a></p></div></footer>`;
 
 // ---------- case pages, one for each tool and each job
 const field = (title, body) => `<div class="field"><h3>${h(title)}</h3>${body}</div>`;
@@ -311,7 +312,9 @@ const ld = {
       address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
       alumniOf: T.degrees.slice(0, 2).map((g) => thing("CollegeOrUniversity", g.org)),
       hasCredential: [...T.degrees.slice(0, 2), T.certificates[0]].map((g) => ({ "@type": "EducationalOccupationalCredential", name: g.name, recognizedBy: thing(g === T.certificates[0] ? "Organization" : "CollegeOrUniversity", g.org) })),
-      knowsAbout: ["Pharmaceutical marketing", "Brand planning", "Healthcare marketing", "Digital health", "Generative AI"],
+      knowsAbout: ["Pharmaceutical marketing", "Brand planning", "Healthcare marketing", "Digital health", "Generative AI", "Drug-drug interactions", "Antimicrobial resistance"],
+      award: ["Gold medal for extracurricular activities, Federal Urdu University, 2026", "1st position, project presentation (AMR Pulse), Microorganisms International Day 2026", "National finalist (BP Passport), Alibaba Cloud AI Hackathon Pakistan 2026"],
+      subjectOf: { "@type": "ScholarlyArticle", name: "A Study of Drug-Drug Interactions Among Patients Receiving Multidrug Therapy in the Internal Medicine Unit", url: "https://doi.org/10.62019/tfknsv74", datePublished: "2025-06-21", isPartOf: { "@type": "Periodical", name: "Journal of Medical & Health Sciences Review" } },
       sameAs: person.links.map((l) => l.url) },
     { "@type": "ProfilePage", "@id": `${URL_}/#profile`, url: `${URL_}/`, name: site.title, description: site.description, inLanguage: site.lang, dateModified: site.updated, mainEntity: { "@id": `${URL_}/#person` } },
     { "@type": "WebSite", "@id": `${URL_}/#site`, url: `${URL_}/`, name: person.name, inLanguage: site.lang, publisher: { "@id": `${URL_}/#person` } },
@@ -376,12 +379,30 @@ const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x).rep
 const [who, profile, website, ...rest] = ld["@graph"];
 const home = page({ path: "/portfolio", title: `Work and services: ${person.name}`, description: site.description, styles: ["home.css"], more: ldTag({ ...ld, "@graph": rest }), main: hero + plainWords + work + services + skills + experience + more + training + questions + order + contact });
 const cases = ORDER.map((slug) => { const c = casePage(slug); return [slug, page({ path: `/work/${slug}`, title: c.title, description: c.description, type: "article", styles: ["home.css", "case.css"], main: c.html,
-  more: ldTag({ "@context": "https://schema.org", "@type": "CreativeWork", name: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } }) })]; });
+  more: ldTag({ "@context": "https://schema.org", "@graph": [{ "@type": "Article", headline: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, mainEntityOfPage: `${URL_}/work/${slug}`, image: `${URL_}/og.jpg`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } },
+    { "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ["Work", "/portfolio"], [plain(c.title), `/work/${slug}`]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${URL_}${u}` })) }] }) })]; });
 
 // the CV: its words are in content/cv.json, its two layouts (screen and paper) in cv.mjs
 const V = JSON.parse(read("content/cv.json")), kit = { person, site, h, img, lit, link, sheet, tie, pdf: PDF };
 for (const l of V.lens.items) for (const [list, all] of [[l.jobs, V.jobs.map((j) => j.id)], [l.skills, V.skills.map(([k]) => k)]]) for (const x of list) if (!all.includes(x)) throw new Error(`cv.json: "${l.label}" points to "${x}", which is not there`);
 const cv = page({ path: "/", title: site.title, description: V.about, styles: ["home.css", "case.css", "cv.css"], more: ldTag({ ...ld, "@graph": [who, { ...profile, description: V.about }, website] }) + '<script src="/cv.js" type="module"></script>', main: web(V, kit) });
+
+// ---------- articles
+const READS = articles(join(ROOT, "content/writing")), day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const author = { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/`, sameAs: person.links.map((l) => l.url) };
+const crumbs = (...list) => ({ "@type": "BreadcrumbList", itemListElement: [["Home", "/"], ...list].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${URL_}${u}` })) });
+const titleOf = (u) => { const a = READS.find((x) => u === `/writing/${x.slug}`); if (a) return a.title; if (u === "/portfolio") return "All my work and services"; const s = u.replace("/work/", ""); if (!ORDER.includes(s)) throw new Error(`writing: nothing at ${u}`); return `${nameOf(s).title}: case study`; };
+const reads = READS.map((a) => [a.slug, page({ path: `/writing/${a.slug}`, title: a.search, description: a.short, type: "article", styles: ["home.css", "case.css", "writing.css"],
+  more: ldTag({ "@context": "https://schema.org", "@graph": [{ "@type": "Article", "@id": `${URL_}/writing/${a.slug}#article`, headline: a.title, description: a.short, articleSection: a.topic, wordCount: a.words, inLanguage: site.lang, datePublished: a.date, dateModified: a.updated || a.date, image: `${URL_}/og.jpg`, mainEntityOfPage: `${URL_}/writing/${a.slug}`, author, publisher: author }, crumbs(["Writing", "/writing"], [a.title, `/writing/${a.slug}`])] }),
+  main: `
+<section class="sheet first-sheet" aria-labelledby="art-h" data-guide="article"><div class="inner"><div class="wrap"><p class="back"><a href="/writing">All writing</a></p><div class="art-top"><h1 id="art-h">${tie(h(a.title))}</h1><p class="first">${h(a.short)}</p><p class="by">By <a href="/">${h(person.name)}</a>, Pharm.D. <time datetime="${a.date}">${day(a.date)}</time>. ${Math.max(2, Math.round(a.words / 220))} minute read.</p></div></div></div></section>
+<section class="sheet tint" aria-label="Article"><div class="inner"><div class="wrap"><article class="prose">${markdown(a.body, h)}</article></div></div></section>
+<section class="sheet navy last" aria-labelledby="also-h"><div class="wrap"><h2 id="also-h">Read next</h2><p class="also">${a.links.map((u) => `<a href="${u}">${h(titleOf(u))}</a>`).join("")}</p><div class="acts">${link("See my CV", "/", "btn go")}<a class="btn" href="/portfolio#contact">Get in touch</a></div></div></section>` })]);
+const shelf = page({ path: "/writing", title: `Writing on pharma marketing and health AI: ${person.name}`, description: "Case studies and articles on pharma marketing, drug interactions and safe health AI, by a Pharm.D graduate in Karachi.", type: "website", styles: ["home.css", "case.css", "writing.css"],
+  more: ldTag({ "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": `${URL_}/writing#page`, name: `Writing by ${person.name}`, url: `${URL_}/writing`, author, hasPart: READS.map((a) => ({ "@type": "Article", headline: a.title, url: `${URL_}/writing/${a.slug}` })) }, crumbs(["Writing", "/writing"])] }),
+  main: `
+<section class="sheet first-sheet" aria-labelledby="writing-h" data-guide="writing"><div class="inner"><div class="wrap"><p class="back"><a href="/">Home</a></p><div class="art-top"><h1 id="writing-h">Writing</h1><p class="first">Pharma marketing, patient safety and health tools, with the limits left in.</p></div>
+  <ul class="reads" role="list">${READS.map((a) => `<li><a href="/writing/${a.slug}"><p class="kind">${h(a.topic)}</p><h2>${h(a.title)}</h2><p>${h(a.short)}</p></a></li>`).join("")}</ul></div></div></section>` });
 
 const privacy = page({ path: "/privacy", title: `Privacy: ${person.name}`, description: C.privacy.line, type: "website", styles: ["home.css", "case.css"], main: `
 <section class="sheet first-sheet" aria-labelledby="privacy-h"><div class="inner"><div class="wrap priv"><p class="back"><a href="/">Home</a></p><h1 id="privacy-h">${h(C.privacy.heading)}</h1><p class="first">${h(C.privacy.line)}</p>${C.privacy.items.map(([a, b]) => `<h2>${h(a)}</h2><p>${h(b)}</p>`).join("")}</div></div></section>` });
@@ -407,12 +428,15 @@ mkdirSync(join(OUT, "work"), { recursive: true });
 for (const [slug, html] of cases) write(`work/${slug}.html`, html);
 if (process.env.PAPER) write("paper.html", cvPaper(V, kit)); // only for print.mjs
 write("privacy.html", privacy);
+write("writing.html", shelf);
+mkdirSync(join(OUT, "writing"), { recursive: true });
+for (const [slug, html] of reads) write(`writing/${slug}.html`, html);
 write("uzair-ahmad.vcf", ["BEGIN:VCARD", "VERSION:3.0", `N:${person.name.split(" ").reverse().join(";")};;;`, `FN:${person.name}`, "TITLE:Pharm.D", `EMAIL;TYPE=INTERNET:${person.email}`, `TEL;TYPE=CELL:${person.phone.replace(/\s/g, "")}`, `URL:${URL_}`, `URL:${person.links[0].url}`, "ADR;TYPE=WORK:;;;Karachi;;;Pakistan", "END:VCARD", ""].join("\r\n"));
 write("404.html", lost);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod></url>
-${["/portfolio", "/privacy", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
+${["/portfolio", "/writing", ...READS.map((a) => `/writing/${a.slug}`), ...ORDER.map((x) => `/work/${x}`), "/privacy"].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
@@ -424,6 +448,9 @@ ${plain(H.lede)}
 
 ## Work
 ${builds.map((b) => `- ${b.name} (${b.stage}): ${plain(b.line)}${b.evidence ? ` Evidence: ${plain(b.evidence)} Limits: ${plain(b.limits)}` : ""}${b.url ? ` ${b.url}` : ""}`).join("\n")}
+
+## Writing
+${READS.map((a) => `- ${a.title}: ${a.short} ${URL_}/writing/${a.slug}`).join("\n")}
 
 ## Experience
 ${E.items.map((x) => `- ${x.role}, ${x.org} (${x.when}): ${x.points.join(" ")} Story: ${URL_}/work/${x.slug}`).join("\n")}
@@ -441,6 +468,6 @@ ${person.links.map((l) => `- ${l.label}: ${l.url}`).join("\n")}
 `);
 write("site.webmanifest", JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
 
-const left = [home, cv, lost, ...cases.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
+const left = [home, cv, lost, shelf, ...cases.map((c) => c[1]), ...reads.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
 if (left.length) throw new Error(`unfilled counts: ${left}`);
 console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB; ${cases.length} case pages)`);
