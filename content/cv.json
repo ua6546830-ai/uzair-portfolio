@@ -45,6 +45,10 @@
     "found": 184, "of": 235, "share": "78.3%",
     "doi": "https://doi.org/10.62019/tfknsv74"
   },
+  "awards": [
+    { "prize": "1st position", "name": "AMR Pulse", "event": "World Microbiology Day, American Society for Microbiology (ASM) and PSM", "line": "Compares what a bacterium's genes predict with the lab result. Demo with made-up samples.", "url": "https://amr-pulse-1e1l.vercel.app" },
+    { "prize": "National finalist", "name": "BP Passport", "event": "Alibaba Cloud AI Hackathon", "line": "Turns one blood pressure reading and four answers into a heart score. Concept, not a validated test.", "url": "https://bppassportmvp.lovable.app" }
+  ],
   "brands": [
     ["Oct 2025", "Salukast (montelukast)", "Team Head", "Brand contest: positioning, differentiation and promotional content."],
     ["Sep 2024", "NASA Space Apps Challenge", "Team Head", "Sustainable biofuel research and pitch."],
@@ -54,7 +58,7 @@
   "tools": [
     { "name": "Nigahban", "stage": "Prototype", "img": "nigahban-result", "look": "cobalt", "tint": "#2346C9", "line": "Diabetic eye check for pharmacy counters. Internal test on 7,026 photos: AUC 0.91.", "page": "/work/nigahban", "url": "https://nigahban.vercel.app" },
     { "name": "AMR-Shield PK", "stage": "Demo", "img": "amrshield-warning", "look": "amber", "tint": "#F1E3C4", "line": "Shows doctors a patient's past antibiotics. Made-up patients.", "page": "/work/amr-shield-pk", "url": "https://amrshieldpk.netlify.app" },
-    { "name": "Samjha Rx", "stage": "Prototype", "img": "card-samjha", "look": "day", "tint": "#CFE5E1", "line": "Explains prescriptions in English, Urdu or Roman Urdu.", "page": "", "url": "https://samjha-rx.vercel.app" }
+    { "name": "Samjha Rx", "stage": "Prototype", "img": "card-samjha", "look": "day", "tint": "#CFE5E1", "line": "Explains prescriptions in English, Urdu or Roman Urdu.", "page": "", "web": true, "url": "https://samjha-rx.vercel.app" }
   ],
   "note": "Built with AI coding tools. None is a medical device.",
   "education": [
@@ -63,11 +67,29 @@
     { "logo": "logo-dj", "name": "HSC Pre-Medical", "org": "DJ Sindh Govt. Science College", "when": "2019 – 2021" }
   ],
   "certificates": [
-    { "logo": "logo-google", "name": "Google Project Management", "org": "Professional Certificate, Coursera, 2024" },
-    { "logo": "logo-ned", "name": "Cybersecurity and Ethical Hacking", "org": "NED University, in progress" },
-    { "logo": "logo-aku", "name": "CPR Master Trainer", "org": "Aga Khan University programme" },
-    { "logo": "logo-lp", "name": "Generative AI for Marketing Automation", "org": "Learn Prompting, 2024" },
-    { "logo": "logo-pcsir", "name": "HPLC Techniques and Applications", "org": "PCSIR workshop, 2024" }
+    { "group": "Marketing and design", "items": [
+      { "logo": "logo-ie", "name": "Integrated Marketing Communications", "org": "IE Business School, Coursera", "when": "Jul 2025", "pdf": true },
+      { "logo": "logo-cornerstone", "name": "Marketing Essentials", "org": "Cornerstone OnDemand Foundation", "when": "Jul 2024" },
+      { "logo": "logo-canva", "name": "Canva Visual Suite", "org": "Canva", "when": "Jul 2026" },
+      { "logo": "logo-ivpn", "name": "Infographic Design Competition", "org": "IVPN-Student", "when": "Oct 2024" }
+    ] },
+    { "group": "Pharmacy and health", "items": [
+      { "logo": "logo-ou", "name": "Antimicrobial Stewardship in Clinical Practice", "org": "The Open University", "when": "Aug 2026", "pdf": true },
+      { "logo": "logo-sidp", "name": "AI in Infectious Diseases Pharmacy Practice", "org": "Society of Infectious Diseases Pharmacists", "when": "Jul 2026" },
+      { "logo": "logo-aku", "name": "CPR Master Trainer", "org": "Aga Khan University programme", "when": "" },
+      { "logo": "logo-pcsir", "name": "HPLC Techniques and Applications", "org": "PCSIR workshop", "when": "2024", "pdf": true }
+    ] },
+    { "group": "AI and data", "items": [
+      { "logo": "logo-gcloud", "name": "Generative AI Leader Learning Path", "org": "Google Cloud Skills Boost", "when": "Jul 2026", "pdf": true },
+      { "logo": "logo-anthropic", "name": "AI Fluency: Framework and Foundations", "org": "Anthropic", "when": "Jul 2026" },
+      { "logo": "logo-hp", "name": "Data Science and Analytics", "org": "HP LIFE", "when": "Aug 2024" },
+      { "logo": "logo-lp", "name": "Generative AI for Marketing Automation", "org": "Learn Prompting", "when": "2024" }
+    ] },
+    { "group": "Management, policy and security", "items": [
+      { "logo": "logo-google", "name": "Google Project Management", "org": "Professional Certificate, Coursera", "when": "2024", "pdf": true },
+      { "logo": "logo-unep", "name": "IPBES and IPCC: Bridging Science, Policy and Practice", "org": "UNEP-WCMC", "when": "Jul 2026" },
+      { "logo": "logo-ned", "name": "Cybersecurity and Ethical Hacking", "org": "NED University", "when": "In progress" }
+    ] }
   ],
   "end": "Need a pharmacist who can market?"
 }

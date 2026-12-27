@@ -325,8 +325,8 @@
         "health": true,
         "img": "amrpulse",
         "url": "https://amr-pulse-1e1l.vercel.app/",
-        "line": "Compares what a bacterium's genes predict with what the lab test shows, so researchers can study the cases that disagree. Made-up samples.",
-        "short": "Compares what a bacterium's genes predict with the lab result. Made-up samples."
+        "line": "1st position at World Microbiology Day (American Society for Microbiology and PSM). Compares what a bacterium's genes predict with what the lab test shows, so researchers can study the cases that disagree. Made-up samples.",
+        "short": "1st position, World Microbiology Day. Genes compared with lab results, on made-up samples."
       },
       {
         "name": "BP Passport",
@@ -334,10 +334,10 @@
         "health": true,
         "img": "",
         "url": "https://bppassportmvp.lovable.app/",
-        "line": "One blood pressure reading and four lifestyle answers become a heart score out of 100. It is not a validated medical test.",
+        "line": "National finalist in the Alibaba Cloud AI Hackathon. One blood pressure reading and four lifestyle answers become a heart score out of 100. It is not a validated medical test.",
         "id": "bppassport",
         "drawing": "Drawing",
-        "short": "One reading and four answers become a heart score. Not a validated test."
+        "short": "National finalist, Alibaba Cloud AI Hackathon. A heart score, not a validated test."
       },
       {
         "name": "Samjha Rx",
@@ -441,6 +441,24 @@
         "name": "Google Project Management Professional Certificate",
         "org": "Coursera",
         "when": "2024"
+      },
+      {
+        "logo": "ie",
+        "name": "Integrated Marketing Communications",
+        "org": "IE Business School, Coursera",
+        "when": "2025"
+      },
+      {
+        "logo": "ou",
+        "name": "Antimicrobial Stewardship in Clinical Practice",
+        "org": "The Open University",
+        "when": "2026"
+      },
+      {
+        "logo": "gcloud",
+        "name": "Generative AI Leader Learning Path",
+        "org": "Google Cloud Skills Boost",
+        "when": "2026"
       },
       {
         "logo": "ned",
