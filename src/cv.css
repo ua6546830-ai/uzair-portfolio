@@ -60,7 +60,12 @@
 .disc i { inset: .8%; width: auto; height: auto; background: #B98118; transform: translateZ(calc(var(--z) * 1px)); backface-visibility: visible; } .disc i:nth-child(odd) { background: #E3AE3C; }
 .disc img { transform: translateZ(5px); } .disc img + img { transform: rotateY(180deg) translateZ(5px); }
 .gold-say h3 { color: #F4CE6B; font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); line-height: 1.05; } .gold-say .first { margin-top: var(--s2); } .gold-say .when { margin-top: var(--s2); }
-.gold figure { overflow: hidden; border-radius: var(--r-lit); } .gold figure img { width: 100%; height: auto; display: block; }
+.gold figure { overflow: clip; border-radius: var(--r-lit); } .gold figure img { width: 100%; height: auto; display: block; }
+/* 3D pieces float round the portrait, and every logo passes by on a belt */
+.cv-face { position: relative; } .float { position: absolute; z-index: 2; pointer-events: none; } .float .turn { position: static; --size: clamp(76px, 9vw, 124px); filter: drop-shadow(0 18px 16px rgba(16, 27, 59, .35)); }
+.float.a { left: -26px; top: 12%; } .float.b { right: -14px; top: -22px; } .float.c { right: -10px; bottom: 9%; } .float.c .turn { --size: clamp(60px, 7vw, 96px); }
+.logo-belt { margin-top: var(--s7); overflow: clip; overflow-clip-margin: 20px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } .logo-belt > div { display: flex; width: max-content; } .logo-belt p { display: flex; flex: none; gap: var(--s5); padding: 14px calc(var(--s5) / 2) 26px; }
+.logo-belt .tile { width: 76px; height: 76px; padding: 11px; } .still .logo-belt { display: none; } .play-motion { margin-top: var(--s4); } .play-motion[hidden] { display: none; }
 /* a capsule rides the line to where you are reading */
 .jobs .ride { display: none; }
 .up { display: inline-block; overflow: clip; overflow-clip-margin: .12em; vertical-align: top; } .up > span { display: inline-block; }
@@ -76,6 +81,11 @@
 .cv-tools { display: grid; gap: var(--s6) var(--s5); margin: var(--s5) 0 var(--s4); }
 .prizes { display: grid; gap: var(--s7) var(--s8); margin-top: var(--s5); } .prizes .prize { color: var(--cobalt); font: 500 clamp(2rem, 1.6rem + 1.6vw, 3rem)/1.05 var(--serif); } .prizes h4 { margin-top: var(--s3); font-size: 1.25rem; line-height: 1.3; }
 .prizes .for { line-height: 1.45; } .prizes div > p + p, .prizes dl + p { margin-top: var(--s3); color: var(--ink-2); line-height: 1.45; } .prizes .part { font-weight: 600; } .prizes .sums { grid-template-columns: repeat(3, auto); justify-content: start; margin: var(--s4) 0; gap: var(--s3) var(--s6); } .prizes .sums dt { font-size: 1.75rem; } .prizes .sums dd { line-height: 1.3; } .prizes .win { display: grid; gap: var(--s5); align-items: center; }
+.with-dish { position: relative; } .petri { position: absolute; right: -4%; bottom: -9%; width: 42%; height: auto; stroke: none; filter: drop-shadow(0 16px 18px rgba(16, 27, 59, .35)); } .agar { fill: #F6E7C4; stroke: #fff; stroke-width: 6; } .germ { fill: #B4472E; } .petri .abx { fill: #fff; stroke: var(--cobalt); stroke-width: 3; }
+.prizes .motif { margin-bottom: var(--s5); } .motif svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.motif .face { fill: #fff; stroke: #BCC9F8; stroke-width: 5; } .tick { stroke: #101B3B; stroke-width: 2; } .needle { transform-origin: 200px 128px; rotate: 22deg; } .needle path { stroke: #2346C9; stroke-width: 6; } .hub { fill: #101B3B; stroke: none; } .beat { stroke: #fff; stroke-width: 5; stroke-dasharray: 1; }
+.motif .star { fill: #fff; stroke: none; } .lean { transform-origin: 200px 150px; rotate: -14deg; } .path-dash { stroke: #BCC9F8; stroke-width: 2; stroke-dasharray: 3 7; } .planet { fill: #2346C9; stroke: #6E8BEB; stroke-width: 4; } .land { stroke: #BCC9F8; stroke-width: 8; opacity: .75; }
+.craft { offset-path: path("M60 150a140 46 0 0 0 280 0a140 46 0 0 0-280 0"); offset-distance: 30%; offset-rotate: auto; } .craft rect { fill: #F4CE6B; stroke: none; } .craft path { fill: #fff; stroke: none; }
 @media (min-width: 43.75em) { .prizes { grid-template-columns: 1fr 1fr; } .prizes .win { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); } .gold { grid-template-columns: 17.5rem minmax(0, 1fr); } .gold figure { grid-column: 1 / -1; } }
 @media (min-width: 60em) { .gold { grid-template-columns: 17.5rem minmax(0, 1fr) minmax(0, 1.15fr); } .gold figure { grid-column: auto; } }
 .cv-tools h4 { margin-top: var(--s4); font-size: 1.25rem; line-height: 1.3; } .cv-tools .st { margin-left: 6px; color: var(--cobalt); font-size: 1rem; font-weight: 400; } .cv-tools p { color: var(--ink-2); line-height: 1.45; }
@@ -109,7 +119,9 @@
   .cv-face { transition: transform .5s var(--ease); }
   .case { background-size: 260% 100%; animation: glass 7s ease-in-out infinite; } @keyframes glass { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
   .trophy { transition: scale var(--mid) var(--spring); } .trophy:active { scale: .97; }
-  .cv-creds .tile { animation: stamp .7s calc(.35s + var(--i) * .12s) var(--spring) backwards; } @keyframes stamp { from { scale: .5; rotate: -14deg; } }
+  .cv-creds .tile { animation: stamp .7s calc(.35s + var(--i) * .12s) var(--spring) backwards, bob 4s calc(1.2s + var(--i) * .5s) ease-in-out infinite; } @keyframes bob { 50% { translate: 0 -7px; rotate: 4deg; } }
+  .float { animation: hover-by 6s ease-in-out infinite alternate; } .float.b { animation-duration: 7.5s; animation-delay: -3s; } .float.c { animation-duration: 5s; animation-delay: -2s; } @keyframes hover-by { from { transform: translate(-6px, 14px) rotate(-10deg); } to { transform: translate(8px, -16px) rotate(12deg); } }
+  .logo-belt > div { animation: belt-on 46s linear infinite; } @keyframes belt-on { to { transform: translateX(-50%); } } .logo-belt:hover > div { animation-play-state: paused; } @keyframes stamp { from { scale: .5; rotate: -14deg; } }
   .picks button { transition: background-color var(--fast), color var(--fast), box-shadow var(--mid), scale var(--mid) var(--spring); } .picks button:active { scale: .95; }
   li:not(.fit) > .job::before { transition: opacity var(--slow); } .cv-skills :is(dt, dd) { transition: color var(--slow); }
   .pane { transition: translate .7s var(--ease), rotate .7s var(--ease); } @media (hover: hover) { .whole:hover .pane { translate: 0 -3%; rotate: -1deg; } }
@@ -123,17 +135,44 @@
     .jobs .ride { display: block; position: absolute; z-index: 0; left: 27px; top: 20px; bottom: 40px; width: 2px; animation: ride linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; }
     .ride i { position: absolute; left: -8px; bottom: -17px; width: 18px; height: 34px; border-radius: 9px; background: linear-gradient(var(--cobalt) 50%, #fff 50%); box-shadow: inset 0 0 0 2px var(--cobalt), 0 8px 14px -6px rgba(35, 70, 201, .8); }
     @keyframes ride { from { transform: translateY(-100%); } to { transform: none; } }
-    .cv-top { view-timeline: --cvtop; } .cv-face img { animation: settle 1.7s var(--ease) backwards, sinkdown linear both; animation-timeline: auto, --cvtop; animation-range: normal, exit; } @keyframes sinkdown { to { translate: 0 60px; } }
-    /* the medal comes down spinning and stops face up in its case */
-    .trophy { view-timeline: --case; } .disc { animation: land linear both; animation-timeline: --case; animation-range: entry 10% cover 46%; } @keyframes land { from { transform: translateY(-62%) rotateX(16deg) rotateY(-900deg); } 70% { transform: translateY(0) rotateX(6deg) rotateY(-150deg); } to { transform: none; } }
+    .sheet.cv-top:not(.last) { view-timeline: --cvtop, --sheet; } .cv-face img { animation: settle 1.7s var(--ease) backwards, sinkdown linear both; animation-timeline: auto, --cvtop; animation-range: normal, exit; } @keyframes sinkdown { to { translate: 0 60px; } }
+    /* the medal scene holds the screen: a coin as tall as the page turns, shrinks and lands in its case, and then the photo opens */
+    .podium { view-timeline: --case; }
+    .disc { animation: land linear both; animation-timeline: --case; animation-range: entry 30% cover 50%; } @keyframes land { from { transform: translateY(-20%) scale(1.8) rotateX(16deg) rotateY(-900deg); } 75% { transform: translateY(-6%) scale(1.1) rotateX(6deg) rotateY(-130deg); } to { transform: none; } }
+    @media (min-height: 40em) {
+      .podium { height: 230vh; } .podium .gold { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; margin: 0; padding: 5.5rem 0 1.5rem; align-content: center; }
+      .disc { z-index: 3; animation-name: coin; animation-range: entry 20% contain 62%; } @keyframes coin { from { transform: translateY(40%) scale(.6) rotateY(-1260deg); } 38% { transform: translateY(8%) scale(var(--big, 3)) rotateX(14deg) rotateY(-720deg); } 84% { transform: translateY(-22%) scale(1.12) rotateX(8deg) rotateY(-90deg); } to { transform: none; } }
+      .trophy > img { animation: stand-up linear both; animation-timeline: --case; animation-range: contain 24% contain 54%; } @keyframes stand-up { from { transform: translateY(70%); opacity: 0; } }
+      .trophy .case { animation: glass 7s ease-in-out infinite, close-on linear both; animation-timeline: auto, --case; animation-range: normal, contain 46% contain 66%; } @keyframes close-on { from { transform: translateY(-46%) scale(1.12); opacity: 0; } }
+      .trophy::before { inset: -45%; background: repeating-conic-gradient(rgba(244, 206, 107, .2) 0 7deg, transparent 7deg 20deg); mask-image: radial-gradient(closest-side, #000 20%, transparent); animation: rays linear both; animation-timeline: --case; animation-range: cover; } @keyframes rays { from { rotate: -90deg; } to { rotate: 90deg; } }
+      .gold-say h3 { transform-origin: 0 100%; animation: say-in linear both; animation-timeline: --case; animation-range: contain 30% contain 60%; } @keyframes say-in { from { transform: scale(.72); } }
+      .podium .gold figure { animation-timeline: --case; animation-range: contain 48% contain 80%; }
+    }
+    @media (min-height: 40em) and (max-width: 43.74em) { .podium .gold { gap: var(--s4); } .podium .trophy { width: 13.5rem; } .disc { --big: 2.6; } .podium figure { max-height: 32svh; } }
+    /* each job swings up like a page being turned */
+    .job { transform-origin: 0 0; animation: hinge linear both; animation-timeline: view(); animation-range: entry 0% entry 110%; } @keyframes hinge { from { transform: perspective(900px) translateY(60px) rotateX(-32deg); } }
     .gold figure img { animation: closer linear both; animation-timeline: view(); animation-range: cover; } @keyframes closer { from { scale: 1.16; } to { scale: 1; } }
     /* each screenshot scrolls inside its frame as you scroll the page */
     .set:has(> .pane) { view-timeline: --shot; } .pane { animation: reel linear both; animation-timeline: --shot; animation-range: cover; } @keyframes reel { from { transform: translateY(26%); } to { transform: translateY(-12%); } }
     .jobs .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; } @keyframes upright { from { rotate: -16deg; scale: .72; } }
+    .jobs .tile { animation-name: coin-flip; } @keyframes coin-flip { from { transform: perspective(500px) rotateY(-360deg) scale(.6); } }
     .round { animation: roll linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; } @keyframes roll { from { rotate: -200deg; } }
     .cv-tools .set { animation: tip linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
+    /* AMR Pulse: the germs clear a ring round the disc. BP Passport: the needle climbs, the pulse is drawn. AstraVitals: once round the planet */
+    .petri { view-timeline: --petri; } .germ { animation: clear-off linear both; animation-timeline: --petri; animation-range: entry 60% cover 58%; } @keyframes clear-off { from { translate: var(--dx) var(--dy); } }
+    .set.motif { view-timeline: --art, --set; } .needle { animation: climb linear both; animation-timeline: --art; animation-range: entry 20% cover 55%; } @keyframes climb { from { rotate: -112deg; } 80% { rotate: 34deg; } }
+    .beat { animation: beat linear both; animation-timeline: --art; animation-range: entry 40% cover 60%; } @keyframes beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .craft { animation: round-trip linear both; animation-timeline: --art; animation-range: cover; } @keyframes round-trip { from { offset-distance: 4%; } to { offset-distance: 48%; } }
+    .land { animation: globe-turn linear both; animation-timeline: --art; animation-range: cover; } @keyframes globe-turn { from { translate: -14px 0; } to { translate: 14px 0; } }
+    /* certificates turn over like cards, one after another */
+    .certs .badges .tile { animation: flip linear both; animation-timeline: view(); animation-range: entry 10% cover 26%; } @keyframes flip { from { transform: perspective(500px) rotateY(-180deg); } }
+    /* the medal photo opens like a curtain */
+    .gold figure { animation: curtain linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; } @keyframes curtain { from { clip-path: inset(0 38% round 28px); } to { clip-path: inset(0 0 round 28px); } }
+    /* a line runs along the brand plans */
+    .plans li { position: relative; } .plans li::before { content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: var(--cobalt); transform-origin: 0 50%; animation: run-on linear both; animation-timeline: view(); animation-range: entry 60% cover 46%; } @keyframes run-on { from { transform: scaleX(0); } }
     .plans li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 170%; } .plans li:nth-child(even) { --x: -14px; } .plans li { --x: 14px; }
     .badges .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
   }
 }
 @media print { .cv-top > .inner { margin: 0; padding: 0; } .patients svg { max-width: 22rem; } .patients .hit { fill: #2346C9 !important; } .cv-end, .trophy, .jobs .ride { display: none !important; } .lens-row, .story { display: none !important; } .jobs::after { display: none; } .cv-cols, .certs { gap: 1.5rem; } .jobs li[data-job], .cv-tools li, .badges li { break-inside: avoid; } .navy .sums dt, .navy .when, .navy .sums dd { color: var(--ink); } .cv-tools { grid-template-columns: repeat(3, 1fr); } }
+@media print { .podium { height: auto !important; } .podium .gold { position: static !important; min-height: 0 !important; } .float, .logo-belt, .play-motion { display: none !important; } }

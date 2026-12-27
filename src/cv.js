@@ -1,7 +1,7 @@
 // The CV page: "What are you hiring for?" puts the best matching jobs first, and the numbers count up once.
 // The page is complete without this file. A choice stays in the address (/?for=brand), so a link can open with it made.
 import { play } from "./sound.js";
-const $$ = (q, r = document) => [...r.querySelectorAll(q)], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $$ = (q, r = document) => [...r.querySelectorAll(q)], calm = window.still;
 const lens = document.querySelector("[data-lens]"), jobs = document.querySelector(".jobs"), byDate = $$("[data-job]", jobs), picks = $$("button", lens), said = document.querySelector("[data-lens-said]");
 
 function choose(b, move) {

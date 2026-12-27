@@ -2,6 +2,7 @@
   "about": "Pharm.D graduate and IBA-trained marketer in Karachi. Experience, leadership, research, projects and education on one page.",
   "headline": "Uzair Ahmad, Pharm.D, plans brands and builds health tools.",
   "lede": "Looking for a role in pharma brand management or healthcare marketing. IBA-trained, with a cardiology marketing internship at PharmEvo.",
+  "motion": "Turn on animations",
   "registration": "Pharmacist registration applied for",
   "top": [
     { "logo": "logo-fuuast", "name": "Doctor of Pharmacy", "org": "Federal Urdu University, 2022 – 2026" },
@@ -48,8 +49,8 @@
   "gold": { "name": "Gold medal", "what": "for extracurricular activities", "paper": "Extracurricular activities, Federal Urdu University, 2026", "from": "Federal Urdu University, Alumni Dinner 2026", "photo": "Uzair Ahmad receiving the gold medal on stage at the Federal Urdu University Alumni Dinner 2026", "spin": "Spin the medal" },
   "awards": [
     { "prize": "1st position", "name": "AMR Pulse", "event": "Project presentation, Microorganisms International Day 2026. Held by Federal Urdu University with the American Society for Microbiology and the Pakistan Society for Microbiology.", "line": "Compares what a bacterium's genes predict with the lab result, so researchers can study the cases that disagree. Research MVP with made-up samples.", "part": "Developer and ideator in a team of five", "img": "card-amrpulse", "url": "https://amr-pulse-1e1l.vercel.app", "paper": "Microorganisms International Day 2026, held by FUUAST with ASM and PSM" },
-    { "prize": "National finalist", "name": "BP Passport", "event": "Alibaba Cloud AI Hackathon Pakistan 2026. Grand finale in Islamabad, 24 October.", "line": "Blood pressure checks, health records and patient follow-up. Concept, not a validated test.", "part": "Co-founder, with a technical lead for full-stack development", "facts": [["40,000", "people took part"], ["16,000", "projects sent in"], ["300", "teams in the final"]], "url": "https://bppassportmvp.lovable.app", "paper": "Alibaba Cloud AI Hackathon Pakistan, Oct 2026. One of 300 final teams, from 16,000 projects" },
-    { "prize": "NASA Space Apps", "name": "AstraVitals", "event": "International Space Apps Challenge 2026, Karachi. Two days, 700+ participants.", "line": "Health monitoring for astronauts: heart rate, oxygen, temperature, sleep and radiation on one dashboard, with risk alerts. Working software prototype; the wearable is a plan.", "part": "Team project", "url": "", "web": true }
+    { "prize": "National finalist", "name": "BP Passport", "event": "Alibaba Cloud AI Hackathon Pakistan 2026. Grand finale in Islamabad, 24 October.", "line": "Blood pressure checks, health records and patient follow-up. Concept, not a validated test.", "part": "Co-founder, with a technical lead for full-stack development", "facts": [["40,000", "people took part"], ["16,000", "projects sent in"], ["300", "teams in the final"]], "art": "pressure", "url": "https://bppassportmvp.lovable.app", "paper": "Alibaba Cloud AI Hackathon Pakistan, Oct 2026. One of 300 final teams, from 16,000 projects" },
+    { "prize": "NASA Space Apps", "name": "AstraVitals", "event": "International Space Apps Challenge 2026, Karachi. Two days, 700+ participants.", "line": "Health monitoring for astronauts: heart rate, oxygen, temperature, sleep and radiation on one dashboard, with risk alerts. Working software prototype; the wearable is a plan.", "part": "Team project", "art": "orbit", "url": "", "web": true }
   ],
   "brands": [
     ["Oct 2025", "Salukast (montelukast)", "Team Head", "Brand contest: positioning, differentiation and promotional content."],

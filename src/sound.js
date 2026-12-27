@@ -33,7 +33,7 @@ addEventListener("pagehide", () => { if (born || ctx) try { sessionStorage.setIt
 async function load() {
   ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
   for (const k in TOUCH) get(`${k}.wav`).then((b) => (ready[k] = b), () => {});
-  const music = await get("sunny.mp3"), { inp, end } = room(ctx, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const music = await get("sunny.mp3"), { inp, end } = room(ctx, window.still);
   tone = new BiquadFilterNode(ctx, { type: "lowpass", frequency: shade(), Q: .3 }); end.connect(tone).connect(out);
   const s = new AudioBufferSourceNode(ctx, { buffer: music, loop: true, loopStart: EDGE, loopEnd: EDGE + LOOP }); s.connect(inp);
   const from = place(); s.start(0, EDGE + from); born = ctx.currentTime - from;

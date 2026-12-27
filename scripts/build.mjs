@@ -113,6 +113,7 @@ const dock = `
 ${DOCK.map(([t, u, d]) => `<li><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${I(d)}<span class="tip">${t}</span>${u.startsWith("http") ? NEW_TAB : ""}</a></li>`).join("")}
 <li class="roomy"><a href="/">${I('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>')}<span class="tip">CV</span></a></li>
 <li class="cut"><button type="button" aria-pressed="false" data-sound>${SOUND}<span class="tip">Sound</span></button></li>
+<li><button type="button" aria-pressed="true" data-motion="dock">${I('<path d="M3 8h9M3 12h6M3 16h9"/><circle cx="17" cy="12" r="4"/>')}<span class="tip">Motion</span></button></li>
 <li><a href="#top" data-top>${I('<path d="M12 19V5.5M6 11l6-6 6 6"/>')}<span class="tip">Back to top</span></a></li>
 </ul></nav>`;
 
@@ -322,7 +323,9 @@ const ld = {
 
 // ---------- pages. CSS goes inside the page: one request less before the first screen shows
 const data = (all, name) => `url(data:image/webp;base64,${readFileSync(join(ROOT, "public/img", `${name}.webp`)).toString("base64")})`;
-const css = (...files) => files.map((f) => read("src", f)).join("\n").replace(/url\(\/img\/(light-\w+)\.webp\)/g, data).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};])\s*/g, "$1");
+const css = (...files) => files.map((f) => read("src", f)).join("\n").replace(/url\(\/img\/(light-\w+)\.webp\)/g, data).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};])\s*/g, "$1")
+  // move.js reads these copies in browsers that drop the originals
+  .replace(/(?<![(\w-])(animation-timeline|animation-range|view-timeline):\s*([^;}]+)/g, (all, k, v) => `${all};${{ "animation-timeline": "--tl", "animation-range": "--rg", "view-timeline": "--vt" }[k]}:${v}`);
 const head = ({ title, description, path, type = "profile", index = true, styles }) => `<!doctype html>
 <html lang="${site.lang}" id="top">
 <head>
@@ -357,7 +360,7 @@ const veil = `<div class="veil" aria-hidden="true"><div><i class="cap"><i></i></
 const page = ({ path, title, description, type, styles, main, more: extra = "" }) => `${head({ title, description, path, type, styles: ["tokens.css", "site.css", ...styles, "motion.css", "print.css"] })}
 <noscript><style>.ask-open, .dock { display: none; }</style></noscript>
 ${extra}
-${path === "/" ? '<script src="/boot.js"></script>' : ""}
+<script src="/move.js"></script>${path === "/" ? '<script src="/boot.js"></script>' : ""}
 </head>
 <body>
 ${path === "/" ? veil : ""}<a class="skip" href="#main">Skip to content</a>
@@ -393,7 +396,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 const write = (name, text) => writeFileSync(join(OUT, name), text);
-for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js", "end.js", "boot.js", "cv.js"]) write(f, read("src", f));
+for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js", "end.js", "boot.js", "cv.js", "move.js"]) write(f, read("src", f));
 const POSES = [...new Set(Object.values(G).map(([p]) => p))];
 write("rig.json", JSON.stringify(Object.fromEntries(POSES.map((p) => [p, toRig(p)]))));
 write("chat.json", JSON.stringify(knowledge(C, CASES, { plain, smart, href, count: { Builds: fill("{Builds}"), health: COUNT.health } })));

@@ -2,7 +2,7 @@
 // came from. Everything happens in your browser: nothing you type is sent anywhere. If the site has no answer it says so.
 import { play } from "./sound.js";
 const $ = (q, r = document) => r.querySelector(q), make = (tag, p = {}, ...kids) => { const n = Object.assign(document.createElement(tag), p); n.append(...kids); return n; };
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const calm = window.still, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const { notes, starters, whatsapp } = await fetch("/chat.json").then((r) => { if (!r.ok) throw 0; return r.json(); });
 const box = $("#ask"), log = $("[data-log]", box), form = $("[data-form]", box), input = $("input", form), chips = $("[data-chips]", box), said = $("[data-said]", box), send = $("button", form);
 

@@ -123,8 +123,7 @@ export function start() {
 
   // with a mouse, the warm glint leans a little towards it
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") order({ lean: [(e.clientX / innerWidth - 0.5) * 0.3, (0.5 - e.clientY / innerHeight) * 0.3] }); }, { passive: true });
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  calm.addEventListener("change", () => order({ rest: calm.matches }));
+  const calm = { matches: window.still };
 }
 
 // in the worker: there is no page here, only orders

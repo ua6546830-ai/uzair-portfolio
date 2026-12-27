@@ -12,7 +12,7 @@ const place = (node, at, size, name) => {
   if (!node.classList.contains("on")) node.offsetWidth;
   show();
 };
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = window.still;
 document.documentElement.classList.add("js");
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
