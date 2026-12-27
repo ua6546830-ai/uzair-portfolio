@@ -19,7 +19,7 @@
     ]
   },
   "jobs": [
-    { "id": "pharmevo", "logo": "cv-pharmevo", "role": "Marketing Intern, Cardiology", "org": "PharmEvo, Karachi", "when": "Jun – Jul 2026", "story": "pharmevo-cardio", "points": ["Analysed market share and brand trends in IQVIA data.", "Reviewed lipid guidelines and major cardiovascular trials.", "Redesigned a detail aid for a lipid-lowering brand.", "Co-developed a campaign strategy and visual identity.", "Prepared training materials; moderated a cardiology exam review."] },
+    { "id": "pharmevo", "logo": "cv-pharmevo", "role": "Marketing Intern, Cardiology", "org": "PharmEvo, Karachi", "when": "Jun – Jul 2026", "story": "pharmevo-cardio", "points": ["Analysed market share and brand trends in IQVIA data.", "Studied lipid guidelines and the evidence for the brand.", "Redesigned the <b>Xplendid EZ</b> clinical detail aid.", "Helped shape the <b>Focus360+</b> campaign strategy and identity.", "Made field materials and supported the sales force.", "Prepared training materials; moderated a cardiology exam review."] },
     { "id": "zen", "logo": "cv-zen", "role": "Digital Marketing and Social Media Manager", "org": "Zen Vacation Homes and freelance", "when": "Apr 2019 – now", "story": "zen-vacation-homes", "points": ["Run social media for a rental brand in Karachi and Islamabad.", "Built a carousel system and made <b>15 property carousels</b> with it.", "Write captions and reply templates; plan short-form video."] },
     { "id": "lab", "logo": "cv-drap", "role": "Regulatory and Forensic Intern", "org": "Provincial Drug Testing Laboratory, Karachi", "when": "Jul – Aug 2025", "story": "drug-testing-lab", "points": ["Tested medicines by UV and mass spectrometry under GMP.", "Prepared batch release documentation and test reports.", "Liaised with drug inspectors and government analysts."] },
     { "id": "patel", "logo": "cv-patel", "role": "Clinical Pharmacist Intern", "org": "Patel Hospital, Karachi", "when": "Jan – Feb 2025", "story": "hospital-pharmacy", "points": ["Verified medicines for emergency, wards and IV preparation.", "Supported antibiotic, IV nutrition and oncology care.", "Counselled patients on adherence, side effects and nutrition."] },
@@ -37,7 +37,7 @@
   ],
   "leader": {
     "logo": "cv-fps", "role": "President", "org": "FUUAST Pharmacy Society, Karachi", "when": "Mar 2024 – 2026", "story": "fuuast-pharmacy-society",
-    "points": ["Won a <b>gold medal</b> for extracurricular activities.", "Revived an inactive society: 3 committees, <b>60+ volunteers</b>.", "Led Summer Skills Catalyst '26: 5 free classes, <b>127+ students</b>.", "Organised PharmaCon '25 and co-organised PharmaCon 2.0 with the Pakistan Pharmacists Association (Sindh).", "Designed an AI class for Pharm-D students, with 44 registrants.", "Ran CPR training as a certified Master Trainer.", "Arranged a World Heart Day session with Getz Pharma and an Indus Hospital blood drive."]
+    "points": ["Revived an inactive society: 3 committees, <b>60+ volunteers</b>.", "Led Summer Skills Catalyst '26: 5 free classes, <b>127+ students</b>.", "Organised PharmaCon '25 and co-organised PharmaCon 2.0 with the Pakistan Pharmacists Association (Sindh).", "Designed an AI class for Pharm-D students, with 44 registrants.", "Ran CPR training as a certified Master Trainer.", "Arranged a World Heart Day session with Getz Pharma and an Indus Hospital blood drive."]
   },
   "paper": {
     "title": "A Study of Drug-Drug Interactions Among Patients Receiving Multidrug Therapy in the Internal Medicine Unit",
@@ -45,13 +45,15 @@
     "found": 184, "of": 235, "share": "78.3%",
     "doi": "https://doi.org/10.62019/tfknsv74"
   },
+  "gold": { "name": "Gold medal", "what": "for extracurricular activities", "paper": "Extracurricular activities, Federal Urdu University, 2026", "from": "Federal Urdu University, Alumni Dinner 2026", "photo": "Uzair Ahmad receiving the gold medal on stage at the Federal Urdu University Alumni Dinner 2026", "spin": "Spin the medal" },
   "awards": [
-    { "prize": "1st position", "name": "AMR Pulse", "event": "World Microbiology Day, American Society for Microbiology (ASM) and PSM", "line": "Compares what a bacterium's genes predict with the lab result. Demo with made-up samples.", "url": "https://amr-pulse-1e1l.vercel.app" },
-    { "prize": "National finalist", "name": "BP Passport", "event": "Alibaba Cloud AI Hackathon", "line": "Turns one blood pressure reading and four answers into a heart score. Concept, not a validated test.", "url": "https://bppassportmvp.lovable.app" }
+    { "prize": "1st position", "name": "AMR Pulse", "event": "Project presentation, Microorganisms International Day 2026. Held by Federal Urdu University with the American Society for Microbiology and the Pakistan Society for Microbiology.", "line": "Compares what a bacterium's genes predict with the lab result, so researchers can study the cases that disagree. Research MVP with made-up samples.", "part": "Developer and ideator in a team of five", "img": "card-amrpulse", "url": "https://amr-pulse-1e1l.vercel.app", "paper": "Microorganisms International Day 2026, held by FUUAST with ASM and PSM" },
+    { "prize": "National finalist", "name": "BP Passport", "event": "Alibaba Cloud AI Hackathon Pakistan 2026. Grand finale in Islamabad, 24 October.", "line": "Blood pressure checks, health records and patient follow-up. Concept, not a validated test.", "part": "Co-founder, with a technical lead for full-stack development", "facts": [["40,000", "people took part"], ["16,000", "projects sent in"], ["300", "teams in the final"]], "url": "https://bppassportmvp.lovable.app", "paper": "Alibaba Cloud AI Hackathon Pakistan, Oct 2026. One of 300 final teams, from 16,000 projects" },
+    { "prize": "NASA Space Apps", "name": "AstraVitals", "event": "International Space Apps Challenge 2026, Karachi. Two days, 700+ participants.", "line": "Health monitoring for astronauts: heart rate, oxygen, temperature, sleep and radiation on one dashboard, with risk alerts. Working software prototype; the wearable is a plan.", "part": "Team project", "url": "", "web": true }
   ],
   "brands": [
     ["Oct 2025", "Salukast (montelukast)", "Team Head", "Brand contest: positioning, differentiation and promotional content."],
-    ["Sep 2024", "NASA Space Apps Challenge", "Team Head", "Sustainable biofuel research and pitch."],
+    ["Sep 2024", "NASA Space Apps Challenge", "Team Head", "Biofuel research and pitch."],
     ["Aug 2024", "Neuroboost energy bar", "Team Head", "Go-to-market plan; <b>PKR 10,000 revenue in 2 days</b>."],
     ["Oct 2023", "Ibuceta (paracetamol + ibuprofen)", "Member", "Brand contest: market research and competitor analysis."]
   ],

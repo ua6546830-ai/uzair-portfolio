@@ -22,6 +22,9 @@ lens.addEventListener("click", (e) => { const b = e.target.closest("button"); if
 const asked = new URLSearchParams(location.search).get("for"), start = asked && picks.find((b) => b.dataset.for === asked);
 if (start) choose(start, false);
 
+const medal = document.querySelector("[data-medal]");
+medal.addEventListener("click", () => { play("tick"); if (!calm) medal.querySelector(".disc").animate([{ transform: "rotateY(0)" }, { transform: "translateY(-14%) rotateX(10deg) rotateY(540deg)", offset: .5 }, { transform: "rotateY(1080deg)" }], { duration: 1900, easing: "cubic-bezier(.3, .1, .2, 1)" }); });
+
 if (!calm) {
   const run = (el) => {
     const [, n, tail] = el.dataset.end.match(/^(\d+)(.*)$/), t0 = performance.now(), ms = 1500;
