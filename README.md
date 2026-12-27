@@ -4,7 +4,7 @@ Plain HTML, CSS and a little JavaScript, built by one small Node script. No fram
 
 ## Change the words
 
-Everything you read on the site is in **`content/site.json`**. The home page, search data and the chat all use it, so one edit changes them all. The CV has its own file, **`content/cv.json`**, which makes both the page at `/resume` and the PDF.
+Everything you read on the site is in **`content/site.json`**. The home page, search data and the chat all use it, so one edit changes them all. The CV has its own file, **`content/cv.json`**, which makes both the first page of the site and the PDF. The page with the work, services and order form is at `/portfolio`.
 
 | To change | Edit |
 |---|---|
@@ -78,8 +78,8 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `content/cases.json` | The page for each job |
 | `content/handwriting.json` | The handwriting under the glass cross |
 | `src/tokens.css` | Colours, fonts, sizes, spacing, glass and timing, each set once |
-| `src/site.css`, `src/home.css`, `src/case.css` | Layout: shared parts, the home page, the job and tool pages |
-| `scripts/cv.mjs`, `src/cv.css`, `src/cv.js` | The CV: its web page, its paper layout, and "What are you hiring for?". A link such as `/resume?for=brand` (or `digital`, `hospital`, `quality`) opens with that choice made |
+| `src/site.css`, `src/home.css`, `src/case.css` | Layout: shared parts, the portfolio page, the job and tool pages |
+| `scripts/cv.mjs`, `src/cv.css`, `src/cv.js` | The CV: its web page, its paper layout, and "What are you hiring for?". A link such as `/?for=brand` (or `digital`, `hospital`, `quality`) opens with that choice made |
 | `src/print.css` | The site on paper |
 | `src/motion.css` | Everything that moves. It switches off for people who ask their device for less motion |
 | `src/main.js` | The phone menu, the bottom bar, the strengths keys and the highlights that follow you. The page works without it |
@@ -87,7 +87,7 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `src/chat.js`, `scripts/knowledge.mjs` | The chat. It searches this site's own words in the browser and sends nothing anywhere. `knowledge.mjs` turns the words above into its notes, so it updates with them |
 | `public/img/turn-*.webp` | The 3D pieces: 24 pictures in a row, turned by scrolling |
 | `src/end.js`, `api/message.js` | The order builder, the contact form, the rating and Share. The function emails the form and the rating to the owner once `RESEND_API_KEY` is set on Vercel. Until then the page hands the same words to WhatsApp or email |
-| `src/boot.js` | The opening screen: home page only, once per visit, never with reduced motion |
+| `src/boot.js` | The opening screen: first page only, once per visit, never with reduced motion |
 | `src/sound.js`, `public/sounds/` | Sunny music that circles the listener, and short touches for taps, typing, replies and stories. Off until the visitor switches it on. Recordings in the public domain (`CREDITS.txt`) |
 | `src/light.js` | The moving light behind the photo, the projects and the contact section. It draws in a background thread, so it never slows the page |
 | `scripts/build.mjs` | Builds the pages |

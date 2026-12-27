@@ -65,9 +65,9 @@
   "certificates": [
     { "logo": "logo-google", "name": "Google Project Management", "org": "Professional Certificate, Coursera, 2024" },
     { "logo": "logo-ned", "name": "Cybersecurity and Ethical Hacking", "org": "NED University, in progress" },
-    { "letters": "CPR", "name": "CPR Master Trainer", "org": "Aga Khan University programme" },
-    { "letters": "AI", "name": "Generative AI for Marketing Automation", "org": "Learn Prompting, 2024" },
-    { "letters": "HPLC", "name": "HPLC Techniques and Applications", "org": "PCSIR workshop, 2024" }
+    { "logo": "logo-aku", "name": "CPR Master Trainer", "org": "Aga Khan University programme" },
+    { "logo": "logo-lp", "name": "Generative AI for Marketing Automation", "org": "Learn Prompting, 2024" },
+    { "logo": "logo-pcsir", "name": "HPLC Techniques and Applications", "org": "PCSIR workshop, 2024" }
   ],
   "end": "Need a pharmacist who can market?"
 }

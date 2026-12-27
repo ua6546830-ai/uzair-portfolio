@@ -5,7 +5,10 @@
   "installCommand": "",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/cv", "destination": "/resume", "permanent": false }],
+  "redirects": [
+    { "source": "/resume", "destination": "/", "permanent": true },
+    { "source": "/cv", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

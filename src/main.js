@@ -31,7 +31,7 @@ const bar = $(".top"), dock = $("[data-dock]"), sheets = $$(".sheet");
 const spy = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
-    const now = target.id && $(`a[href="/#${target.id}"]`, links);
+    const now = target.id && $(`a[href$="#${target.id}"]`, links);
     for (const a of $$("a", links)) if (a === now) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     if (now) place(here, now.offsetLeft, now.offsetWidth, "--w"); else here.classList.remove("on");
     mood(target.matches(".navy, .last"));

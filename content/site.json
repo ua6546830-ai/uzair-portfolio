@@ -449,13 +449,13 @@
         "when": "in progress"
       },
       {
-        "letters": "LP",
+        "logo": "lp",
         "name": "Generative AI for Marketing Automation",
         "org": "Learn Prompting",
         "when": "2024"
       },
       {
-        "letters": "PCSIR",
+        "logo": "pcsir",
         "name": "HPLC Techniques and Applications",
         "org": "Pakistan Council of Scientific and Industrial Research (PCSIR), workshop",
         "when": "2024"
@@ -491,7 +491,7 @@
       ],
       [
         "Can I order a website like this one?",
-        "Yes. Pick the parts you want in the order section near the end of the home page, and send the message to me on WhatsApp or by email. Ask for a plan and a price."
+        "Yes. Pick the parts you want in the order section near the end of the portfolio page, and send the message to me on WhatsApp or by email. Ask for a plan and a price."
       ],
       [
         "Any expectations from us?",
@@ -638,7 +638,7 @@
         "proof": "Two hospitals, a drug testing lab, a pharma company, a student society and a rental brand.",
         "link": [
           "See all five jobs",
-          "/#experience"
+          "/portfolio#experience"
         ]
       },
       {
@@ -656,7 +656,7 @@
         "proof": "A Pharm.D, a brand management diploma and {builds} builds.",
         "link": [
           "See the training",
-          "/#education"
+          "/portfolio#education"
         ]
       },
       {
@@ -674,7 +674,7 @@
         "proof": "I choose the problem, set the rules and check the results. {builds} builds so far.",
         "link": [
           "See the builds",
-          "/#more"
+          "/portfolio#more"
         ]
       },
       {

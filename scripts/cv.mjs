@@ -1,36 +1,39 @@
-// The CV, from content/cv.json. web() is the page at /resume; paper() is the two-page A4 sheet that print.mjs saves as the PDF.
+// The CV, from content/cv.json. web() is the first page of the site; paper() is the two-page A4 sheet that print.mjs saves as the PDF.
 const HOSPITAL = '<svg class="ward" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V21M2.5 21h19M12 8v6M9 11h6M10 21v-3.5h4V21"/></svg>';
+const MEDAL = `<div class="medal" aria-hidden="true"><svg viewBox="0 0 120 290"><path class="rib" d="M36 0h48v196L60 212 36 196z"/><path class="rib-2" d="M52 0h16v206.7L60 212l-8-5.3z"/><circle class="gold" cx="60" cy="236" r="46"/><circle class="gold-2" cx="60" cy="236" r="36"/><path class="star" d="M60 212l7.050 14.290 15.770 2.290-11.410 11.120 2.690 15.710L60 248l-14.100 7.410 2.690-15.710-11.410-11.120 15.770-2.290z"/></svg></div>`;
 const bold = (html) => html.replace(/&lt;(\/?)b&gt;/g, "<$1b>");
 const short = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export function web(V, { person, h, img, lit, link, sheet, tie, pdf }) {
+export function web(V, { person, h, img, lit, link, sheet, pdf }) {
   const b = (s) => bold(h(s)), points = (x) => `<ul>${x.points.map((p) => `<li>${b(p)}</li>`).join("")}</ul>`;
   const tile = (x, cls = "") => `<span class="tile ${cls}" aria-hidden="true">${x.logo ? img(x.logo, "") : x.letters ? `<i>${h(x.letters)}</i>` : HOSPITAL}</span>`;
   const story = (x) => `<p class="story"><a href="/work/${x.story}">Read the story<span class="sr"> of ${h(x.role)}, ${h(x.org)}</span></a></p>`;
   // a number that counts up on screen; screen readers and search engines get the finished one
   const count = (n) => `<span class="sr">${h(n)}</span><span aria-hidden="true" data-count>${h(n)}</span>`;
+  // each word of the headline rises out of its own line; the words stay plain text
+  const rise = (t) => h(t).split(" ").map((w, i) => `<span class="up"><span style="--i:${i}">${w}</span></span>`).join(" ");
   const badge = (x) => `<li>${tile(x)}<div><h4>${h(x.name)}</h4><p>${h(x.org)}${x.when ? `<br>${h(x.when)}` : ""}</p></div></li>`;
-  const P = V.paper, cols = 20, dots = Array.from({ length: P.of }, (_, i) => `<circle${i < P.found ? ` class="hit" style="--t:${(i / P.found * 1.5).toFixed(2)}s"` : ""} cx="${i % cols * 10 + 5}" cy="${Math.floor(i / cols) * 10 + 5}" r="3.5"/>`).join("");
+  const P = V.paper, cols = 20, dots = Array.from({ length: P.of }, (_, i) => `<circle${i < P.found ? ' class="hit"' : ""} style="--t:${(i / P.of * 1.4).toFixed(2)}s;--dx:${Math.round(Math.sin(i * 12.9898) * 42)}px;--dy:${Math.round(Math.cos(i * 78.233) * 26)}px" cx="${i % cols * 10 + 5}" cy="${Math.floor(i / cols) * 10 + 5}" r="3.5"/>`).join("");
   const shot = (t) => `<div class="set">${lit(t.look)}<span class="pane">${img(t.img, "")}</span></div>`;
   return `
 <section class="sheet first-sheet cv-top" aria-labelledby="cv-h" data-guide="cv"><div class="inner"><div class="wrap">
-  <div class="cv-say"><h1 id="cv-h">${tie(h(V.headline))}</h1><p class="first">${h(V.lede)}</p>
+  <div class="cv-say"><h1 id="cv-h">${rise(V.headline)}</h1><p class="first">${h(V.lede)}</p>
     <ul class="reach" role="list"><li>${h(person.city)}</li><li><a href="tel:${person.phone.replace(/\s/g, "")}">${h(person.phone)}</a></li><li><a href="mailto:${person.email}">${h(person.email)}</a></li><li><a href="${person.links[0].url}" target="_blank" rel="noopener">${short(person.links[0].url)}<span class="sr"> (opens in a new tab)</span></a></li></ul>
-    <div class="acts">${link("Download PDF", pdf, "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
+    <div class="acts">${link("Download PDF", pdf, "btn go")}${link("See my portfolio", "/portfolio", "btn")}${link("Email me", "email", "txt", " about a role")}</div></div>
   <div class="cv-face">${lit("day", `<picture><source media="(min-width: 43.75em)" srcset="/img/uzair-cut-960.webp" width="960" height="960">${img("uzair-cut-640", `Portrait of ${person.name}`, 'fetchpriority="high"')}</picture>`)}</div>
   <ul class="cv-creds" role="list">${V.top.map((x, i) => badge(x).replace("<li>", `<li style="--i:${i}">`)).join("")}</ul>
 </div></div></section>
 ${sheet("cv-work", "", `<div class="wrap"><h2 id="cv-work-h">Experience</h2>
   <div class="lens-row" data-lens hidden><p id="lens-h">${h(V.lens.heading)}</p><div class="picks" role="group" aria-labelledby="lens-h"><button type="button" aria-pressed="true" data-for="">${h(V.lens.all)}</button>${V.lens.items.map((l) => `<button type="button" aria-pressed="false" data-for="${l.id}" data-jobs="${l.jobs.join(" ")}" data-skills="${h(l.skills.join("|"))}">${h(l.label)}</button>`).join("")}</div><p class="sr" role="status" data-lens-said></p></div>
-  <div class="cv-cols"><ol class="jobs" role="list">${V.jobs.map((x) => `<li data-job="${x.id}">${tile(x)}<div class="job"><div class="job-top"><h3>${h(x.role)}</h3><p class="when">${h(x.when)}</p></div><p class="org">${h(x.org)}</p>${points(x)}${story(x)}</div></li>`).join("")}</ol>
+  <div class="cv-cols"><ol class="jobs" role="list">${V.jobs.map((x) => `<li data-job="${x.id}">${tile(x)}<div class="job"><div class="job-top"><h3>${h(x.role)}</h3><p class="when">${h(x.when)}</p></div><p class="org">${h(x.org)}</p>${points(x)}${story(x)}</div></li>`).join("")}<li class="ride" aria-hidden="true"><i></i></li></ol>
   <aside class="cv-skills" aria-labelledby="skills-h"><h3 id="skills-h">Skills</h3><dl>${V.skills.map(([k, v]) => `<div data-skill="${h(k)}"><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl></aside></div></div>`, "cvwork")}
-${sheet("cv-lead", "navy", `<div class="wrap"><div class="lead-top">${tile(V.leader, "round")}<div><h2 id="cv-lead-h">${h(V.leader.role)}, FUUAST Pharmacy Society</h2><p class="when">${h(V.leader.when)}</p></div></div>
+${sheet("cv-lead", "navy", `${MEDAL}<div class="wrap"><div class="lead-top">${tile(V.leader, "round")}<div><h2 id="cv-lead-h">${h(V.leader.role)}, FUUAST Pharmacy Society</h2><p class="when">${h(V.leader.when)}</p></div></div>
   <dl class="sums">${V.numbers.slice(0, 3).map(([n, t]) => `<div><dt>${count(n)}</dt><dd>${h(t)}</dd></div>`).join("")}</dl>
   <div class="lead-points">${points(V.leader)}</div>${story(V.leader)}</div>`, "cvlead")}
 ${sheet("cv-paper", "tint", `<div class="wrap paper-cols"><div><h2 id="cv-paper-h">Published research</h2><p class="first">${h(P.title)}</p><p class="org">${h(P.where)}</p><p class="story"><a href="${P.doi}" target="_blank" rel="noopener">${short(P.doi)}<span class="sr"> (opens in a new tab)</span></a></p></div>
   <figure class="patients" data-play><svg viewBox="0 0 ${cols * 10} ${Math.ceil(P.of / cols) * 10}" role="img" aria-label="${P.of} dots, one for each patient. ${P.found} are filled.">${dots}</svg><figcaption><b>${count(String(P.found))} of ${P.of} patients</b> had a possible drug interaction (${h(P.share)}). Each dot is one patient.</figcaption></figure></div>`, "cvpaper")}
 ${sheet("cv-made", "", `<div class="wrap"><h2 id="cv-made-h">Projects</h2>
-  <h3 class="sub">Digital health</h3><ul class="cv-tools" role="list">${V.tools.map((t) => `<li><a class="whole" href="${t.page || t.url}"${t.page ? " data-morph" : ' target="_blank" rel="noopener"'}>${shot(t)}<h4>${h(t.name)} <span class="st">${h(t.stage)}</span>${t.page ? "" : '<span class="sr"> (opens in a new tab)</span>'}</h4><p>${h(t.line)}</p></a></li>`).join("")}</ul><p class="org">${h(V.note)} <a href="/#more">See all ${h("{builds}")} builds</a></p>
+  <h3 class="sub">Digital health</h3><ul class="cv-tools" role="list">${V.tools.map((t) => `<li><a class="whole" href="${t.page || t.url}"${t.page ? " data-morph" : ' target="_blank" rel="noopener"'}>${shot(t)}<h4>${h(t.name)} <span class="st">${h(t.stage)}</span>${t.page ? "" : '<span class="sr"> (opens in a new tab)</span>'}</h4><p>${h(t.line)}</p></a></li>`).join("")}</ul><p class="org">${h(V.note)} <a href="/portfolio#more">See all ${h("{builds}")} builds</a></p>
   <h3 class="sub">Brand planning</h3><ol class="plans" role="list">${V.brands.map(([when, name, part, what]) => `<li><p class="when">${h(when)}</p><h4>${h(name)}</h4><p>${h(part)}. ${b(what)}</p></li>`).join("")}</ol></div>`, "cvmade")}
 ${sheet("cv-learn", "tint", `<div class="wrap learn-cols"><div><h2 id="cv-learn-h">Education</h2><ul class="badges" role="list">${V.education.map(badge).join("")}</ul><p class="org">${h(V.registration)}.</p></div><div><h2>Certificates</h2><ul class="badges" role="list">${V.certificates.map(badge).join("")}</ul></div></div>`, "education")}
 <section class="sheet navy last cv-end" id="cv-end" aria-labelledby="cv-end-h"><div class="wrap"><h2 id="cv-end-h">${h(V.end)}</h2><div class="acts">${link("Message me on WhatsApp", "whatsapp", "btn go", " about a role")}${link("Email me", "email", "btn", " about a role")}${link("Download PDF", pdf, "btn")}</div></div></section>`;

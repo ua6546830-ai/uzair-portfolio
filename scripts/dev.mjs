@@ -22,6 +22,7 @@ createServer(async (req, res) => {
     res.writeHead(r.status, { "content-type": "application/json" }).end(await r.text()); return;
   }
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (p === "/resume" || p === "/cv") { res.writeHead(308, { location: `/${new URL(req.url, "http://x").search}` }).end(); return; } // as in vercel.json
   if (p.endsWith("/")) p += "index.html";
   let file = join(DIST, p);
   if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }

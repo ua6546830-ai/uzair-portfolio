@@ -48,6 +48,14 @@
 .cv-skills dl > div { position: relative; } .cv-skills dd { color: var(--ink-2); line-height: 1.4; }
 .cv-skills .fit dt { color: var(--cobalt); } .cv-skills .fit dd { color: var(--ink); }
 
+/* the gold medal hangs from the top edge of the navy sheet */
+#cv-lead > .inner { position: relative; }
+.medal { position: absolute; top: calc(-1 * clamp(5rem, 14vw, 8.5rem)); right: max(var(--edge), calc(50% - 600px)); width: 84px; transform-origin: 50% 0; pointer-events: none; }
+.medal svg { width: 100%; height: auto; overflow: visible; stroke: none; filter: drop-shadow(0 14px 16px rgba(4, 8, 26, .55)); }
+.rib { fill: #2346C9; } .rib-2 { fill: #BCC9F8; } .gold { fill: #E3AE3C; } .gold-2 { fill: #F4CE6B; stroke: #B98118; stroke-width: 1.5; } .star { fill: #B98118; }
+/* a capsule rides the line to where you are reading */
+.jobs .ride { display: none; }
+.up { display: inline-block; overflow: clip; overflow-clip-margin: .12em; vertical-align: top; } .up > span { display: inline-block; }
 .lead-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); } .lead-top > div { flex: 1 1 18rem; } .lead-top .when { margin-top: var(--s2); font-size: 1.125rem; }
 .lead-top + .sums { margin-top: var(--s8); } .navy .sums dt { color: #fff; font-variant-numeric: tabular-nums; } .navy .sums dd { color: var(--sky); }
 .lead-points { margin-top: var(--s7); } .lead-points li { break-inside: avoid; padding-bottom: var(--s3); font-size: 1.125rem; line-height: 1.45; } .lead-points li::marker { color: var(--sky); }
@@ -68,6 +76,7 @@
 
 @media (min-width: 35em) { .plans { grid-template-columns: 1fr 1fr; } .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); } .job-top .when { flex: none; } }
 @media (min-width: 43.75em) {
+  .medal { width: 116px; } #cv-lead .lead-top { padding-right: 150px; } .jobs .ride { left: 35px !important; }
   .cv-creds, .cv-tools { grid-template-columns: repeat(3, 1fr); } .cv-creds li { flex-direction: column; align-items: start; gap: var(--s3); }
   .jobs li[data-job] { grid-template-columns: 72px minmax(0, 1fr); gap: var(--s5); } .jobs .tile { width: 72px; height: 72px; padding: 9px; border-radius: 18px; } .jobs::before, .jobs::after { left: 35px; }
   .lead-points ul { columns: 2; column-gap: var(--s8); } .cv-skills dl { grid-template-columns: 1fr 1fr; }
@@ -82,14 +91,27 @@
 /* ---- movement. Words can be read at every moment of it */
 @media (prefers-reduced-motion: no-preference) {
   .cv-face img { transform-origin: 50% 100%; animation: settle 1.7s var(--ease) backwards; }
+  .up > span { animation: word .9s calc(var(--i) * .06s) var(--ease) backwards; } @keyframes word { from { translate: 0 1.25em; rotate: 5deg; } }
+  .cv-face .lit { animation: unveil 1.1s var(--ease) backwards; } @keyframes unveil { from { clip-path: inset(100% 0 0 0 round 28px); } to { clip-path: inset(0 round 28px); } }
+  .cv-face { transition: transform .5s var(--ease); }
+  .medal { animation: swing 5s ease-in-out infinite; } @keyframes swing { 0%, 100% { rotate: -3.5deg; } 50% { rotate: 3.5deg; } }
   .cv-creds .tile { animation: stamp .7s calc(.35s + var(--i) * .12s) var(--spring) backwards; } @keyframes stamp { from { scale: .5; rotate: -14deg; } }
   .picks button { transition: background-color var(--fast), color var(--fast), box-shadow var(--mid), scale var(--mid) var(--spring); } .picks button:active { scale: .95; }
   li:not(.fit) > .job::before { transition: opacity var(--slow); } .cv-skills :is(dt, dd) { transition: color var(--slow); }
   .pane { transition: translate .7s var(--ease), rotate .7s var(--ease); } @media (hover: hover) { .whole:hover .pane { translate: 0 -3%; rotate: -1deg; } }
-  .wait .hit { fill: transparent; } .play .hit { animation: dose-in .45s var(--t) var(--ease) backwards; transform-box: fill-box; transform-origin: 50% 50%; } @keyframes dose-in { from { fill: transparent; scale: .3; } }
+  /* the patients come from all over, take their places, and then the ones with an interaction fill in */
+  .patients svg { overflow: visible; } .wait circle { translate: var(--dx) var(--dy); } .wait .hit { fill: transparent; }
+  .play circle { animation: gather 1.1s calc(var(--t) * .25) var(--ease) backwards; } .play .hit { animation: gather 1.1s calc(var(--t) * .25) var(--ease) backwards, dose-in .4s calc(1s + var(--t)) var(--ease) backwards; }
+  @keyframes gather { from { translate: var(--dx) var(--dy); } } @keyframes dose-in { from { fill: transparent; } }
   @supports (animation-timeline: view()) {
     /* one reading line at 60% of the screen: the cobalt line ends there, and each logo turns upright as it passes */
     .jobs::after { animation: fill-down linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; }
+    .jobs .ride { display: block; position: absolute; z-index: 0; left: 27px; top: 20px; bottom: 40px; width: 2px; animation: ride linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; }
+    .ride i { position: absolute; left: -8px; bottom: -17px; width: 18px; height: 34px; border-radius: 9px; background: linear-gradient(var(--cobalt) 50%, #fff 50%); box-shadow: inset 0 0 0 2px var(--cobalt), 0 8px 14px -6px rgba(35, 70, 201, .8); }
+    @keyframes ride { from { transform: translateY(-100%); } to { transform: none; } }
+    .cv-top { view-timeline: --cvtop; } .cv-face img { animation: settle 1.7s var(--ease) backwards, sinkdown linear both; animation-timeline: auto, --cvtop; animation-range: normal, exit; } @keyframes sinkdown { to { translate: 0 60px; } }
+    /* each screenshot scrolls inside its frame as you scroll the page */
+    .cv-tools .set { view-timeline: --shot; } .pane { animation: reel linear both; animation-timeline: --shot; animation-range: cover; } @keyframes reel { from { transform: translateY(26%); } to { transform: translateY(-12%); } }
     .jobs .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; } @keyframes upright { from { rotate: -16deg; scale: .72; } }
     .round { animation: roll linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; } @keyframes roll { from { rotate: -200deg; } }
     .cv-tools .set { animation: tip linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
@@ -97,4 +119,4 @@
     .badges .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
   }
 }
-@media print { .cv-top > .inner { margin: 0; padding: 0; } .patients svg { max-width: 22rem; } .patients .hit { fill: #2346C9 !important; } .cv-end { display: none; } .lens-row, .story { display: none !important; } .jobs::after { display: none; } .cv-cols, .learn-cols { gap: 1.5rem; } .jobs li[data-job], .cv-tools li, .badges li { break-inside: avoid; } .navy .sums dt, .navy .when, .navy .sums dd { color: var(--ink); } .cv-tools { grid-template-columns: repeat(3, 1fr); } }
+@media print { .cv-top > .inner { margin: 0; padding: 0; } .patients svg { max-width: 22rem; } .patients .hit { fill: #2346C9 !important; } .cv-end, .medal, .jobs .ride { display: none !important; } .lens-row, .story { display: none !important; } .jobs::after { display: none; } .cv-cols, .learn-cols { gap: 1.5rem; } .jobs li[data-job], .cv-tools li, .badges li { break-inside: avoid; } .navy .sums dt, .navy .when, .navy .sums dd { color: var(--ink); } .cv-tools { grid-template-columns: repeat(3, 1fr); } }

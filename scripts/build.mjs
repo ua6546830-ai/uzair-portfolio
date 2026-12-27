@@ -88,15 +88,17 @@ const sheet = (id, cls, body, key = id) => `
 </section>`;
 
 // ---------- the bars: top, phone menu, and the glass bar at the bottom
-const NAV = [["Work", "/#work"], ["Services", "/#services"], ["Strengths", "/#skills"], ["Experience", "/#experience"], ["Education", "/#education"], ["Contact", "/#contact"]];
-const MENU = [...NAV.slice(0, 4), ["More builds", "/#more"], NAV[4], ["Questions", "/#questions"], NAV[5], ["CV", "/resume"]];
+const NAV = [["Work", "/portfolio#work"], ["Services", "/portfolio#services"], ["Strengths", "/portfolio#skills"], ["Experience", "/portfolio#experience"], ["Education", "/portfolio#education"], ["Contact", "/portfolio#contact"]];
+const MENU = [...NAV.slice(0, 4), ["More builds", "/portfolio#more"], NAV[4], ["Questions", "/portfolio#questions"], NAV[5], ["CV", "/"]];
 const SOUND = `${I('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/>')}`;
-const header = `
+// on the CV, Experience and Education point to its own sections
+const here = (path, u) => (path === "/" ? u.replace("/portfolio#experience", "#cv-work").replace("/portfolio#education", "#cv-learn") : u);
+const header = (path) => `
 <header class="top">
-  <a class="name" href="/#top">${h(person.name)}</a>
-  <nav class="links" aria-label="Main" data-links><ul role="list">${NAV.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav>
+  <a class="name" href="/">${h(person.name)}</a>
+  <nav class="links" aria-label="Main" data-links><ul role="list">${NAV.map(([t, u]) => `<li><a href="${here(path, u)}">${t}</a></li>`).join("")}</ul></nav>
   <button class="ask-open" type="button" aria-haspopup="dialog" data-ask>${img("ask-head", "", "")}<span>${h(C.ask.button)}</span></button>
-  <details class="menu" data-menu><summary>Menu</summary><nav class="glass" aria-label="Menu"><ul role="list">${MENU.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul></nav></details>
+  <details class="menu" data-menu><summary>Menu</summary><nav class="glass" aria-label="Menu"><ul role="list">${MENU.map(([t, u]) => `<li><a href="${here(path, u)}">${t}</a></li>`).join("")}</ul></nav></details>
   <i class="read" aria-hidden="true"></i>
 </header>`;
 const DOCK = [
@@ -109,7 +111,7 @@ const DOCK = [
 const dock = `
 <nav class="dock" aria-label="Find me" data-dock><ul class="glass" role="list">
 ${DOCK.map(([t, u, d]) => `<li><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${I(d)}<span class="tip">${t}</span>${u.startsWith("http") ? NEW_TAB : ""}</a></li>`).join("")}
-<li class="roomy"><a href="/resume">${I('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>')}<span class="tip">CV</span></a></li>
+<li class="roomy"><a href="/">${I('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>')}<span class="tip">CV</span></a></li>
 <li class="cut"><button type="button" aria-pressed="false" data-sound>${SOUND}<span class="tip">Sound</span></button></li>
 <li><a href="#top" data-top>${I('<path d="M12 19V5.5M6 11l6-6 6 6"/>')}<span class="tip">Back to top</span></a></li>
 </ul></nav>`;
@@ -122,7 +124,7 @@ const hero = `
     <div class="say">
       <h1 id="hero-h">${tie(rich(H.headline))}</h1>
       <p>${h(H.short)}</p>
-      <div class="acts">${link("See my work", "/#work", "btn go")}${HAS_PDF ? link("Download CV", PDF, "btn") : link("See my CV", "/resume", "btn")}<a class="txt" href="/#services">${h(H.problem)}</a></div>
+      <div class="acts">${link("See my work", "/portfolio#work", "btn go")}${HAS_PDF ? link("Download CV", PDF, "btn") : link("See my CV", "/", "btn")}<a class="txt" href="/portfolio#services">${h(H.problem)}</a></div>
     </div>
     <div class="me">
       ${lit("day", `<picture><source media="(min-width: 43.75em)" srcset="/img/uzair-cut-960.webp" width="960" height="960">${img("uzair-cut-640", `Portrait of ${person.name}`, 'fetchpriority="high"')}</picture>`)}
@@ -193,7 +195,7 @@ const skills = sheet("skills", "navy keys", `<div class="wrap"><div class="intro
 const E = C.experience;
 const art = (c) => (c.img ? `<div class="set pic-set">${lit(c.look)}<span class="poster">${img(c.img, "")}</span></div>` : `<div class="set">${lit(c.look)}<span class="slide glass">${DRAWING[c.art]}</span></div>`);
 const job = (x, i) => { const c = CASES[x.slug]; return `<li style="--i:${i}"><a class="whole" href="/work/${x.slug}" data-morph><div class="words"><p class="when"><b>${h(x.when)}</b> ${h(x.org)}</p><p class="role" id="j${i}-r">${h(x.role)}</p><h3 id="j${i}-t">${h(c.title)}</h3><span class="go-on" id="j${i}-go">Read the story</span></div>${art(c)}</a></li>`; };
-const experience = sheet("experience", "", `<div class="wrap"><div class="intro row"><h2 id="experience-h">${h(E.heading)}</h2>${link("See my CV", "/resume", "btn")}</div><ol class="stack" role="list">${E.items.map(job).join("")}</ol></div>`);
+const experience = sheet("experience", "", `<div class="wrap"><div class="intro row"><h2 id="experience-h">${h(E.heading)}</h2>${link("See my CV", "/", "btn")}</div><ol class="stack" role="list">${E.items.map(job).join("")}</ol></div>`);
 
 // ---------- more builds: a strip that moves sideways as you scroll down; on phones you swipe it
 const M = C.more;
@@ -242,7 +244,7 @@ const contact = `
     <div class="intro"><h2 id="contact-h">${h(W.heading)}</h2><p class="first">${h(W.line)}</p></div>
     <div class="host" data-host aria-hidden="true">${img("pose-wave-l", "")}</div>
     <div class="halves">
-      <div class="glass blue"><h3>${h(W.hiring[0])}</h3><p>${h(W.hiring[1])}</p><div class="acts">${HAS_PDF ? link("Download CV", PDF, "btn go") : link("See my CV", "/resume", "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
+      <div class="glass blue"><h3>${h(W.hiring[0])}</h3><p>${h(W.hiring[1])}</p><div class="acts">${HAS_PDF ? link("Download CV", PDF, "btn go") : link("See my CV", "/", "btn go")}${link("Email me", "email", "btn", " about a role")}</div></div>
       <div class="glass blue"><h3>${h(W.freelance[0])}</h3><p>${h(W.freelance[1])}</p><div class="acts">${link("WhatsApp me", "whatsapp", "btn go", " about a project")}${link("Email me", "email", "btn", " about a project")}</div></div>
     </div>
     <form class="glass blue write" data-write hidden data-words="${esc(JSON.stringify(Object.fromEntries(["sent", "missing", "ready", "failed"].map((k) => [k, smart(FORM[k])]))))}"><h3>${h(FORM.heading)}</h3>
@@ -256,7 +258,7 @@ const contact = `
   </div>
 </section>`;
 const footer = `
-<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/resume">CV</a><a href="/privacy">Privacy</a><button type="button" data-share hidden>Share</button><a href="#top">Back to top</a></p></div></footer>`;
+<footer class="navy"><div class="wrap"><p>© ${site.updated.slice(0, 4)} ${h(person.name)}, ${h(person.city)}</p><p><a href="/">CV</a><a href="/privacy">Privacy</a><button type="button" data-share hidden>Share</button><a href="#top">Back to top</a></p></div></footer>`;
 
 // ---------- case pages, one for each tool and each job
 const field = (title, body) => `<div class="field"><h3>${h(title)}</h3>${body}</div>`;
@@ -281,11 +283,11 @@ ${c.numbers || c.builds ? `<section class="sheet" aria-labelledby="out-h"><div c
   ${c.builds ? `${c.numbers ? '<h3 class="made">Built along the way</h3>' : ""}<ul class="builds still" role="list">${c.builds.map((b) => strip(byName(b)).replace(/<li id="[^"]*"/, "<li")).join("")}</ul>` : ""}</div></div></section>` : ""}`;
   return { title: p ? `${p.name}: case study by ${person.name}` : `${c.title}: ${person.name}`, description: p ? `${p.short} ${p.limit}` : `${c.line} ${x.role}, ${x.org.replace(/, Karachi$/, "")}.`, html: `
 <section class="sheet first-sheet opener" aria-labelledby="case-h" data-guide="case"><div class="inner"><div class="wrap">
-  <p class="back"><a href="/#${p ? "work" : "experience"}">${p ? "All work" : "All experience"}</a><button class="glass hear" type="button" aria-pressed="false" data-sound>${SOUND}<span>Sound</span></button></p>
+  <p class="back"><a href="/portfolio#${p ? "work" : "experience"}">${p ? "All work" : "All experience"}</a><button class="glass hear" type="button" aria-pressed="false" data-sound>${SOUND}<span>Sound</span></button></p>
   <div class="open-say">${openers[0]}${openers[1]}${openers[2]}</div><div class="open-pic">${openers[3]}${openers[4] ? `<p class="cap">${openers[4]}</p>` : ""}</div>
 </div></div></section>${body}
 <section class="sheet navy last next" id="next" aria-labelledby="next-h"><div class="wrap"><a class="whole" href="/work/${next}" data-morph><div><p>Next</p><h2 id="next-h">${h(n.title)}</h2><p>${h(n.small)}</p></div>${n.pic}</a>
-  <div class="acts"><a class="btn go" href="/#contact">Get in touch</a>${link("See my CV", "/resume", "btn")}</div></div></section>` };
+  <div class="acts"><a class="btn go" href="/portfolio#contact">Get in touch</a>${link("See my CV", "/", "btn")}</div></div></section>` };
 };
 
 // Ask Uzair: opens from the top bar or from the mascot. Every answer is text that is already on the site.
@@ -359,7 +361,7 @@ ${path === "/" ? '<script src="/boot.js"></script>' : ""}
 </head>
 <body>
 ${path === "/" ? veil : ""}<a class="skip" href="#main">Skip to content</a>
-${header}
+${header(path)}
 <main id="main">${whole(main)}
 </main>${footer}${dock}
 <aside class="guide" data-follow aria-label="Guide"></aside>${ask}
@@ -368,26 +370,27 @@ ${header}
 </html>
 `;
 const ldTag = (x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
-const home = page({ path: "/", title: site.title, description: site.description, styles: ["home.css"], more: ldTag(ld), main: hero + plainWords + work + services + skills + experience + more + training + questions + order + contact });
+const [who, profile, website, ...rest] = ld["@graph"];
+const home = page({ path: "/portfolio", title: `Work and services: ${person.name}`, description: site.description, styles: ["home.css"], more: ldTag({ ...ld, "@graph": rest }), main: hero + plainWords + work + services + skills + experience + more + training + questions + order + contact });
 const cases = ORDER.map((slug) => { const c = casePage(slug); return [slug, page({ path: `/work/${slug}`, title: c.title, description: c.description, type: "article", styles: ["home.css", "case.css"], main: c.html,
   more: ldTag({ "@context": "https://schema.org", "@type": "CreativeWork", name: plain(c.title), description: plain(c.description), url: `${URL_}/work/${slug}`, inLanguage: site.lang, dateModified: site.updated, author: { "@type": "Person", "@id": `${URL_}/#person`, name: person.name, url: `${URL_}/` } }) })]; });
 
 // the CV: its words are in content/cv.json, its two layouts (screen and paper) in cv.mjs
 const V = JSON.parse(read("content/cv.json")), kit = { person, site, h, img, lit, link, sheet, tie, pdf: PDF };
 for (const l of V.lens.items) for (const [list, all] of [[l.jobs, V.jobs.map((j) => j.id)], [l.skills, V.skills.map(([k]) => k)]]) for (const x of list) if (!all.includes(x)) throw new Error(`cv.json: "${l.label}" points to "${x}", which is not there`);
-const resume = page({ path: "/resume", title: `CV: ${person.name}, Pharm.D`, description: V.about, styles: ["home.css", "case.css", "cv.css"], more: '<script src="/cv.js" type="module"></script>', main: web(V, kit) });
+const cv = page({ path: "/", title: site.title, description: V.about, styles: ["home.css", "case.css", "cv.css"], more: ldTag({ ...ld, "@graph": [who, { ...profile, description: V.about }, website] }) + '<script src="/cv.js" type="module"></script>', main: web(V, kit) });
 
 const privacy = page({ path: "/privacy", title: `Privacy: ${person.name}`, description: C.privacy.line, type: "website", styles: ["home.css", "case.css"], main: `
 <section class="sheet first-sheet" aria-labelledby="privacy-h"><div class="inner"><div class="wrap priv"><p class="back"><a href="/">Home</a></p><h1 id="privacy-h">${h(C.privacy.heading)}</h1><p class="first">${h(C.privacy.line)}</p>${C.privacy.items.map(([a, b]) => `<h2>${h(a)}</h2><p>${h(b)}</p>`).join("")}</div></div></section>` });
 const lost = `${head({ title: `Page not found: ${person.name}`, index: false, styles: ["tokens.css", "site.css"] })}
 </head>
-<body class="lost"><main class="wrap"><h1>That page is not here.</h1><p>The link may be old. Everything is on the home page.</p><div class="acts">${link("Go to the home page", "/", "btn go")}${link("See my CV", "/resume", "btn")}</div></main></body>
+<body class="lost"><main class="wrap"><h1>That page is not here.</h1><p>The link may be old. Start again from my CV or my work.</p><div class="acts">${link("Go to my CV", "/", "btn go")}${link("See my work", "/portfolio", "btn")}</div></main></body>
 </html>
 `;
 
 // ---------- write dist
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(join(OUT, "resume"), { recursive: true });
+mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, "public"), OUT, { recursive: true });
 const write = (name, text) => writeFileSync(join(OUT, name), text);
 for (const f of ["main.js", "light.js", "guide.js", "mascot.js", "sound.js", "chat.js", "end.js", "boot.js", "cv.js"]) write(f, read("src", f));
@@ -395,10 +398,10 @@ const POSES = [...new Set(Object.values(G).map(([p]) => p))];
 write("rig.json", JSON.stringify(Object.fromEntries(POSES.map((p) => [p, toRig(p)]))));
 write("chat.json", JSON.stringify(knowledge(C, CASES, { plain, smart, href, count: { Builds: fill("{Builds}"), health: COUNT.health } })));
 write("guide.json", JSON.stringify(G));
-write("index.html", home);
+write("index.html", cv);
+write("portfolio.html", home);
 mkdirSync(join(OUT, "work"), { recursive: true });
 for (const [slug, html] of cases) write(`work/${slug}.html`, html);
-write("resume/index.html", resume);
 if (process.env.PAPER) write("paper.html", cvPaper(V, kit)); // only for print.mjs
 write("privacy.html", privacy);
 write("uzair-ahmad.vcf", ["BEGIN:VCARD", "VERSION:3.0", `N:${person.name.split(" ").reverse().join(";")};;;`, `FN:${person.name}`, "TITLE:Pharm.D", `EMAIL;TYPE=INTERNET:${person.email}`, `TEL;TYPE=CELL:${person.phone.replace(/\s/g, "")}`, `URL:${URL_}`, `URL:${person.links[0].url}`, "ADR;TYPE=WORK:;;;Karachi;;;Pakistan", "END:VCARD", ""].join("\r\n"));
@@ -406,7 +409,7 @@ write("404.html", lost);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${URL_}/</loc><lastmod>${site.updated}</lastmod></url>
-${["/resume", "/privacy", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
+${["/portfolio", "/privacy", ...ORDER.map((x) => `/work/${x}`)].map((u) => `  <url><loc>${URL_}${u}</loc><lastmod>${site.updated}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}/sitemap.xml\n`);
@@ -430,10 +433,11 @@ ${T.certificates.map((c) => `- ${c.name} (${c.org}, ${c.when})`).join("\n")}
 - Email: ${person.email}
 - Phone and WhatsApp: ${person.phone}
 ${person.links.map((l) => `- ${l.label}: ${l.url}`).join("\n")}
-- CV: ${URL_}/resume
+- CV: ${URL_}/
+- Work and services: ${URL_}/portfolio
 `);
 write("site.webmanifest", JSON.stringify({ name: person.name, short_name: "Uzair", start_url: "/", display: "browser", background_color: site.themeColor, theme_color: site.themeColor, icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }, null, 2));
 
-const left = [home, resume, lost, ...cases.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
+const left = [home, cv, lost, ...cases.map((c) => c[1])].flatMap((p) => p.match(/\{(builds|health|more)\}/gi) || []);
 if (left.length) throw new Error(`unfilled counts: ${left}`);
 console.log(`built dist/ (${COUNT.builds} builds, ${COUNT.health} for health; home page ${(home.length / 1024).toFixed(0)} KB; ${cases.length} case pages)`);
