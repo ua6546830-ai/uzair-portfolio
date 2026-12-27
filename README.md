@@ -4,7 +4,7 @@ Plain HTML, CSS and a little JavaScript, built by one small Node script. No fram
 
 ## Change the words
 
-Everything you read on the site is in **`content/site.json`**. The home page, résumé, PDF, search data and the chat all use it, so one edit changes them all.
+Everything you read on the site is in **`content/site.json`**. The home page, search data and the chat all use it, so one edit changes them all. The CV has its own file, **`content/cv.json`**, which makes both the page at `/resume` and the PDF.
 
 | To change | Edit |
 |---|---|
@@ -23,9 +23,9 @@ Everything you read on the site is in **`content/site.json`**. The home page, r�
 | Name and greeting of the chat | `ask` |
 | "Keep scrolling" buttons | `cue` |
 | Order builder, contact form, rating, privacy page | `order`, `form`, `rate`, `privacy` |
-| Résumé headline, summary and skills | `resume` |
+| Everything on the CV, web page and PDF | `content/cv.json` |
 
-Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the résumé already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
+Each job has its own page at `/work/NAME`. Its title, story and drawings are in **`content/cases.json`**. The two tools' pages come from `featured`. The PharmEvo page uses only what the CV already says: no brand, artwork or figures. Add more only once you know your internship agreement allows it. This repository may be public, so never put unpublished company work in it.
 
 The short lines on the home page are the `short` fields. The mascot's lines and poses are in `guide`.
 
@@ -49,9 +49,9 @@ npm run build    # writes dist/
 
 Needs Node 18 or newer.
 
-## Refresh the PDF résumé and share picture
+## Refresh the PDF CV and share picture
 
-Do this after changing your headline, experience, projects or contact details:
+Do this after changing `content/cv.json`, your headline or your contact details. If you add words to the CV, check that the PDF still fits its two pages:
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once
@@ -79,7 +79,8 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 | `content/handwriting.json` | The handwriting under the glass cross |
 | `src/tokens.css` | Colours, fonts, sizes, spacing, glass and timing, each set once |
 | `src/site.css`, `src/home.css`, `src/case.css` | Layout: shared parts, the home page, the job and tool pages |
-| `src/resume.css`, `src/print.css` | The résumé, and the site on paper |
+| `scripts/cv.mjs`, `src/cv.css`, `src/cv.js` | The CV: its web page, its paper layout, and "What are you hiring for?". A link such as `/resume?for=brand` (or `digital`, `hospital`, `quality`) opens with that choice made |
+| `src/print.css` | The site on paper |
 | `src/motion.css` | Everything that moves. It switches off for people who ask their device for less motion |
 | `src/main.js` | The phone menu, the bottom bar, the strengths keys and the highlights that follow you. The page works without it |
 | `src/guide.js`, `src/mascot.js`, `scripts/rig.mjs` | The living mascot: where he stands, how he moves, and his joints. He is your own drawing, bent and blinked in the browser |
@@ -101,4 +102,4 @@ The address is **uzair-portfolio-murex.vercel.app**. Vercel publishes it from th
 
 ## Fonts and rights
 
-Newsreader and Source Sans 3 are free fonts under the SIL Open Font License (`public/fonts/LICENSES.txt`). Text and pictures © Uzair Ahmad. The institute logos belong to the institutes. They appear only beside the course studied there.
+Newsreader and Source Sans 3 are free fonts under the SIL Open Font License (`public/fonts/LICENSES.txt`). Text and pictures © Uzair Ahmad. The institute logos belong to the institutes. They appear only beside the course studied or the work done there.

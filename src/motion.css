@@ -176,6 +176,7 @@
   }
   /* ---- between pages: the picture you pressed travels to its new place */
   .open-pic .set { view-transition-name: shot; }
+  ::view-transition-group(portrait) { animation-duration: .6s; animation-timing-function: var(--ease); }
   ::view-transition-group(shot) { animation-duration: .55s; animation-timing-function: var(--ease); }
   ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
 }

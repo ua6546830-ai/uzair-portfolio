@@ -1,6 +1,6 @@
-// Makes the files that are pictures of the site: the PDF résumé, the card shown when the link is shared, and the still
+// Makes the files that are pictures of the site: the PDF CV, the card shown when the link is shared, and the still
 // pictures of the light (what people see before light.js starts, or if it never does).     npm run print
-// The first two are drawn from content/site.json, so they always say what the site says.
+// The PDF is drawn from content/cv.json and the card from content/site.json, so they always say what the site says.
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium). The site itself needs nothing.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, extname, dirname } from "node:path";
@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const build = () => execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs")], { stdio: "inherit" });
+const build = (env = {}) => execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs")], { stdio: "inherit", env: { ...process.env, ...env } });
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { console.error("Playwright not found: npm i -D playwright && npx playwright install chromium"); process.exit(1); }
 
@@ -46,11 +46,11 @@ const [stills, large] = await page.evaluate(async () => {
   return [Object.keys(LOOKS).map((name) => [name, draw(name, wide[name], "image/webp", 0.97).split(",")[1]]), draw("day", [474, 630])];
 });
 for (const [name, bytes] of stills) writeFileSync(join(ROOT, `public/img/light-${name}.webp`), Buffer.from(bytes, "base64"));
-build();
+build({ PAPER: "1" });
 const ready = () => page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => [...document.fonts].filter((f) => f.status === "error").length));
 for (const [path, save] of [
   ["/card", () => page.screenshot({ path: join(ROOT, "public/og.jpg"), type: "jpeg", quality: 88 })],
-  ["/resume", () => page.pdf({ path: join(ROOT, "public/uzair-ahmad-resume.pdf"), preferCSSPageSize: true, tagged: true, outline: true })],
+  ["/paper.html", () => page.pdf({ path: join(ROOT, "public/uzair-ahmad-resume.pdf"), preferCSSPageSize: true, printBackground: true, tagged: true, outline: true })],
 ]) {
   await page.goto(`http://site.local${path}`);
   if (await ready()) throw new Error(`a font did not load on ${path}`);

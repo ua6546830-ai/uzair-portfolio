@@ -5,7 +5,7 @@
     "description": "Pharm.D graduate and IBA-trained marketer in Karachi. Plans pharma brands and builds AI-backed healthcare tools. Open to full-time and freelance work.",
     "lang": "en-GB",
     "themeColor": "#EFE9DD",
-    "updated": "2026-12-23"
+    "updated": "2026-12-27"
   },
   "person": {
     "name": "Uzair Ahmad",
@@ -288,7 +288,7 @@
       },
       {
         "role": "Regulatory and Forensic Intern",
-        "org": "Provisional Drug Testing Lab",
+        "org": "Provincial Drug Testing Laboratory, Karachi",
         "when": "Jul to Aug 2025",
         "points": [
           "Ran quality tests with UV and mass spectrometry under good manufacturing practice (GMP), and prepared batch release documents."
@@ -518,33 +518,6 @@
     "about": "Automatic answers from this site",
     "greeting": "Assalam o Alaikum! Ask me about Uzair's work. I answer from what's on this site."
   },
-  "resume": {
-    "headline": "Pharm.D graduate for pharma brand management, healthcare marketing and digital-health product",
-    "registration": "Pharmacy council registration applied for",
-    "summary": "Pharm.D graduate (FUUAST, December 2026) with a Diploma in Brand Management and Marketing from IBA Karachi. As a Marketing Intern in PharmEvo's Cardio Division, redesigned a detail aid for a lipid-lowering brand and co-developed a campaign strategy with the team. Made {builds} builds, {health} of them for health, including the Nigahban eye-check prototype and the AMR-Shield PK antibiotic demo. As President of the FUUAST Pharmacy Society, led a free skills programme for 127+ students.",
-    "skills": [
-      [
-        "Pharma marketing",
-        "Brand and campaign planning, positioning, launch messaging, competitor research, market data (IQVIA), detail aids"
-      ],
-      [
-        "Digital marketing",
-        "Social media (Instagram, LinkedIn), content planning, copywriting, carousels and slides, mobile video"
-      ],
-      [
-        "Health products and AI",
-        "Problem research, proposals, first working versions (MVPs), form-to-report automation, English and Urdu interfaces, safety rules, made-up test data"
-      ],
-      [
-        "Clinical and quality",
-        "Medicine order checks (emergency, cancer), patient counselling, medical writing, GMP, quality control, UV and mass spectrometry, HPLC"
-      ],
-      [
-        "Leadership and working style",
-        "Team leadership, project management (Google certificate), event direction, partnerships, problem solving, analytical thinking, evidence synthesis, adaptability"
-      ]
-    ]
-  },
   "scene": {
     "heading": "I turn clinical language into plain words.",
     "a": [
@@ -559,6 +532,26 @@
     ]
   },
   "guide": {
+    "cv": [
+      "present",
+      "My whole CV. Scroll and I'll walk you through it."
+    ],
+    "cvwork": [
+      "point-right",
+      "Tell me the job. I'll put the best match first."
+    ],
+    "cvlead": [
+      "celebrate",
+      "Two years, 60+ volunteers and one gold medal."
+    ],
+    "cvmade": [
+      "laptop",
+      "Press one to open it."
+    ],
+    "cvpaper": [
+      "tablet",
+      "One dot is one patient."
+    ],
     "hero": [
       "wave",
       "Assalam o Alaikum! Scroll down, I'll show you round."

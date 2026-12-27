@@ -68,7 +68,7 @@ button.btn { border: 0; font-family: var(--sans); cursor: pointer; }
 .hero { margin-top: -70px; padding-bottom: var(--s6); overflow-x: clip; }
 .me { order: -1; position: relative; margin-inline: calc(-1 * var(--edge)); }
 .me .lit { height: 16.5rem; border-radius: 0 0 var(--r-lit) var(--r-lit); }
-.me picture { position: absolute; left: 50%; top: 4.625rem; width: 13.25rem; translate: -50%; }
+.me picture { position: absolute; left: 50%; top: 4.625rem; width: 13.25rem; translate: -50%; view-transition-name: portrait; } /* it travels to the CV page */
 .me picture img { width: 100%; height: auto; }
 .me .slide { margin: -4.75rem 10px 0; font-size: .875rem; line-height: 1.25; }
 .me .end { font-size: .875rem; text-align: center; text-wrap: balance; }

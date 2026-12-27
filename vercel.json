@@ -5,6 +5,7 @@
   "installCommand": "",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/cv", "destination": "/resume", "permanent": false }],
   "headers": [
     {
       "source": "/fonts/(.*)",

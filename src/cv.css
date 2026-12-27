@@ -1,0 +1,100 @@
+/* The CV page. A cobalt line runs through the jobs and fills as you read; everything else sits still around it. */
+.cv-top > .inner { margin-top: -70px; padding: 6.5rem 0 clamp(4.5rem, 9vw, 6.5rem); }
+.cv-top .wrap { display: grid; gap: var(--s6) var(--s8); }
+.cv-top h1 { font-size: clamp(2.25rem, 1.35rem + 3.7vw, 4.5rem); text-wrap: balance; }
+.cv-top .first { margin-top: var(--s4); }
+.cv-top .acts { margin-top: var(--s5); }
+.reach { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin-top: var(--s4); }
+.reach li, .reach a { display: inline-flex; align-items: center; min-height: 44px; }
+.cv-face .lit { height: 20rem; }
+.cv-face picture { position: absolute; left: 50%; bottom: 0; width: 19rem; translate: -50%; view-transition-name: portrait; }
+.cv-face img { width: 100%; height: auto; }
+.cv-creds { display: grid; gap: var(--s4) var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.cv-creds li, .badges li { display: flex; align-items: center; gap: var(--s4); }
+.cv-creds p, .badges p { line-height: 1.35; }
+.cv-top + .sheet { --ground: var(--card); }
+
+/* a white tile, because every logo here was drawn for white paper */
+.tile { flex: none; display: grid; place-items: center; width: 72px; height: 72px; padding: 9px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(16, 27, 59, .16), 0 10px 20px -12px rgba(16, 27, 59, .45); color: #2346C9; }
+.tile img { width: 100%; height: 100%; object-fit: contain; }
+.tile i { font: 500 1.125rem/1 var(--serif); }
+.tile .ward { width: 36px; stroke-width: 1.5; }
+.tile.round { width: 104px; height: 104px; padding: 4px; border-radius: 50%; } .round img { border-radius: 50%; }
+
+.when, .org { color: var(--ink-2); line-height: 1.4; }
+.navy .when { color: var(--sky); }
+.story a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* what are you hiring for? */
+.lens-row { margin-top: var(--s5); } .lens-row > p:first-child { font: 500 1.375rem/1.25 var(--serif); }
+.picks { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.picks button { min-height: 46px; padding: 6px 18px; border: 0; border-radius: var(--r-full); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(35, 70, 201, .3); color: var(--ink); font: 600 1rem/1.2 var(--sans); cursor: pointer; }
+.picks button:hover { box-shadow: inset 0 0 0 1.5px var(--cobalt); }
+.picks [aria-pressed="true"] { background: var(--cobalt); box-shadow: 0 10px 20px -12px rgba(35, 70, 201, .9); color: #fff; }
+
+.cv-cols { display: grid; gap: var(--s8); margin-top: var(--s6); }
+.jobs { position: relative; display: grid; gap: var(--s6); }
+.jobs::before, .jobs::after { content: ""; position: absolute; left: 27px; top: 20px; bottom: 40px; width: 2px; background: var(--line); }
+.jobs::after { background: var(--cobalt); transform-origin: 0 0; }
+.jobs li[data-job] { position: relative; z-index: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s4); }
+.jobs .tile { width: 56px; height: 56px; padding: 7px; border-radius: 14px; }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; inset: -14px -16px -6px; z-index: -1; border-radius: var(--r-glass); background: var(--sheet); opacity: 0; }
+.jobs .fit { z-index: 2 !important; } .fit .job::before { opacity: 1; }
+.job h3 { font: 600 1.25rem/1.3 var(--sans); letter-spacing: 0; }
+.job ul { margin-top: var(--s2); }
+.job ul, .lead-points ul { padding-left: 1.15em; } .job li + li { margin-top: 2px; } .job li::marker { color: var(--cobalt); }
+.cv-skills h3 { font-size: clamp(1.625rem, 1.5rem + .6vw, 2rem); } .cv-skills dl { display: grid; gap: var(--s4); margin-top: var(--s4); }
+.cv-skills dl > div { position: relative; } .cv-skills dd { color: var(--ink-2); line-height: 1.4; }
+.cv-skills .fit dt { color: var(--cobalt); } .cv-skills .fit dd { color: var(--ink); }
+
+.lead-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); } .lead-top > div { flex: 1 1 18rem; } .lead-top .when { margin-top: var(--s2); font-size: 1.125rem; }
+.lead-top + .sums { margin-top: var(--s8); } .navy .sums dt { color: #fff; font-variant-numeric: tabular-nums; } .navy .sums dd { color: var(--sky); }
+.lead-points { margin-top: var(--s7); } .lead-points li { break-inside: avoid; padding-bottom: var(--s3); font-size: 1.125rem; line-height: 1.45; } .lead-points li::marker { color: var(--sky); }
+
+.paper-cols { display: grid; gap: var(--s7) var(--s8); align-items: center; } .paper-cols .first, .paper-cols .org { margin-top: var(--s4); } .paper-cols .org { max-width: 26em; }
+.patients svg { width: 100%; height: auto; } .patients circle { fill: none; stroke: #7E90CF; stroke-width: .9; } .patients .hit { fill: var(--cobalt); stroke: var(--cobalt); }
+.patients figcaption { margin-top: var(--s4); font: 500 1.25rem/1.35 var(--serif); } .patients b { font-weight: 500; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+
+.sub { margin-top: var(--s7); font-size: clamp(1.625rem, 1.5rem + .6vw, 2rem) !important; }
+.cv-tools { display: grid; gap: var(--s6) var(--s5); margin: var(--s5) 0 var(--s4); }
+.cv-tools h4 { margin-top: var(--s4); font-size: 1.25rem; line-height: 1.3; } .cv-tools .st { margin-left: 6px; color: var(--cobalt); font-size: 1rem; font-weight: 400; } .cv-tools p { color: var(--ink-2); line-height: 1.45; }
+.cv-tools .whole:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.pane { position: absolute; left: 11%; right: 11%; top: 11%; overflow: hidden; border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(16, 27, 59, .7); } .pane img { width: 100%; height: auto; }
+.plans { display: grid; gap: var(--s5); margin-top: var(--s5); } .plans li { padding-top: var(--s3); border-top: 1px solid var(--line); } .plans h4 { font-size: 1.1875rem; line-height: 1.35; }
+
+.learn-cols { display: grid; gap: var(--s8); } .badges { display: grid; gap: var(--s5); margin: var(--s5) 0; }
+.cv-end h2 { max-width: 14em; } .cv-end .acts { margin-top: var(--s6); }
+
+@media (min-width: 35em) { .plans { grid-template-columns: 1fr 1fr; } .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); } .job-top .when { flex: none; } }
+@media (min-width: 43.75em) {
+  .cv-creds, .cv-tools { grid-template-columns: repeat(3, 1fr); } .cv-creds li { flex-direction: column; align-items: start; gap: var(--s3); }
+  .jobs li[data-job] { grid-template-columns: 72px minmax(0, 1fr); gap: var(--s5); } .jobs .tile { width: 72px; height: 72px; padding: 9px; border-radius: 18px; } .jobs::before, .jobs::after { left: 35px; }
+  .lead-points ul { columns: 2; column-gap: var(--s8); } .cv-skills dl { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 56.25em) {
+  .cv-top > .inner { margin-top: -74px; padding-top: 7.5rem; } .cv-top .wrap { grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 27rem); align-items: stretch; } .cv-say { align-self: center; } .cv-creds { grid-column: 1 / -1; } .cv-creds li { flex-direction: row; align-items: center; }
+  .cv-face .lit { height: 100%; min-height: 30rem; } .cv-face picture { width: 122%; }
+  .cv-cols { grid-template-columns: minmax(0, 1fr) 20rem; } .cv-skills { position: sticky; top: 6.5rem; align-self: start; } .cv-skills dl { grid-template-columns: 1fr; }
+  .paper-cols { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .learn-cols { grid-template-columns: 1fr 1fr; } .plans { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---- movement. Words can be read at every moment of it */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-face img { transform-origin: 50% 100%; animation: settle 1.7s var(--ease) backwards; }
+  .cv-creds .tile { animation: stamp .7s calc(.35s + var(--i) * .12s) var(--spring) backwards; } @keyframes stamp { from { scale: .5; rotate: -14deg; } }
+  .picks button { transition: background-color var(--fast), color var(--fast), box-shadow var(--mid), scale var(--mid) var(--spring); } .picks button:active { scale: .95; }
+  li:not(.fit) > .job::before { transition: opacity var(--slow); } .cv-skills :is(dt, dd) { transition: color var(--slow); }
+  .pane { transition: translate .7s var(--ease), rotate .7s var(--ease); } @media (hover: hover) { .whole:hover .pane { translate: 0 -3%; rotate: -1deg; } }
+  .wait .hit { fill: transparent; } .play .hit { animation: dose-in .45s var(--t) var(--ease) backwards; transform-box: fill-box; transform-origin: 50% 50%; } @keyframes dose-in { from { fill: transparent; scale: .3; } }
+  @supports (animation-timeline: view()) {
+    /* one reading line at 60% of the screen: the cobalt line ends there, and each logo turns upright as it passes */
+    .jobs::after { animation: fill-down linear both; animation-timeline: view(block 60% 39.9%); animation-range: cover; }
+    .jobs .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; } @keyframes upright { from { rotate: -16deg; scale: .72; } }
+    .round { animation: roll linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; } @keyframes roll { from { rotate: -200deg; } }
+    .cv-tools .set { animation: tip linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
+    .plans li { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 170%; } .plans li:nth-child(even) { --x: -14px; } .plans li { --x: 14px; }
+    .badges .tile { animation: upright linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+  }
+}
+@media print { .cv-top > .inner { margin: 0; padding: 0; } .patients svg { max-width: 22rem; } .patients .hit { fill: #2346C9 !important; } .cv-end { display: none; } .lens-row, .story { display: none !important; } .jobs::after { display: none; } .cv-cols, .learn-cols { gap: 1.5rem; } .jobs li[data-job], .cv-tools li, .badges li { break-inside: avoid; } .navy .sums dt, .navy .when, .navy .sums dd { color: var(--ink); } .cv-tools { grid-template-columns: repeat(3, 1fr); } }

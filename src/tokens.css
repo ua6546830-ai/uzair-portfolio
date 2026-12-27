@@ -104,7 +104,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 }
 @media (prefers-contrast: more) { :root { --ink-2: var(--ink); --line: var(--ink); --clear-edge: inset 0 0 0 2px var(--ink); --bar-edge: inset 0 0 0 2px var(--ink); --blue-edge: inset 0 0 0 2px #fff; } }
 
-/* moving between the home page and the résumé: a short cross-fade, and the name travels to its new place */
+/* moving between the home page and the CV: a short cross-fade, and the name travels to its new place */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; }
