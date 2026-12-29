@@ -6,3 +6,9 @@ export const QA=[
 {q:'How much fat is fine?',a:'For adults, WHO says fat should give 15% to 30% of daily energy. No more than 10% should come from saturated fat, which is high in ghee, butter and fatty meat.',uq:'کتنی چکنائی ٹھیک ہے؟',ua:'بالغ افراد کے لیے عالمی ادارہ صحت کے مطابق دن کی توانائی کا 15 سے 30 فیصد چکنائی سے آ سکتا ہے۔ سیر شدہ چکنائی 10 فیصد سے زیادہ نہ ہو۔ یہ گھی، مکھن اور چربی والے گوشت میں زیادہ ہوتی ہے۔',k:'fat ghee oil butter tel گھی تیل چکنائی'},
 {q:'Is one food enough to keep me healthy?',a:'No. A healthy diet is a mix of different foods. If you have diabetes, kidney disease or a pregnancy, ask your doctor or dietitian what is right for you.',uq:'کیا ایک ہی غذا صحت کے لیے کافی ہے؟',ua:'نہیں۔ اچھی خوراک میں مختلف چیزیں شامل ہوتی ہیں۔ شوگر، گردے کی بیماری یا حمل ہو تو اپنے ڈاکٹر یا ماہر غذائیت سے پوچھیں۔',k:'superfood diabetes kidney pregnancy شوگر'}];
 export const find=q=>{const w=q.toLowerCase().split(/\s+/).filter(x=>x.length>1&&!['how','the','can','is','and','much','many','کتنا','کیا'].includes(x));return w.length?QA.filter(x=>w.some(y=>(x.q+x.k+x.uq).toLowerCase().includes(y))):QA};
+// WHO's example: 50 grams of free sugars, about 12 level teaspoons, for a person who eats about 2,000 calories.
+export const DAY=50,SPOON=DAY/12;
+export const sugar=({cups=0,spoons=0,grams=0,packs=0})=>{const g=(+cups||0)*(+spoons||0)*SPOON+(+grams||0)*(+packs||0);return{grams:Math.round(g),spoons:Math.round(g/SPOON*10)/10,over:g>=DAY}};
+// An answer goes public only with words, a source link and a named checker.
+export const canPublish=r=>!r.a?'Write the answer.':!/^https:\/\/\S+\.\S+/.test(r.src||'')?'Add a link to the source.':!r.by?'Write who checked it.':null;
+export const live=rows=>rows.filter(r=>r.public==='yes'&&!canPublish(r));

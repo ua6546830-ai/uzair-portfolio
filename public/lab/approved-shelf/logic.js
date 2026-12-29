@@ -4,3 +4,7 @@ export const state=(r,t)=>r.state==='approved'&&r.ends<t?'expired':r.state;
 export const current=(rows,code,t)=>rows.filter(r=>r.code===code&&state(r,t)==='approved').sort((a,b)=>b.ver-a.ver)[0]||null;
 export const check=(rows,code,ver,t)=>{const all=rows.filter(r=>r.code===code);if(!all.length)return{ok:false,why:'No page has this code. Do not use it.'};const c=current(rows,code,t);if(!c)return{ok:false,why:'This page has no approved version today. Do not use it.'};if(+ver!==+c.ver)return{ok:false,why:`Version ${ver} is not the one to use. Use version ${c.ver}.`,use:c};return{ok:true,why:`Yes. Version ${c.ver} is approved until ${c.ends}.`,use:c}};
 export const retire=(rows,r)=>rows.filter(x=>x.code===r.code&&x.id!==r.id&&x.state==='approved'&&r.state==='approved'&&+x.ver<+r.ver).map(x=>({...x,state:'withdrawn'}));
+import{daysBetween}from'./dates.js';
+export const soon=(rows,t,days=60)=>rows.filter(r=>state(r,t)==='approved'&&daysBetween(t,r.ends)<=days).sort((a,b)=>a.ends.localeCompare(b.ends));
+export const usable=(rows,t)=>[...new Set(rows.map(r=>r.code))].sort().map(c=>current(rows,c,t)).filter(Boolean);
+export const nextVer=(rows,code)=>Math.max(0,...rows.filter(r=>r.code===code).map(r=>+r.ver))+1;

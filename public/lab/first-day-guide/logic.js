@@ -4,3 +4,7 @@ export const answered=r=>ITEMS.filter(([k])=>['yes','no'].includes(r.items?.[k])
 export const ready=r=>FACTS.every(k=>r[k])&&!!r.by&&!!r.on&&answered(r)===ITEMS.length;
 export const todo=r=>[...FACTS.filter(k=>!r[k]).map(k=>({place:'Building and ward',desk:'Which desk to go to first',time:'Opening time',contact:'Phone number for questions'})[k]),...ITEMS.filter(([k])=>!['yes','no'].includes(r.items?.[k])).map(x=>x[1]),...(!r.by?['Name of the hospital person who confirmed it']:[]),...(!r.on?['Date it was confirmed']:[])];
 export const bring=r=>ITEMS.filter(([k])=>r.items?.[k]==='yes');
+import{daysBetween}from'./dates.js';
+export const TOTAL=FACTS.length+ITEMS.length+2,FRESH=90;
+export const old=(r,t)=>!!r.on&&daysBetween(r.on,t)>FRESH;
+export const open=(r,t)=>ready(r)&&!old(r,t);

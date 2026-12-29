@@ -1,0 +1,23 @@
+{
+ "name": "Island Visit List",
+ "short_name": "Island Visit List",
+ "description": "A one-screen list for a small clinic. It shows who is due back and who did not come, and it prints on one sheet.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f6f5ff",
+ "theme_color": "#14307f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

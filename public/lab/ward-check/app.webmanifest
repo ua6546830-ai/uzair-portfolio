@@ -1,0 +1,23 @@
+{
+ "name": "Ward Check",
+ "short_name": "Ward Check",
+ "description": "Six checks before giving a medicine, with practice cases and a pocket card for nurses.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#fff6f5",
+ "theme_color": "#6e0a10",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

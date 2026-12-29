@@ -1,0 +1,23 @@
+{
+ "name": "Ask First",
+ "short_name": "Ask First",
+ "description": "A counter poster maker and short clip plan about not sharing antibiotics.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f3f8ff",
+ "theme_color": "#011c4a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

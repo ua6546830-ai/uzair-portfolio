@@ -1,0 +1,23 @@
+{
+ "name": "Two Quiet Minutes",
+ "short_name": "Two Quiet Minutes",
+ "description": "Three short breaks for a stressed student, with a clear note on when to ask for help.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#fff7f7",
+ "theme_color": "#4a0410",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

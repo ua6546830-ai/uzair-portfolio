@@ -1,0 +1,23 @@
+{
+ "name": "Say It Your Way",
+ "short_name": "Say It Your Way",
+ "description": "A short Urdu and English form that helps someone describe a side effect in their own words.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f7fcff",
+ "theme_color": "#0b3a52",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

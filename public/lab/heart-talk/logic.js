@@ -15,3 +15,11 @@ export const total=CARDS.reduce((a,c)=>a+c.s,0);
 export const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 export const planned=i=>CARDS.slice(0,i+1).reduce((a,c)=>a+c.s,0);
 export const pace=(spent,i)=>{const lo=planned(i)-CARDS[i].s;return spent>planned(i)+20?'behind':spent<lo-20?'ahead':'on time'};
+// Questions people ask after the talk. A speaker who is not a doctor gives a fact with a source, or sends the person to a doctor.
+export const ASKED=[
+['Can I stop my blood pressure medicine when I feel fine?','Please do not stop on your own. Most people with high blood pressure feel nothing, so feeling fine does not tell us the pressure is fine. Ask your doctor.',BP],
+['My reading was high once. Do I have high blood pressure?','One reading is not enough. A doctor needs 140/90 or more on two different days.',BP],
+['How much salt is safe?','WHO says less than 5 grams a day for adults, which is less than one teaspoon. If you have kidney or heart disease, ask your doctor what is right for you.',DI],
+['Which medicine should I take?','I cannot answer that. Please ask your doctor or pharmacist.',null]];
+export const READY=['A doctor has checked the cards this year','The room, the time and the language are agreed','Someone has the emergency number for this place','The take-home sheets are printed'];
+export const validate=r=>!r.place?'Write where the talk was.':!/^\d{4}-\d\d-\d\d$/.test(r.date||'')?'Choose the day.':!(Number(r.people)>=1)?'Write how many people came.':r.pledge&&(Number(r.pledge)<0||Number(r.pledge)>Number(r.people))?'More people chose a step than came. Check the numbers.':null;

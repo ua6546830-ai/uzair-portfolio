@@ -1,0 +1,23 @@
+{
+ "name": "Skin Visit Card",
+ "short_name": "Skin Visit Card",
+ "description": "A two-minute card a patient fills in before seeing the skin doctor.",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#f2faff",
+ "theme_color": "#083a68",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
