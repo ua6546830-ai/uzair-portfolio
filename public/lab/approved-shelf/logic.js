@@ -1,0 +1,6 @@
+const D=/^\d{4}-\d\d-\d\d$/;export const TEAMS=['Team A','Team B'];
+export const validate=r=>!r.code||!/^[A-Z]{2,4}-\d{2,4}$/.test(r.code)?'Use a code such as HT-014.':!r.title?'Write a title.':!(Number.isInteger(+r.ver)&&+r.ver>0)?'The version must be 1 or more.':!['draft','approved','withdrawn'].includes(r.state)?'Choose a status.':r.state==='approved'&&(!r.by||!D.test(r.ends||''))?'An approved page needs the name of the person who approved it and an end date.':null;
+export const state=(r,t)=>r.state==='approved'&&r.ends<t?'expired':r.state;
+export const current=(rows,code,t)=>rows.filter(r=>r.code===code&&state(r,t)==='approved').sort((a,b)=>b.ver-a.ver)[0]||null;
+export const check=(rows,code,ver,t)=>{const all=rows.filter(r=>r.code===code);if(!all.length)return{ok:false,why:'No page has this code. Do not use it.'};const c=current(rows,code,t);if(!c)return{ok:false,why:'This page has no approved version today. Do not use it.'};if(+ver!==+c.ver)return{ok:false,why:`Version ${ver} is not the one to use. Use version ${c.ver}.`,use:c};return{ok:true,why:`Yes. Version ${c.ver} is approved until ${c.ends}.`,use:c}};
+export const retire=(rows,r)=>rows.filter(x=>x.code===r.code&&x.id!==r.id&&x.state==='approved'&&r.state==='approved'&&+x.ver<+r.ver).map(x=>({...x,state:'withdrawn'}));

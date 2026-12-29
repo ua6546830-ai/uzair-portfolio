@@ -1,0 +1,33 @@
+@font-face{font-family:News;src:url(fonts/newsreader.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Host;src:url(fonts/host-grotesk.woff2);font-weight:300 800;font-display:swap}
+@font-face{font-family:Urdu;src:url(fonts/urdu.woff2);font-display:swap}
+:root{--ink:#0a3f86;--a:#0b66b8;--a2:#18b4ee;--bg1:#f1f9ff;--bg2:#bfe4fb;--line:color-mix(in srgb,var(--ink) 18%,transparent);--bad:#a5121f;--ok:#11663a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.55 Host,system-ui,sans-serif;background:linear-gradient(165deg,var(--bg1),var(--bg2)) fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 20px 72px}
+.demo{margin:0;max-width:none;padding:10px 20px;background:var(--ink);color:#fff;text-align:center;font-size:15px}
+h1,h2,h3{font-family:News,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,68px);margin:28px 0 12px}h2{font-size:30px;margin:0 0 12px}h3{font-size:22px}.grid+h3,.scroll+h3,p+h3{margin-top:22px}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}.lead{font-size:20px}
+.panel{background:rgb(255 255 255/.68);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgb(255 255 255/.9);border-radius:20px;padding:22px;margin:18px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+button,.btn{font:600 16px/1.2 Host,sans-serif;min-height:46px;padding:11px 18px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main,button[aria-pressed=true],button[aria-current=page]{background:var(--ink);color:#fff}
+button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}button.main:hover,button[aria-pressed=true]:hover,button[aria-current=page]:hover{background:var(--a)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:600;margin:14px 0 5px}small,.hint{display:block;font-weight:400;font-size:15px;opacity:.82}
+input,select,textarea{width:100%;font:400 17px/1.4 Host,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px}
+textarea{min-height:110px}input[type=checkbox],input[type=radio]{width:22px;min-height:22px;height:22px;accent-color:var(--a);flex:none;margin:0}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line)}.item:first-of-type{border:0}.item>.row{grid-column:1/-1}
+.tag{font-size:15px;font-weight:600;padding:3px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 10%,transparent);height:max-content;white-space:nowrap}
+.tag.bad{background:var(--bad);color:#fff}.tag.ok{background:var(--ok);color:#fff}
+.big{font:500 46px/1 News,serif;letter-spacing:-.03em;display:block}.err{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+[lang=ur],[lang=ur] h2,[lang=ur] h3,[lang=ur] button{font-family:Urdu,'Noto Nastaliq Urdu',serif;line-height:2.15;letter-spacing:0}.show[lang=ur] h2,[lang=ur] h2{line-height:1.9}[dir=rtl] input,[dir=rtl] textarea{text-align:right}
+footer{margin-top:40px;font-size:15px}
+.show{min-height:min(66vh,560px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,var(--a),var(--ink));color:#fff;border-radius:24px;padding:clamp(24px,6vw,64px)}.show h2{font-size:clamp(34px,6vw,62px)}.show p{font-size:clamp(19px,2.6vw,26px)}
+dialog{border:0;border-radius:20px;padding:26px;max-width:460px;color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.45)}
+@media print{body{background:#fff}.demo,nav,.noprint,footer,button{display:none!important}.panel{border:0;padding:0;backdrop-filter:none;background:none}.wrap{padding:0}.sheet{break-inside:avoid}.item{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
