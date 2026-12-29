@@ -18,7 +18,7 @@ const person = (r) => row({ mark: r.sys, tone: lv(r) === 'very' ? 'bad' : '', ti
 function call(r) {
   let signs = false;
   drawer(r.name, ({ close, draw }) => {
-    const done = async (k, m, visit) => { try { const old = r; await put(after(r, k, T, visit), m); close(); toast(`${r.name}: ${m.toLowerCase()}.`, db.mode === 'browser' ? () => db.put(old).then(app.refresh) : null); } catch (e) { toast(e.message); } };
+    const done = async (k, m, visit) => { try { const old = r; await put(after(r, k, T, visit), m); close(); toast(`${r.name}: ${m[0].toLowerCase()}${m.slice(1)}.`, db.mode === 'browser' ? () => db.put(old).then(app.refresh) : null); } catch (e) { toast(e.message); } };
     const day = field('visit', 'Visit date', { type: 'date', min: T, value: addDays(T, 1) }), place = field('place', 'Clinic', { value: r.place, placeholder: 'For example: partner clinic' });
     return [
       h('div', { class: 'row' }, h('strong', { style: 'font:500 40px/1 var(--serif)' }, `${r.sys}/${r.dia}`), tag({ very: 'Very high', high: 'High', below: 'Below the limit' }[lv(r)], lv(r) === 'very' ? 'bad' : ''), h('a', { class: 'btn main', href: 'tel:' + r.phone.replace(/\s/g, ''), style: 'margin-inline-start:auto' }, 'Call ' + r.phone)),
