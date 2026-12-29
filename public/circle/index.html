@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Complete the Circle: a daily call list</title>
-<meta name="description" content="A working prototype. Clinic staff see who has a confirmed infection but has not started treatment, call them, and book a visit. Every person in it is invented.">
+<title>Complete the Circle</title>
+<meta name="description" content="One prototype with four entries: a patient guide in Urdu and English, a daily call list for clinic staff, a page for the doctor, and totals for Ferozsons. Every person in it is invented.">
+<meta name="author" content="Uzair Ahmad, Pharm.D">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#EFE9DD">
+<meta name="theme-color" content="#8E0E13">
 <link rel="icon" href="/circle/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-nastaliq-urdu-circle.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/circle/style.css">
 <script type="module" src="/circle/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the list</a>
+<button class="skip" data-do="skip">Skip to the page</button>
 <header class="bar" id="bar"></header>
 <div id="notice" role="status"></div>
 <main id="main" tabindex="-1"><noscript><p class="empty">This prototype needs JavaScript. Please turn it on and reload the page.</p></noscript></main>
-<footer class="foot"><p>Prototype by <a href="/">Uzair Ahmad, Pharm.D</a>. Every person here is invented, and no real call is made. Do not enter real patients. It gives no medical advice. <a href="/circle/guide">See the patient guide</a>.</p></footer>
+<footer class="foot" id="foot"></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <aside id="tour" class="tour" aria-label="Guided tour" hidden></aside>
 <dialog id="box" aria-labelledby="boxh"></dialog>

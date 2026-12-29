@@ -7,7 +7,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/resume", "destination": "/", "permanent": true },
-    { "source": "/cv", "destination": "/", "permanent": true }
+    { "source": "/cv", "destination": "/", "permanent": true },
+    { "source": "/circle/guide", "destination": "/circle#patient", "permanent": false },
+    { "source": "/circle/script", "destination": "/circle#script", "permanent": false }
   ],
   "headers": [
     {

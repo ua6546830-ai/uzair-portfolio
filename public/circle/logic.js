@@ -19,6 +19,7 @@ export const date = (s) => { const [y, m, d] = s.split("-").map(Number); return 
 export const plus = (s, n) => { const d = date(s); d.setDate(d.getDate() + n); return iso(d); };
 const open = (s) => date(s).getDay() !== 0; // the clinic is closed on Sunday
 export const work = (s, n) => { const step = n < 0 ? -1 : 1; for (let left = Math.abs(n); left;) { s = plus(s, step); if (open(s)) left--; } return s; };
+export const workingDay = (s) => (open(s) ? s : plus(s, 1));
 export const workBetween = (a, b) => { let n = 0; while (a < b) { a = plus(a, 1); if (open(a)) n++; } return n; };
 export const daysBetween = (a, b) => Math.round((date(b) - date(a)) / 864e5);
 export const phoneOk = (s) => /^03\d{9}$/.test(s.replace(/[\s-]/g, ""));
@@ -32,7 +33,7 @@ export const paused = (s, p) => s.pause.privacy ? "privacy" : s.pause.stock && (
 // Who to call today. People who like this part of the day come first, then those who have waited longest.
 export const today = (s, list, now) => s.people
   .filter((p) => p.status === "call" && p.list === list && p.next <= s.day)
-  .sort((a, b) => (b.time === now) - (a.time === now) || a.since.localeCompare(b.since));
+  .sort((a, b) => !!b.asked - !!a.asked || (b.time === now) - (a.time === now) || a.since.localeCompare(b.since));
 
 export function add(s, f) {
   const phone = f.phone.replace(/[\s-]/g, ""), bad = {};
@@ -49,6 +50,20 @@ export function add(s, f) {
   return { p };
 }
 
+// The demo patient. They press "ask the clinic to call me" in the guide, and appear at the top of the staff list.
+export const ME = "03000009999";
+export const me = (s) => s.people.find((p) => p.phone === ME);
+export function ask(s, { reason, time }) {
+  let p = me(s);
+  if (!REASONS[reason] || !TIMES.includes(time)) throw new Error("Choose a reason and a time.");
+  if (!p) s.people.push(p = { id: "p" + (Math.max(0, ...s.people.map((q) => +q.id.slice(1))) + 1), name: "Sana D.", phone: ME, list: "start", since: work(s.day, -4), say: "visit", visit: null, history: [] });
+  if (p.status === "booked" || p.status === "done") return p;
+  Object.assign(p, { status: "call", ask: null, asked: true, tries: 0, next: s.day, reason, time });
+  note(s, p, `Asked for a call from the patient guide. ${REASONS[reason][0]}.`);
+  return p;
+}
+export function withdraw(s) { const p = me(s); Object.assign(p, { status: "stop", asked: false, visit: null }); note(s, p, "Asked in the guide not to be called."); return p; }
+
 export function noAnswer(s, id, sec, someoneElse) {
   const p = find(s, id); p.tries++;
   log(s, p, "missed", sec);
@@ -58,7 +73,7 @@ export function noAnswer(s, id, sec, someoneElse) {
 }
 
 export function reached(s, id, sec, r) {
-  const p = find(s, id); p.reason = r.reason; p.tries = 0;
+  const p = find(s, id); p.reason = r.reason; p.tries = 0; p.asked = false;
   log(s, p, "reached", sec);
   const why = REASONS[r.reason][0];
   if (r.then === "book") {
